@@ -122,9 +122,18 @@ export async function POST(request: NextRequest) {
     // Ловушки LeadForm. Отвечаем успехом, чтобы бот не подбирал обход, но в
     // Telegram, CRM и журнал заявка не попадает. Старые формы этих полей не
     // шлют — проверка их не касается.
-    if (body.website || body.elapsedMs !== undefined) {
-      console.warn(`[submit] отброшено ловушкой: source=${body.source} website=${Boolean(body.website)} elapsed=${body.elapsedMs}`);
+    // Отбрасываем только по скрытому полю website. Быструю отправку (elapsedMs)
+    // больше не режем: автозаполнение iOS/Chrome + быстрый тап давали тихо
+    // потерянного живого клиента (аудит F12) — такую заявку только помечаем в логе.
+    if (body.website) {
+      console.warn(`[submit] отброшено ловушкой: source=${body.source} website=true elapsed=${body.elapsedMs}`);
       return NextResponse.json({ success: true });
+    }
+    // Быструю отправку (автозаполнение iOS/Chrome + тап) не отбрасываем —
+    // аудит F12: так терялись живые заявки. Принимаем и помечаем для менеджера.
+    const fastSubmit = body.elapsedMs !== undefined;
+    if (fastSubmit) {
+      console.warn(`[submit] быстрая отправка, принята с пометкой: source=${body.source} elapsed=${body.elapsedMs}`);
     }
 
     photos = await savePhotos(files);
@@ -240,6 +249,7 @@ export async function POST(request: NextRequest) {
         body.utm?.utm_term ? `🔑 Запрос: ${body.utm.utm_term}` : "",
         body.utm?.yclid ? `🆔 yclid: ${body.utm.yclid}` : "",
         firstTouchLine(body),
+        fastSubmit ? `⚠️ Отправлена очень быстро (${body.elapsedMs} мс) — возможен бот, проверьте номер` : "",
       ]
         .filter(Boolean)
         .join("\n");

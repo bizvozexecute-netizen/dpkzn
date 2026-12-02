@@ -1,5 +1,7 @@
 import Link from "next/link";
 import HeroService from "@/components/ds/HeroService";
+import InlineCTA from "@/components/ds/InlineCTA";
+import { getServiceCopy } from "@/lib/db/queries/service-copy";
 import PriceTable from "@/components/ds/PriceTable";
 import ProcessTimeline from "@/components/ds/ProcessTimeline";
 import Faq from "@/components/ds/Faq";
@@ -57,6 +59,8 @@ export default function AlarmLandingTemplate({
   const source = `alarm:${landing.slug}`;
   const messengers = { whatsappUrl: contacts.whatsappUrl, telegramUrl: contacts.telegramUrl, maxUrl: contacts.maxUrl };
   const hubLabel = hub.h1.replace(/ в Казани.*/, "");
+  // Тексты CTA — из page_copy: общие + строка "alarm" для всех посадочных сигнализаций
+  const copy = getServiceCopy("alarm");
 
   return (
     <>
@@ -99,6 +103,9 @@ export default function AlarmLandingTemplate({
           <div className="ds-container">
             <H2>{landing.priceTitle || "Цены"}</H2>
             <PriceTable packages={hub.packages} carClasses={carClasses} elementPrices={hub.elementPrices} className="mt-8" />
+            {copy.priceCtaTitle && (
+              <InlineCTA className="mt-8" place="price" target={ALARM_FORM_ID} title={copy.priceCtaTitle} lead={copy.priceCtaLead} action={copy.priceCtaAction} whatsappUrl={contacts.whatsappUrl} telegramUrl={contacts.telegramUrl} />
+            )}
           </div>
         </section>
       )}
@@ -123,7 +130,7 @@ export default function AlarmLandingTemplate({
               <div>
                 <H2>Этапы работы</H2>
                 <div className="mt-6">
-                  <ProcessTimeline steps={hub.process} />
+                  <ProcessTimeline steps={hub.process} compact />
                 </div>
               </div>
             )}
@@ -140,6 +147,9 @@ export default function AlarmLandingTemplate({
                 <CaseCard key={c.slug} href={`/portfolio/${c.slug}`} car={c.car} serviceName={c.serviceName} tags={c.tags} image={c.image} />
               ))}
             </div>
+            {copy.casesCtaTitle && (
+              <InlineCTA className="mt-8" place="cases" target={ALARM_FORM_ID} title={copy.casesCtaTitle} lead={copy.casesCtaLead} action={copy.casesCtaAction} whatsappUrl={contacts.whatsappUrl} telegramUrl={contacts.telegramUrl} />
+            )}
           </div>
         </section>
       )}
@@ -157,7 +167,7 @@ export default function AlarmLandingTemplate({
         <div className="ds-container">
           <div
             id={ALARM_FORM_ID}
-            className="grid scroll-mt-20 gap-6 rounded-xl border border-line bg-elevated p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,440px)] md:gap-10 md:p-8"
+            className="grid scroll-mt-20 gap-6 rounded-xl border border-line bg-elevated p-5 md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-10"
           >
             <div>
               <H2 id={`${ALARM_FORM_ID}-title`}>{landing.formTitle}</H2>

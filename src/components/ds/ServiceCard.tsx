@@ -40,7 +40,9 @@ export default function ServiceCard({ href, title, priceFrom, tagline, cta, imag
             src={image}
             alt=""
             fill
-            sizes="(max-width: 768px) 45vw, 300px"
+            // Карточка на телефоне почти во всю ширину (~82vw), на десктопе ~334 px:
+            // при «45vw» браузер брал файл вдвое меньше нужного, и фото мылилось (F15)
+            sizes="(max-width: 768px) 90vw, 360px"
             className="object-cover grayscale-[40%] transition-[filter] duration-400 ease-out md:group-hover:grayscale-0"
           />
         </div>

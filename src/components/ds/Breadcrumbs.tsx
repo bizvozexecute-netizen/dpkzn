@@ -37,21 +37,29 @@ export default function Breadcrumbs({ items, className }: BreadcrumbsProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="Хлебные крошки" className={cn("text-caption text-ink-secondary", className)}>
-        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        {/* Крошки не обрезаются: на узком экране длинная цепочка переносится.
+            Разделитель «/» стоит в конце пункта, поэтому новая строка
+            начинается со слова, а не с косой черты. */}
+        <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
           {chain.map((c, i) => (
-            <li key={c.label} className="flex items-center gap-2">
-              {i > 0 && <span aria-hidden="true">/</span>}
+            <li key={c.label} className="flex min-w-0 items-center gap-2">
               {c.href && i < chain.length - 1 ? (
                 <Link
                   href={c.href}
                   // -my съедает добавленную высоту: тап-зона 44px без раздутых крошек
-                  className="ds-focus -my-2.5 inline-flex items-center rounded-sm py-2.5 transition-colors duration-150 hover:text-ink"
+                  className="ds-focus -my-2.5 block min-w-11 rounded-sm py-2.5 transition-colors duration-150 hover:text-ink"
                 >
                   {c.label}
                 </Link>
               ) : (
-                <span aria-current={i === chain.length - 1 ? "page" : undefined}>{c.label}</span>
+                <span
+                  aria-current={i === chain.length - 1 ? "page" : undefined}
+                  className="min-w-0 break-words"
+                >
+                  {c.label}
+                </span>
               )}
+              {i < chain.length - 1 && <span aria-hidden="true">/</span>}
             </li>
           ))}
         </ol>

@@ -82,6 +82,7 @@ export interface AnatomyIndexMap {
 }
 
 interface AnatomyProps {
+  initialStation?: string;
   data: AnatomyData;
   indexMap: AnatomyIndexMap;
   /** Выбранные зоны — общее состояние с квизом */
@@ -290,8 +291,9 @@ export default function Anatomy({
   choice = {},
   onChoose,
   className,
+  initialStation,
 }: AnatomyProps) {
-  const [station, setStation] = useState(data.order[0]);
+  const [station, setStation] = useState(initialStation && data.stations[initialStation] ? initialStation : data.order[0]);
   const [hovered, setHovered] = useState<string | null>(null);
   const [openZone, setOpenZone] = useState<string | null>(null);
   const [flying, setFlying] = useState(false);
@@ -300,7 +302,7 @@ export default function Anatomy({
   /** Указатель над кадром: тултип позиционируется только реальным движением
    *  мыши — при фокусе чипа он прилипал к углу вьюера */
   const [pointerIn, setPointerIn] = useState(false);
-  const [crop, setCrop] = useState<{ x: number; dur: number }>({ x: CROP_X[data.order[0]] ?? 0.2, dur: PAN_MS });
+  const [crop, setCrop] = useState<{ x: number; dur: number }>({ x: CROP_X[station] ?? 0.2, dur: PAN_MS });
   const [scrubbing, setScrubbing] = useState(false);
   /** Уходящий стилл при кроссфейде станций; null — кроссфейда нет */
   const [prevStill, setPrevStill] = useState<string | null>(null);
@@ -1162,7 +1164,8 @@ export default function Anatomy({
         // открытой зоны и смета (владелец 08.09: «справа есть место, пусть там
         // собирается смета»). До 1280 колонке негде жить — карточка остаётся
         // в кадре, смета под ним.
-        "select-none xl:grid xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start xl:gap-6",
+        "select-none",
+        (!initialStation || openZone || selected.length > 0) && "xl:grid xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start xl:gap-6",
         className,
       )}
     >
@@ -1175,6 +1178,7 @@ export default function Anatomy({
             key={st}
             type="button"
             disabled={flying}
+            aria-pressed={st === station}
             onPointerEnter={() => prefetch(routeClips(station, st))}
             onFocus={() => prefetch(routeClips(station, st))}
             onClick={() => void travelTo(st)}
@@ -1247,6 +1251,20 @@ export default function Anatomy({
               />
             )}
 
+            {initialStation && station === "S2" && !openZone && !flying && selected.length === 0 &&
+              ["hood", "front_bumper", "headlights"].map((id) => {
+                const zone = data.zones.find((item) => item.id === id);
+                const center = indexMap.centers?.[station]?.[id];
+                if (!zone?.services[0] || !center) return null;
+                return (
+                  <button key={id} type="button" className="home-zone ds-focus"
+                    style={{ left: `${center[0] * 100}%`, top: `${center[1] * 100}%` }}
+                    onPointerDown={(event) => event.stopPropagation()}
+                    onClick={(event) => { event.stopPropagation(); pickZone(id, "chip"); }}>
+                    {zone.label} · {formatPrice(zone.services[0].priceFrom)}
+                  </button>
+                );
+              })}
             {/* Вуаль: пока есть выбранные зоны, остальной кадр приглушён */}
             <div
               aria-hidden="true"
@@ -1455,7 +1473,7 @@ export default function Anatomy({
       {/* Широкий десктоп: правая колонка. Сверху — услуги открытой зоны, под
           ними — смета по всем выбранным. Пусто — подсказка, чтобы колонка не
           выглядела дырой. Липнет к верху при скролле: колонка выше кадра. */}
-      <aside className="hidden xl:sticky xl:top-24 xl:block" aria-label="Расчёт по выбранным зонам">
+      <aside className={cn("hidden xl:sticky xl:top-24", (!initialStation || openZone || selected.length > 0) && "xl:block")} aria-label="Расчёт по выбранным зонам">
         {active && (
           <div className="rounded-lg border border-line bg-surface p-5">
             <ZoneCard

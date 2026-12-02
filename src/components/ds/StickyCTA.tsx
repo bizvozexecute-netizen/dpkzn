@@ -1,13 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { MessageCircle, Phone, Plus, Send } from "./icons";
-import PhotoEstimateSheet from "./PhotoEstimateSheet";
+import { PHONE, PHONE_RAW } from "@/lib/constants";
+import dynamic from "next/dynamic";
 import type { CarClass } from "@/lib/types";
 import { reachGoal, goals } from "@/lib/analytics";
 import { ANATOMY_SHEET_EVENT, LEAD_FOCUS_EVENT, QUIZ_CONTACT_EVENT } from "@/lib/redesign/events";
 import { cn } from "@/lib/utils";
+
+const PAGE_CONTROLS = "a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button]";
+const PhotoEstimateSheet = dynamic(() => import("./PhotoEstimateSheet"));
 
 /**
  * Единственный плавающий элемент сайта (ДС §4.10). Один инстанс на страницу.
@@ -45,8 +49,11 @@ export default function StickyCTA({
   phoneRaw,
 }: StickyCTAProps) {
   const [visible, setVisible] = useState(false);
+  const [alarmHeroVisible, setAlarmHeroVisible] = useState(true);
   const [nearFooter, setNearFooter] = useState(false);
   const [nearAnatomy, setNearAnatomy] = useState(false);
+  /** На экране блок InlineCTA со своей кнопкой — мобильная панель его не перекрывает */
+  const [inlineCtaVisible, setInlineCtaVisible] = useState(false);
   const [onContactStep, setOnContactStep] = useState(false);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -55,7 +62,10 @@ export default function StickyCTA({
   /** В одной из форм захвата фокус — второй призыв рядом не нужен */
   const [leadFocus, setLeadFocus] = useState(false);
   const [photoVisited, setPhotoVisited] = useState(false);
+  const mobilePanel = useRef<HTMLDivElement>(null);
+  const [coversControl, setCoversControl] = useState(false);
   const openPhoto = useCallback(() => { setPhotoVisited(true); setPhotoOpen(true); }, []);
+  const onPhotoCta = useCallback(() => { reachGoal(goals.STICKY_PHOTO_CLICK); openPhoto(); }, [openPhoto]);
   const closePhoto = useCallback(() => setPhotoOpen(false), []);
 
   useEffect(() => {
@@ -107,6 +117,80 @@ export default function StickyCTA({
     return () => io.disconnect();
   }, []);
 
+  // Пока в кадре InlineCTA (после прайса и кейсов), нижняя панель и десктопная
+  // капсула уходят — иначе ложатся поверх его кнопки (/polirovka, 375 и 1440 px)
+  const pathnameForInline = usePathname();
+  useEffect(() => {
+    const panel = mobilePanel.current;
+    if (!panel) return;
+    let observer: IntersectionObserver | undefined;
+    const controls = new Set<Element>();
+    const overlapping = new Set<Element>();
+    const syncControls = () => {
+      if (!observer) return;
+      for (const control of controls) {
+        if (control.isConnected) continue;
+        observer.unobserve(control);
+        controls.delete(control);
+        overlapping.delete(control);
+      }
+      for (const root of document.querySelectorAll("main, footer")) {
+        for (const control of root.querySelectorAll(PAGE_CONTROLS)) {
+          if (controls.has(control) || panel.contains(control)) continue;
+          controls.add(control);
+          observer.observe(control);
+        }
+      }
+      setCoversControl(overlapping.size > 0);
+    };
+    const resize = () => {
+      observer?.disconnect();
+      observer = undefined;
+      controls.clear();
+      overlapping.clear();
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        setCoversControl(false);
+        return;
+      }
+      // Наблюдаем полосу панели, даже когда сама панель скрыта.
+      const height = Math.min(window.innerHeight, Math.max(64, panel.offsetHeight));
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) overlapping.add(entry.target);
+          else overlapping.delete(entry.target);
+        }
+        setCoversControl(overlapping.size > 0);
+      }, { rootMargin: `-${window.innerHeight - height}px 0px 0px 0px` });
+      syncControls();
+    };
+    resize();
+    const mutations = new MutationObserver(syncControls);
+    for (const root of document.querySelectorAll("main, footer")) {
+      mutations.observe(root, { childList: true, subtree: true });
+    }
+    window.addEventListener("resize", resize);
+    return () => {
+      observer?.disconnect();
+      mutations.disconnect();
+      window.removeEventListener("resize", resize);
+    };
+  }, [pathnameForInline]);
+
+  useEffect(() => {
+    const blocks = document.querySelectorAll("[data-inline-cta]");
+    if (!blocks.length) return;
+    const onScreen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) onScreen.add(e.target);
+        else onScreen.delete(e.target);
+      }
+      setInlineCtaVisible(onScreen.size > 0);
+    });
+    blocks.forEach((b) => io.observe(b));
+    return () => io.disconnect();
+  }, [pathnameForInline]);
+
   useEffect(() => {
     const onQuizStep = (e: Event) => setOnContactStep(Boolean((e as CustomEvent<{ active: boolean }>).detail?.active));
     window.addEventListener(QUIZ_CONTACT_EVENT, onQuizStep);
@@ -144,9 +228,22 @@ export default function StickyCTA({
   // фокусе в форме. Уступаем только поднятой клавиатуре и открытому шиту.
   const pathname = usePathname();
   const pinnedMobile = pathname === "/ustanovka-signalizacii" || pathname.startsWith("/ustanovka-signalizacii/");
+  useEffect(() => {
+    if (!pinnedMobile) return;
+    const hero = document.querySelector("[data-alarm-hero]");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setAlarmHeroVisible(entry.isIntersecting));
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [pinnedMobile, pathname]);
   const shown =
     visible && !nearFooter && !nearAnatomy && !onContactStep && !keyboardOpen && !photoOpen && !leadFocus;
-  const shownMobile = pinnedMobile ? !keyboardOpen && !photoOpen && !sheetOpen : shown && !sheetOpen;
+  // Номер — из настроек сайта (phoneRaw), без него — общий номер студии
+  const telRaw = (phoneRaw ?? PHONE_RAW).replace(/\D/g, "");
+  const callLabel = telRaw === PHONE_RAW ? `Позвонить ${PHONE}` : "Позвонить";
+  const shownMobile =
+    (pinnedMobile ? !alarmHeroVisible && !keyboardOpen && !photoOpen && !sheetOpen : shown && !sheetOpen) &&
+    !inlineCtaVisible && !coversControl;
 
 
 
@@ -165,7 +262,7 @@ export default function StickyCTA({
     <div
       data-sticky-cta={pinnedMobile ? "pinned" : undefined}
       className={cn(
-        "fixed z-70 transition-[opacity,transform] duration-250 ease-out",
+        "pointer-events-none fixed z-70 transition-[opacity,transform] duration-250 ease-out",
         "inset-x-0 bottom-0 lg:inset-x-auto lg:bottom-6 lg:right-6",
         shown ? "translate-y-0 opacity-100" : pinnedMobile ? "lg:hidden" : "hidden",
       )}
@@ -173,10 +270,11 @@ export default function StickyCTA({
     >
       {/* Мобайл: нижняя панель 64px; уступает низ экрана шиту «Анатомии» */}
       <div
+        ref={mobilePanel}
         inert={!shownMobile}
         className={cn(
-          "flex h-16 items-center gap-2 border-t border-line bg-[rgba(10,10,12,0.8)] px-4 shadow-sticky backdrop-blur-[16px] transition-[opacity,transform] duration-250 lg:hidden",
-          !shownMobile && "pointer-events-none translate-y-4 opacity-0",
+          "flex h-16 items-center gap-2 pb-[env(safe-area-inset-bottom)] box-content border-t border-line bg-[rgba(10,10,12,0.8)] px-4 shadow-sticky backdrop-blur-[16px] transition-[opacity,transform] duration-250 lg:hidden",
+          shownMobile ? "pointer-events-auto" : "invisible translate-y-4 opacity-0",
         )}
       >
         {pinnedMobile ? (
@@ -184,15 +282,15 @@ export default function StickyCTA({
           // а не открываем второй (шит «Расчёт по фото»)
           <a
             href={pathname === "/ustanovka-signalizacii" ? "#quiz" : "#alarm-form"}
-            className="ds-btn-primary ds-focus flex h-12 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-pill bg-ink px-3 text-body-sm sm:px-5 font-semibold text-bg transition-colors duration-250 active:bg-accent-pressed"
+            className="ds-btn-primary ds-focus flex h-12 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-pill bg-accent px-3 text-body-sm sm:px-5 font-semibold text-bg transition-colors duration-250 active:bg-accent-pressed"
           >
             Узнать цену
           </a>
         ) : (
           <button
             type="button"
-            onClick={openPhoto}
-            className="ds-btn-primary ds-focus h-12 min-w-0 flex-1 whitespace-nowrap rounded-pill bg-ink px-3 text-body-sm sm:px-5 font-semibold text-bg transition-colors duration-250 active:bg-accent-pressed"
+            onClick={onPhotoCta}
+            className="ds-btn-primary ds-focus h-12 min-w-0 flex-1 whitespace-nowrap rounded-pill bg-accent px-3 text-body-sm sm:px-5 font-semibold text-bg transition-colors duration-250 active:bg-accent-pressed"
           >
             Расчёт по фото
           </button>
@@ -217,24 +315,29 @@ export default function StickyCTA({
         >
           <Send size={20} className="text-telegram" />
         </a>
-        {phoneRaw && (
-          <a
-            href={`tel:+${phoneRaw.replace(/\D/g, "")}`}
-            aria-label="Позвонить"
-            className="ds-focus flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-pill border border-line bg-surface"
-            onClick={() => reachGoal(goals.PHONE_CLICK)}
-          >
-            <Phone size={20} className="text-ink" />
-          </a>
-        )}
+        <a
+          href={`tel:+${telRaw}`}
+          aria-label={callLabel}
+          className="ds-focus flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-pill border border-line bg-surface"
+          onClick={() => reachGoal(goals.PHONE_CLICK, { place: "sticky" })}
+        >
+          <Phone size={20} className="text-ink" />
+        </a>
       </div>
 
-      {/* Десктоп: капсула справа внизу */}
-      <div className="hidden items-center gap-3 rounded-pill border border-line bg-elevated p-2 pl-6 shadow-card lg:flex">
+      {/* Десктоп: капсула справа внизу; уходит, пока в кадре InlineCTA —
+          иначе ложится поверх его кнопки (/polirovka, 1440 px) */}
+      <div
+        inert={inlineCtaVisible}
+        className={cn(
+          "hidden items-center gap-3 rounded-pill border border-line bg-elevated p-2 pl-6 shadow-card transition-[opacity,transform] duration-250 lg:flex",
+          inlineCtaVisible ? "translate-y-4 opacity-0" : "pointer-events-auto",
+        )}
+      >
         <button
           type="button"
-          onClick={openPhoto}
-          className="ds-btn-primary ds-focus h-12 rounded-pill bg-ink px-6 text-body-sm font-semibold text-bg transition-colors duration-250 hover:bg-accent-hover hover:shadow-glow-accent active:bg-accent-pressed"
+          onClick={onPhotoCta}
+          className="ds-btn-primary ds-focus h-12 rounded-pill bg-accent px-6 text-body-sm font-semibold text-bg transition-colors duration-250 hover:bg-accent-hover hover:shadow-glow-accent active:bg-accent-pressed"
         >
           Расчёт по фото
         </button>
@@ -257,6 +360,14 @@ export default function StickyCTA({
           onClick={() => reachGoal(goals.TELEGRAM_CLICK)}
         >
           <Send size={20} className="text-telegram" />
+        </a>
+        <a
+          href={`tel:+${telRaw}`}
+          aria-label={callLabel}
+          className="ds-focus flex h-12 w-12 items-center justify-center rounded-pill border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
+          onClick={() => reachGoal(goals.PHONE_CLICK, { place: "sticky" })}
+        >
+          <Phone size={20} className="text-ink" />
         </a>
         {expanded ? (
           <a

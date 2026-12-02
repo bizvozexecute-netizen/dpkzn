@@ -13,6 +13,7 @@ interface SeoProseProps {
 export default function SeoProse({ html, className }: SeoProseProps) {
   return (
     <div
+      data-seo-text=""
       className={cn(
         "ds-prose-width",
         // [&_h2:first-child], не first:[&_h2]: второе компилировалось в «:first-child h2»
@@ -23,6 +24,9 @@ export default function SeoProse({ html, className }: SeoProseProps) {
         "[&_ul]:mt-4 [&_ul]:space-y-2 [&_li]:text-body [&_li]:text-ink-secondary [&_li]:list-disc [&_ul]:pl-5",
         "[&_ol]:mt-4 [&_ol]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-5",
         "[&_strong]:text-ink",
+        // Зона касания ссылок в тексте ≥ 44 px (решение владельца 24.11): вертикальный
+        // padding у строчного элемента расширяет область нажатия, не сдвигая строки
+        "[&_a]:py-[14px] [&_a]:[box-decoration-break:clone]",
         "[&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-line-strong [&_a]:transition-colors [&_a]:duration-150 hover:[&_a]:text-accent hover:[&_a]:decoration-[rgba(var(--accent-rgb),0.5)]",
         className,
       )}

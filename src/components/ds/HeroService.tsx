@@ -33,6 +33,14 @@ interface HeroServiceProps {
   crumbs?: Crumb[];
   /** Замена формы первого экрана (посадочные с одной формой ниже) */
   leadSlot?: React.ReactNode;
+  /** Оффер первого экрана из БД; без него показывается lead */
+  offer?: string;
+  /** Строка цены под H1 (аудит F7): «Стоимость от N ₽ · пояснение» — тексты из БД */
+  priceLine?: { label: string; value: string; note?: string } | null;
+  /** Подписи вторичных кнопок из БД */
+  photoAction?: string;
+  worksAction?: string;
+  worksActionShort?: string;
 }
 
 export default function HeroService({
@@ -49,9 +57,14 @@ export default function HeroService({
   leadSource = "hero:service",
   crumbs,
   leadSlot,
+  offer,
+  priceLine,
+  photoAction,
+  worksAction,
+  worksActionShort,
 }: HeroServiceProps) {
   return (
-    <section data-compact-hero={photoFirst || undefined} className="ds-fast-hero relative flex min-h-[520px] items-end overflow-hidden md:min-h-[620px]">
+    <section data-alarm-hero={leadSlot ? "" : undefined} data-compact-hero={photoFirst || undefined} className="ds-fast-hero relative flex min-h-[520px] items-end overflow-hidden md:min-h-[620px]">
       <HeroPoster src={poster} />
       {videoBase && <HeroLoop src={videoBase} />}
       <div className="ds-hero-scrim absolute inset-0" />
@@ -61,11 +74,19 @@ export default function HeroService({
         {!photoFirst && <Breadcrumbs items={crumbs ?? [{ label: h1 }]} className="mb-6" />}
 
         {!photoFirst && overline && <p className="mb-3 text-overline uppercase text-accent">{overline}</p>}
-        <h1 className="max-w-[18ch] font-display text-h1 text-ink">{h1.replace(/автосигнализации/gi, word => word.slice(0, 4) + "\u00ad" + word.slice(4))}</h1>
+        <h1 className="ds-hero-h1 max-w-[18ch] font-display text-h1 text-ink">{h1.replace(/автосигнализации/gi, word => word.slice(0, 4) + "\u00ad" + word.slice(4))}</h1>
         {/* Полный контраст, не ink-secondary: на светлых постерах (диски, хром)
             серый лид пропадал в фото, а на странице-мосте антикора он и есть
             главное сообщение. Тень — страховка на самых ярких кадрах. */}
-        <p className="mt-5 max-w-[52ch] text-body-lg text-ink [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]">{photoFirst ? "Защитим от сколов весь кузов или только зоны риска." : lead}</p>
+        <p className="mt-5 max-w-[52ch] text-body-lg text-ink [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]">{offer ?? lead}</p>
+
+        {priceLine && (
+          <p className="mt-4 flex flex-wrap items-baseline gap-x-2 text-body text-ink" data-hero-price="">
+            <span className="text-ink-secondary">{priceLine.label}</span>
+            <strong className="font-display text-h4 text-accent">{priceLine.value}</strong>
+            {priceLine.note && <span className="text-body-sm text-ink-secondary">· {priceLine.note}</span>}
+          </p>
+        )}
 
         {!photoFirst && usp.length > 0 && (
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
@@ -89,14 +110,13 @@ export default function HeroService({
         {!leadSlot && <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
           {/* На телефоне обе подписи целиком не влезают в 360 px — короткие
               показываются там, полные остаются в разметке */}
-          <Button href="#photo-estimate" variant={photoFirst ? "primary" : "secondary"} className="h-12 min-w-max flex-1 px-3 text-body-sm sm:flex-none sm:px-6 md:h-12">
-            <span className="sm:hidden">Расчёт по фото</span>
-            <span className="hidden sm:inline">Расчёт по фото</span>
-          </Button>
-          <Button href={worksHref} variant="ghost" className="h-12 flex-shrink-0 px-3 text-body-sm sm:px-6 md:h-12">
-            <span className="sm:hidden">Работы</span>
-            <span className="hidden sm:inline">Смотреть работы</span>
-          </Button>
+          {photoAction && <Button href="#photo-estimate" variant={photoFirst ? "primary" : "secondary"} className="h-12 min-w-max flex-1 px-3 text-body-sm sm:flex-none sm:px-6 md:h-12">
+            {photoAction}
+          </Button>}
+          {worksAction && <Button href={worksHref} variant="ghost" className="h-12 flex-shrink-0 px-3 text-body-sm sm:px-6 md:h-12">
+            <span className="sm:hidden">{worksActionShort ?? worksAction}</span>
+            <span className="hidden sm:inline">{worksAction}</span>
+          </Button>}
         </div>}
         {photoFirst && (
           <details className="mt-2 max-w-[480px]">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import InlineCTA from "@/components/ds/InlineCTA";
 
 import dynamic from "next/dynamic";
 import type { ServicePageData } from "@/lib/redesign/service-page";
@@ -35,10 +36,10 @@ import { cn } from "@/lib/utils";
  * должен попадать в бандл остальных шестнадцати страниц.
  */
 const UNIQUE_BLOCKS: Record<string, React.ComponentType> = {
-  PhotoComparison: dynamic(() => import("@/components/sections/PhotoComparison")),
-  CarBrandGrid: dynamic(() => import("@/components/sections/CarBrandGrid")),
-  BrandsGrid: dynamic(() => import("@/components/sections/BrandsGrid")),
-  PaintDepthLab: dynamic(() => import("@/components/sections/PaintDepthLab")),
+  PhotoComparison: dynamic(() => import("@/components/ds/TintLevels")),
+  CarBrandGrid: dynamic(() => import("@/components/ds/ChipGrid").then((m) => m.CarBrandGrid)),
+  BrandsGrid: dynamic(() => import("@/components/ds/ChipGrid").then((m) => m.BrandsGrid)),
+  PaintDepthLab: dynamic(() => import("@/components/ds/PaintDepthLab")),
 };
 
 interface ServiceTemplateProps {
@@ -90,7 +91,7 @@ function Section({
 }
 
 export default function ServiceTemplate({ data, whatsappUrl, telegramUrl, season, heroLeadSlot }: ServiceTemplateProps) {
-  const { service, carClasses, reviews, hero, quiz, related, crossSell, allReviewsUrl } = data;
+  const { service, carClasses, reviews, hero, quiz, related, crossSell, allReviewsUrl, copy, priceFrom } = data;
   const UniqueBlock = service.uniqueBlock ? UNIQUE_BLOCKS[service.uniqueBlock] : undefined;
   // Бейдж показан оверлайном над H1 — в строке фактов его не повторяем.
   const uspWithoutBadge = service.usp.filter((u) => u !== service.badge);
@@ -125,18 +126,33 @@ export default function ServiceTemplate({ data, whatsappUrl, telegramUrl, season
         // сколько людей из поиска по антикору ушло в плёнку и керамику
         leadSource={service.slug === "antikor" ? "antikor-bridge" : "hero:service"}
         leadSlot={heroLeadSlot}
+        offer={copy.heroOffer}
+        priceLine={priceFrom && copy.heroPriceLabel ? { label: copy.heroPriceLabel, value: priceFrom, note: copy.heroPriceNote } : null}
+        photoAction={copy.heroPhotoAction}
+        worksAction={copy.heroWorksAction}
+        worksActionShort={copy.heroWorksActionShort}
       />
 
       {/* Сезон — одной строкой между hero и прайсом, ведёт к расчёту сезонной услуги */}
       {seasonIsLive(season) && <SeasonBar offer={season} href={`${SEASON_HREF}#quiz`} compact />}
 
-      <Section title="Стоимость услуг" lead={service.h1} light="beam">
+      <Section title="Стоимость услуг" lead={copy.priceLead} light="beam">
         <PriceTable
           packages={service.packages}
           carClasses={carClasses}
           elementPrices={service.elementPrices}
           classHint="Не знаете класс автомобиля? При расчёте укажите марку и модель."
         />
+        {/* CTA после прайса (v10): своей формы нет — ведёт к квизу #quiz; тексты из БД */}
+        {copy.priceCtaTitle && <InlineCTA
+          className="mt-8"
+          place="price"
+          title={copy.priceCtaTitle}
+          lead={copy.priceCtaLead}
+          action={copy.priceCtaAction}
+          whatsappUrl={whatsappUrl}
+          telegramUrl={telegramUrl}
+        />}
       </Section>
 
       {service.slug === "ppf" && (
@@ -145,12 +161,21 @@ export default function ServiceTemplate({ data, whatsappUrl, telegramUrl, season
             <Image src="/images/portfolio/gallery/rolls-royce-IMG_3858.webp" alt="Rolls-Royce Cullinan в студии Detailing Place" width={640} height={360} sizes="(max-width: 640px) 100vw, 576px" className="aspect-video w-full rounded-lg object-cover" />
             <span className="mt-3 block text-body text-ink underline">Rolls-Royce Cullinan — посмотреть, как оклеили кузов целиком</span>
           </Link>
-          <a href="#quiz" className="ds-focus inline-block py-3 text-body-sm text-ink underline">Рассчитать оклейку моего автомобиля</a>
+          {/* CTA после кейса (v10) */}
+          {copy.casesCtaTitle && <InlineCTA
+            className="mt-8"
+            place="cases"
+            title={copy.casesCtaTitle}
+            lead={copy.casesCtaLead}
+            action={copy.casesCtaAction}
+            whatsappUrl={whatsappUrl}
+            telegramUrl={telegramUrl}
+          />}
         </Section>
       )}
 
       {service.hasBeforeAfter && service.beforeAfter && (
-        <Section title="До и после">
+        <Section title="До и после" lead={copy.beforeAfterLead}>
           <BeforeAfter
             before={service.beforeAfter.before}
             after={service.beforeAfter.after}
@@ -158,13 +183,43 @@ export default function ServiceTemplate({ data, whatsappUrl, telegramUrl, season
             afterLabel={service.beforeAfter.afterLabel}
             alt={service.h1}
           />
+          {/* CTA после кейса: на /ppf он уже стоит под примером оклейки */}
+          {service.slug !== "ppf" && copy.casesCtaTitle && (
+            <InlineCTA
+              className="mt-8"
+              place="cases"
+              title={copy.casesCtaTitle}
+              lead={copy.casesCtaLead}
+              action={copy.casesCtaAction}
+              whatsappUrl={whatsappUrl}
+              telegramUrl={telegramUrl}
+            />
+          )}
         </Section>
       )}
 
       {UniqueBlock && <UniqueBlock />}
 
+      {/* Сравнение процентов на /tonirovka — это фото работ студии: CTA после
+          кейса ставим под ним, если на странице нет блока «до и после» со своим
+          CTA (замечание арт-директора). Тексты — те же casesCta из БД. */}
+      {service.uniqueBlock === "PhotoComparison" &&
+        !(service.hasBeforeAfter && service.beforeAfter) &&
+        copy.casesCtaTitle && (
+          <Section>
+            <InlineCTA
+              place="cases"
+              title={copy.casesCtaTitle}
+              lead={copy.casesCtaLead}
+              action={copy.casesCtaAction}
+              whatsappUrl={whatsappUrl}
+              telegramUrl={telegramUrl}
+            />
+          </Section>
+        )}
+
       {service.process.length > 0 && (
-        <Section title="Как мы работаем" deferredClass="[--section-height:860px]">
+        <Section title="Как мы работаем" lead={copy.processLead} deferredClass="[--section-height:860px]">
           <ProcessTimeline steps={service.process} />
         </Section>
       )}
@@ -192,7 +247,7 @@ export default function ServiceTemplate({ data, whatsappUrl, telegramUrl, season
         </Section>
       )}
 
-      <Section title="Отзывы клиентов" deferredClass="[--section-height:650px]">
+      <Section title="Отзывы клиентов" lead={copy.reviewsLead} deferredClass="[--section-height:650px]">
         <ReviewsRail reviews={reviews} allReviewsUrl={allReviewsUrl} />
       </Section>
 
@@ -201,7 +256,7 @@ export default function ServiceTemplate({ data, whatsappUrl, telegramUrl, season
       </Section>
 
       {related.length > 0 && (
-        <Section title="Также вам может быть интересно" deferredClass="[--section-height:1500px]">
+        <Section title="Также вам может быть интересно" lead={copy.relatedLead || undefined} deferredClass="[--section-height:1500px]">
           <div className="grid gap-4 sm:grid-cols-3">
             {related.map((r) => (
               <ServiceCard

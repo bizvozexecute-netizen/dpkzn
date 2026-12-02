@@ -6,19 +6,21 @@ import Reveal from "./Reveal";
  */
 interface ProcessTimelineProps {
   steps: { title: string; description: string }[];
+  /** Узкая колонка (половина контейнера): не больше двух колонок шагов */
+  compact?: boolean;
 }
 
 const COLS: Record<number, string> = {
   3: "md:grid-cols-3",
-  4: "md:grid-cols-4",
-  5: "md:grid-cols-5",
+  4: "md:grid-cols-2 lg:grid-cols-4",
+  5: "md:grid-cols-3 lg:grid-cols-5",
 };
 
-export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
+export default function ProcessTimeline({ steps, compact = false }: ProcessTimelineProps) {
   if (steps.length === 0) return null;
 
   return (
-    <div className={`grid gap-8 ${COLS[steps.length] ?? "md:grid-cols-3"}`}>
+    <div className={`grid gap-8 ${compact ? "sm:grid-cols-2" : COLS[steps.length] ?? "md:grid-cols-3"}`}>
       {steps.map((step, i) => (
         <Reveal key={step.title} delay={i * 80}>
           <div className="ds-nums flex items-center gap-3">

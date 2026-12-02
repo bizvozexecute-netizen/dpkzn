@@ -1,6 +1,6 @@
 # 02 — Дизайн-система «Dark Studio» · dpkzn.ru
 
-Пара к файлу `02-design-tokens.json`. Термины токенов: `bg` #0A0A0C, `surface` #141418, `line` rgba(255,255,255,.08), `ink` #F5F5F7, `ink-secondary` #8E8E93, `accent` = CSS-переменная (вариант выбирается в §2).
+Пара к файлу `02-design-tokens.json`. Термины токенов: `bg` #0A0A0C, `surface` #141418, `line` rgba(255,255,255,.08), `ink` #F5F5F7, `ink-secondary` #A1A1A8 (v10, D17; было #8E8E93), `accent` = CSS-переменная, в v10 — #FFDA35 (см. §v10 ниже; варианты в §2 — история выбора).
 
 ---
 
@@ -179,3 +179,19 @@
 - Тап-зоны ≥ 44px. Слайдеры и анатомия управляются с клавиатуры.
 - Один H1 на страницу; заголовки секций — H2 (SEO-структура из инвентаризации не ломается).
 - Изображения: WebP/AVIF, `next/image`, размеры заданы (CLS 0); hero — `priority`.
+
+
+## v10 — состояние кода (18.11.2026)
+
+Источник: макеты Claude Design v10 (Spec, States, Motion). Дельта токенов — `02-design-tokens.json → v10_delta`, реализация — `src/styles/tokens.css`.
+
+- **Цвет.** Акцент — фирменный жёлтый `#FFDA35` (hover `#FFE36A`, pressed `#E6C21F`): primary-кнопка-капсула, выделение. Латунь `#C9A66B` (`--brass`, `bg-brass`, `.ds-section-num`) — тихий второй акцент, не для кнопок. Вторичный текст `#A1A1A8` (7,7:1); `ink-tertiary` для текста не используется.
+- **Типографика.** Unbounded (display), Inter (текст), JetBrains Mono (`--font-mono`, класс `.ds-mono`: 12px, 0.08em, caps) — номера секций и метки.
+- **Ритм.** `.ds-section` 48/64 px, `.ds-container` 16 px на мобильном. `.ds-corners` — рамка с латунными уголками. `.ds-tap` — 44×44 px.
+- **Моушен.** Reveal 12px (мобайл) / 16px (десктоп) через `--reveal-shift`; ParallaxImg ±2% (размах 4%) только ≥1024 px; HeroLoop не стартует при reduce-motion. `prefers-reduced-motion`: анимации 1 ms, reveal сразу видим и без сдвига во всех вариантах (up, line, scale: `opacity: 1; transform: none` с `!important`), спиннер статичен. Без WebGL и новых библиотек.
+- **Состояния.** `Button loading` — `aria-busy`, disabled, спиннер. Квиз: понятная ошибка телефона (`role=alert`, `aria-describedby`), ошибка отправки с сохранёнными ответами и кнопкой «Отправить ещё раз», успех со следующим шагом по `isWorkingHours()` (канал ответа, часы, звонок).
+- **Слой конверсии.** `StickyCTA` — «Расчёт по фото» + WhatsApp + Telegram + звонок (мобайл и десктоп; Max на десктопе). `InlineCTA` — после прайса и кейсов, своей формы нет: скроллит к `#quiz` (подставляет пакет через `ds:quiz-preset`), без квиза ведёт на `/#quiz`. `TrustBlock` — гарантии, отзывы Яндекс Карт, адрес; выводит только переданные реальные данные.
+- **Цели Метрики.** `inline_cta_click {place}`, `sticky_photo_click`, `phone_click {place}`, `whatsapp_click`, `telegram_click`, `form_error {form: quiz}`, `paint_lab_cta_click` (CTA PaintDepthLab → квиз #quiz), `paint_lab_interact`. Прокрутка к форме у всех призывов — общий `scrollToForm()` (src/lib/redesign/scroll-to-form.ts): вторую форму не создаёт, учитывает reduced-motion, переносит фокус в форму.
+- **Устаревшие токены globals.css.** `--color-accent-gold` и `--color-accent-lime` — алиасы `var(--accent)` (#FFDA35); старое золото #D4B830 удалено. Латунь #C9A66B — только `--brass`.
+- **Уникальные блоки услуг** перенесены из `components/sections/*` (удалено) в DS: `ChipGrid` (BrandsGrid + CarBrandGrid), `TintLevels` (PhotoComparison), `PaintDepthLab`.
+- Витрина: `/dev/ui`.

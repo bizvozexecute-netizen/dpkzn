@@ -32,7 +32,8 @@ export function QuickChannels({ source, whatsappUrl, telegramUrl, phone, phoneRa
   return (
     // На телефоне три подписи в одну строку не влезают (обрезались до «Wha…»):
     // мессенджеры — парой, звонок с номером — во всю ширину под ними
-    <div className={cn("grid grid-cols-2 gap-2 sm:flex sm:gap-3", className)}>
+    // На 320 px и пара не влезает («WhatsApp» обрезался) — до 360 px в столбик
+    <div className={cn("grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap sm:gap-3", className)}>
       <a
         href={whatsappUrl}
         target="_blank"
@@ -55,7 +56,7 @@ export function QuickChannels({ source, whatsappUrl, telegramUrl, phone, phoneRa
       </a>
       <a
         href={`tel:+${phoneRaw.replace(/\D/g, "")}`}
-        className={cn(CHANNEL, "col-span-2")}
+        className={cn(CHANNEL, "min-[360px]:col-span-2")}
         aria-label={`Позвонить ${phone}`}
         onClick={() => reachGoal(goals.PHONE_CLICK, params)}
       >

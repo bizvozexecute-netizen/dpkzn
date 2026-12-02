@@ -205,7 +205,7 @@ export default function CarPicker({
               <button
                 type="button"
                 onClick={() => setManual(true)}
-                className="ds-focus rounded-sm text-caption text-ink-tertiary underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-ink"
+                className="ds-focus inline-flex min-h-11 items-center rounded-sm text-caption text-ink-tertiary underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-ink"
               >
                 Не нашли модель? Выбрать класс вручную
               </button>

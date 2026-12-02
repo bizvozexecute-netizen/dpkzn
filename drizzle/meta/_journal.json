@@ -43,6 +43,13 @@
       "when": 1794837805075,
       "tag": "0005_alarm_landings",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1795132800000,
+      "tag": "0006_service_copy",
+      "breakpoints": true
     }
   ]
 }

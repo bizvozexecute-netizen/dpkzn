@@ -83,6 +83,9 @@ export default function PortfolioGrid({ items, allTags, wideSlugs }: PortfolioGr
             // Верхняя карточка — LCP страницы: без priority она лежит в lazy
             // и LCP уезжает за 6 секунд
             priority={i === 0}
+            // Список длинный: префетч каждого кейса в экране грузил RSC-запросы
+            // и главный поток на старте (TBT на /portfolio до 530 мс)
+            prefetch={false}
           />
         ))}
       </div>

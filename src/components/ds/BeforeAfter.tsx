@@ -102,10 +102,10 @@ export default function BeforeAfter({
         <Image src={before} alt="" fill sizes="(max-width: 768px) 100vw, 1200px" className="object-cover" />
       </div>
 
-      <span className="pointer-events-none absolute left-4 top-4 rounded-sm bg-[rgba(10,10,12,0.8)] px-2 py-1 text-overline uppercase text-ink">
+      <span className="pointer-events-none absolute left-4 top-4 max-w-[calc(50%-1.5rem)] rounded-sm bg-[rgba(10,10,12,0.8)] px-2 py-1 text-overline uppercase text-ink hyphens-auto [overflow-wrap:anywhere]">
         {beforeLabel}
       </span>
-      <span className="pointer-events-none absolute right-4 top-4 rounded-sm bg-[rgba(10,10,12,0.8)] px-2 py-1 text-overline uppercase text-ink">
+      <span className="pointer-events-none absolute right-4 top-4 max-w-[calc(50%-1.5rem)] rounded-sm text-right bg-[rgba(10,10,12,0.8)] px-2 py-1 text-overline uppercase text-ink hyphens-auto [overflow-wrap:anywhere]">
         {afterLabel}
       </span>
 
