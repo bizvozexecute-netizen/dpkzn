@@ -24,14 +24,24 @@
 }
 
 :root {
-  /* Акцент — латунь (решение владельца 02.09: «почему всё жёлтое»).
-     Янтарь #f5a623 кричал на каждой кнопке; латунь — ювелирная деталь на
-     чёрном лаке: выделение, тонкие линии, подсветка зон. CTA — цвета слоновой
-     кости (см. Button), акцент им не нужен. */
-  --accent: #c9a66b;
-  --accent-hover: #d8b87e;
-  --accent-pressed: #b08f55;
-  --accent-rgb: 201, 166, 107;
+  /* Акцент — фирменный жёлтый Detailing Place #FFDA35 (решение владельца
+     18.11.2026, макет v10, D1). Контраст на #0A0A0C — 14,5:1.
+     Латунь #C9A66B — тихий второй акцент: номера секций, линии шагов, рамки
+     с уголками. Для кнопок латунь не используется. */
+  --accent: #ffda35;
+  --accent-hover: #ffe36a;
+  --accent-pressed: #e6c21f;
+  --accent-rgb: 255, 218, 53;
+  --brass: #c9a66b;
+  --brass-rgb: 201, 166, 107;
+
+  /* Минимальная тап-зона (D17, ТЗ): кнопки, ссылки, чипы, каналы */
+  --size-tap: 44px;
+
+  /* Моушен v10 (D19): reveal 16px (на мобильном 12px), параллакс до 4%
+     только на десктопе */
+  --reveal-shift: 12px;
+  --parallax-max: 0;
 
   /* Моушен (ДС §5). Держим обычными переменными: в Tailwind 4 нет namespace
      для duration, а компонентам нужны именно эти пять значений. */
@@ -40,6 +50,9 @@
   --dur-slow: 400ms;
   --dur-reveal: 600ms;
   --dur-hero: 800ms;
+}
+@media (min-width: 768px) {
+  :root { --reveal-shift: 16px; --parallax-max: 0.04; }
 }
 
 @theme inline {
@@ -52,13 +65,16 @@
   --color-line-strong: rgba(255, 255, 255, 0.14);
 
   --color-ink: #f5f5f7;
-  --color-ink-secondary: #8e8e93;
-  --color-ink-tertiary: #6e6e73;
+  /* D17: secondary #A1A1A8 (7,7:1). Tertiary поднят с #6e6e73 (3,9:1) до
+     #8a8a90 (≈5,6:1 на bg, ≈5,2:1 на surface) — аудит F1: им набраны подписи. */
+  --color-ink-secondary: #a1a1a8;
+  --color-ink-tertiary: #8a8a90;
 
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-pressed: var(--accent-pressed);
   --color-accent-subtle: rgba(var(--accent-rgb), 0.12);
+  --color-brass: var(--brass);
 
   --color-success: #30d158;
   --color-warning: #ffd60a;
@@ -73,6 +89,7 @@
   --font-display: "Ruble", var(--font-unbounded), "Arial Black", ui-sans-serif, sans-serif;
   --font-text: "Ruble", var(--font-inter), -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Ruble", var(--font-inter), -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
 
   /* Крупные размеры — clamp, чтобы не плодить брейкпоинты (tokens.typography.fluid) */
   --text-display-1: clamp(2.75rem, 1.2rem + 6.5vw, 6rem);
@@ -170,14 +187,24 @@
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1rem;
 }
 
 /* Длинные слова в заголовках должны помещаться даже на узких экранах. */
 .site-content :is(h1, h2, h3, h4, h5, h6) {
   min-width: 0;
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  overflow-wrap: break-word;
+  /* Без автопереносов внутри слов («стои-мость»): слово ломается, только
+     если целиком не помещается в строку. */
+  hyphens: manual;
+  text-wrap: balance;
+}
+/* H1 первого экрана: без автопереносов внутри слов (аудит F6) — только мягкие
+   переносы, расставленные вручную; слово ломается лишь если не влезает целиком. */
+.site-content .ds-hero-h1 {
+  hyphens: manual;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 @media (max-width: 480px) {
   .site-content h1 {
@@ -199,16 +226,46 @@
   .ds-container { padding-inline: 3rem; }
 }
 
-/* Воздух вместо давления (ДС принцип 3): 64–96 мобайл, 120–160 десктоп */
-.ds-section { padding-block: 4rem; }
-.ds-section-sm { padding-block: 3.5rem; }
-.ds-section-lg { padding-block: 6rem; }
+/* Ритм секций v10 (D10, аудит п. 8): 48 мобайл / 64 десктоп. Прежние
+   120 px давали «пустые экраны» между блоками на 375. */
+.ds-section { padding-block: 3rem; }
+.ds-section-sm { padding-block: 2.5rem; }
+.ds-section-lg { padding-block: 4rem; }
 
 @media (min-width: 768px) {
-  .ds-section { padding-block: 7.5rem; }
-  .ds-section-sm { padding-block: 5rem; }
-  .ds-section-lg { padding-block: 10rem; }
+  .ds-section { padding-block: 4rem; }
+  .ds-section-sm { padding-block: 3rem; }
+  .ds-section-lg { padding-block: 6rem; }
 }
+
+/* Номер секции и моно-метка (v10, JetBrains Mono 12px, 0.08em, caps) */
+.ds-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ds-section-num { color: var(--brass); }
+
+/* Рамка с уголками (Carbon & Brass): латунные уголки поверх тонкой линии */
+.ds-corners {
+  position: relative;
+  border: 1px solid var(--color-line);
+  background:
+    linear-gradient(var(--brass), var(--brass)) top left / 12px 1px,
+    linear-gradient(var(--brass), var(--brass)) top left / 1px 12px,
+    linear-gradient(var(--brass), var(--brass)) top right / 12px 1px,
+    linear-gradient(var(--brass), var(--brass)) top right / 1px 12px,
+    linear-gradient(var(--brass), var(--brass)) bottom left / 12px 1px,
+    linear-gradient(var(--brass), var(--brass)) bottom left / 1px 12px,
+    linear-gradient(var(--brass), var(--brass)) bottom right / 12px 1px,
+    linear-gradient(var(--brass), var(--brass)) bottom right / 1px 12px;
+  background-repeat: no-repeat;
+}
+
+/* Тап-зона не меньше 44 px (D17) */
+.ds-tap { min-height: var(--size-tap); min-width: var(--size-tap); }
 
 /* Свет как в боксе: радиальные «прожекторы» над секциями */
 .ds-studio-spot {
@@ -286,11 +343,11 @@ main { counter-reset: ds-sec; }
 .ds-reveal--line[data-revealed="true"] { transform: none; }
 .ds-reveal-line-inner {
   display: block;
-  transform: translateY(115%);
   transition: transform var(--dur-reveal, 600ms) var(--ease-out);
 }
-.ds-reveal--line[data-revealed="true"] .ds-reveal-line-inner { transform: translateY(0); }
-.ds-reveal--scale { transform: scale(0.96) translateY(12px); }
+.ds-reveal--line[data-revealed="true"] .ds-reveal-line-inner { transform: none; }
+.ds-reveal--line[data-reveal-armed]:not([data-revealed="true"]) .ds-reveal-line-inner { transform: translateY(115%); }
+.ds-reveal.ds-reveal--scale[data-reveal-armed]:not([data-revealed="true"]) { transform: scale(0.96) translateY(12px); }
 
 /* Цвет текста primary-кнопки — отдельным классом: tailwind-merge в cn()
    считает text-bg (цвет) и text-body (кегль) одной группой и выкидывал
@@ -310,8 +367,8 @@ main { counter-reset: ds-sec; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* Латунь заезжает под тёмный текст кнопки цвета слоновой кости */
-  background: var(--accent);
+  /* Светлая шторка заезжает под тёмный текст жёлтой капсулы */
+  background: var(--accent-hover);
   transform: translateX(-101%);
   transition: transform var(--dur-base, 250ms) var(--ease-out);
 }
@@ -406,10 +463,15 @@ main { counter-reset: ds-sec; }
 
 /* Scroll-reveal: единственная анимация появления на сайте (ДС §5).
    Только opacity и transform — никаких height/top в кадре. */
+/* Прячем до появления только элементы, которые скрипт «взвёл» (ниже первого
+   экрана, наблюдатель работает): без JS контент виден сразу, а через 2,5 с
+   запасной таймер показывает всё, даже если наблюдатель не сработал. */
 .ds-reveal {
-  opacity: 0;
-  transform: translateY(24px);
   transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+}
+.ds-reveal[data-reveal-armed]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translateY(var(--reveal-shift));
 }
 .ds-reveal[data-revealed="true"] {
   opacity: 1;
@@ -431,9 +493,13 @@ main { counter-reset: ds-sec; }
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
   }
-  .ds-reveal {
-    opacity: 1;
-    transform: none;
+  /* !important: варианты reveal (--scale, line-inner в состоянии data-revealed)
+     имеют селекторы специфичнее, при reduce сдвига не должно остаться ни у одного */
+  .ds-reveal,
+  .ds-reveal--scale,
+  .ds-reveal-line-inner {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -809,6 +875,26 @@ main { counter-reset: ds-sec; }
     grid-column: 1;
     padding: 0;
   }
+  /* Карточка пакета: флекс вместо грида. В гриде длинное название одним
+     словом («Восстановительная» на /polirovka при 375 px) не помещалось в
+     колонку рядом с ценой и залезало под подпись «1 класс». Теперь колонка
+     названия не уже самого длинного слова: если рядом с ценой места нет,
+     цена переносится строкой ВЫШЕ названия (wrap-reverse), а не под кнопку
+     «В расчёт» (замечание 02.09). Когда место есть — вид прежний. */
+  .ds-price:not(.ds-elements) tbody tr {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: flex-end;
+    row-gap: 0.5rem;
+  }
+  .ds-price:not(.ds-elements) th[scope="row"] {
+    flex: 1 1 0%;
+    width: auto;
+  }
+  .ds-price:not(.ds-elements) tbody td[data-cls] {
+    flex: none;
+    margin-left: auto;
+  }
   /* Разделители на мобиле — у строки-карточки, не у ячеек грида */
   .ds-price th[scope="row"],
   .ds-price td {
@@ -863,6 +949,23 @@ main { counter-reset: ds-sec; }
     padding-block: 0.875rem;
     align-items: center;
   }
+  /* Поэлементный прайс: на 320 px длинное слово названия («отдельного»)
+     залезало под «1 класс». Флекс с переносом: цена уходит строкой ниже,
+     вправо, только если рядом с названием ей не хватает места. */
+  .ds-elements tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    row-gap: 0.25rem;
+  }
+  .ds-elements tbody th[scope="row"] {
+    flex: 1 1 0%;
+    width: auto;
+  }
+  .ds-elements tbody td {
+    flex: none;
+    margin-left: auto;
+  }
 }
 
 /* Поэлементный список сворачивается стилем: цены остаются в разметке */
@@ -872,3 +975,17 @@ main { counter-reset: ds-sec; }
 
 
 
+
+/* Спиннер состояния «Отправка…» (States v10). При reduce-motion — статичное кольцо */
+.ds-spinner {
+  width: 1em;
+  height: 1em;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: ds-spin 0.8s linear infinite;
+}
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ds-spinner { animation: none; border-right-color: currentColor; opacity: 0.6; }
+}

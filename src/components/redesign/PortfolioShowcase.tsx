@@ -1,13 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "@/components/ds/icons";
-import { cn } from "@/lib/utils";
+import Button from "@/components/ds/Button";
 
 /**
- * Витрина портфолио на главной (03-template-home.md §6).
- *
- * Первая работа занимает две колонки и выше остальных: фото машины — главный
- * визуальный актив студии, мелкая равномерная сетка его обесценивает.
+ * Кейсы на главной (макет v10, секция 04): три карточки 4:3 с реальными
+ * фото работ, «Все работы» и CTA «Хочу так же» сразу после кейсов (Планка п. 4).
  */
 export interface ShowcaseItem {
   slug: string;
@@ -20,49 +17,41 @@ export default function PortfolioShowcase({ items }: { items: ShowcaseItem[] }) 
   if (items.length === 0) return null;
 
   return (
-    <section
-      className="ds-section ds-beam ds-numbered"
-      data-gate-new="витрина портфолио на главной (ТЗ главной §6): раньше блок дорисовывался скриптом и в разметку не попадал"
-    >
-      <div className="ds-container relative">
-        <span aria-hidden="true" className="ds-secnum" />
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-h2 text-ink">Примеры наших работ</h2>
-          <Link
-            href="/portfolio"
-            className="ds-focus inline-flex min-h-11 items-center gap-1.5 rounded-sm text-body-sm text-ink transition-colors duration-150 hover:text-accent"
-          >
-            Все работы
-            <ArrowRight size={16} />
-          </Link>
+    <section id="cases" className="ds-container home-sec ds-defer-layout [--section-height:1100px]" aria-labelledby="cases-h">
+      <div className="home-sh">
+        <div>
+          <p className="home-mono">
+            <span className="home-brass">04 /</span> Примеры наших работ
+          </p>
+          <h2 id="cases-h">Кейсы</h2>
         </div>
-
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {items.map((item, i) => (
-            <Link
-              key={item.slug}
-              href={`/portfolio/${item.slug}`}
-              className={cn(
-                "ds-focus group relative overflow-hidden rounded-lg border border-line",
-                i === 0 ? "md:col-span-2 md:h-[520px]" : "h-[380px]",
-                i !== 0 && "h-[280px] md:h-[380px]",
-              )}
-            >
+        <Button href="/portfolio" variant="secondary">
+          Все работы
+        </Button>
+      </div>
+      <div className="home-cards">
+        {items.map((item) => (
+          <Link key={item.slug} href={`/portfolio/${item.slug}`} className="home-card ds-focus">
+            <div className="home-card__img">
               <Image
                 src={item.image}
                 alt={`${item.car} — ${item.tags.join(", ")}`}
                 fill
-                sizes={i === 0 ? "(max-width: 768px) 100vw, 1200px" : "(max-width: 768px) 100vw, 600px"}
-                className="object-cover transition-transform duration-400 ease-out md:group-hover:scale-[1.06]"
+                sizes="(max-width: 767px) 100vw, 400px"
+                className="object-cover"
               />
-              <div className="ds-hero-scrim absolute inset-0" />
-              <div className="absolute inset-x-0 bottom-0 p-6">
-                <p className="font-display text-h4 text-ink">{item.car}</p>
-                <p className="mt-1 text-caption text-ink-secondary">{item.tags.join(" · ")}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
+            </div>
+            <div className="home-card__body">
+              <strong>{item.car}</strong>
+              <span className="home-mono">{item.tags.join(" · ")}</span>
+            </div>
+          </Link>
+        ))}
+      </div>
+      <div className="mt-5">
+        <Button href="#photo-estimate" className="w-full max-[359px]:px-3 max-[359px]:text-[13px] sm:w-auto">
+          Хочу так же — расчёт по фото
+        </Button>
       </div>
     </section>
   );

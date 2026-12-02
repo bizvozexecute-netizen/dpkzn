@@ -33,8 +33,10 @@ export function PriceClassSelector({
   return (
     <div className="md:hidden">
       <p className="mb-3 text-body-sm font-semibold text-ink">Выберите класс автомобиля</p>
-      <div className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none]">
-        <div className="flex gap-2">
+      {/* Переносом, а не прокруткой вбок: «4 класс» и «5 класс» обрезались
+          краем экрана на 320–375 px и выглядели как отсутствующие */}
+      <div>
+        <div className="flex flex-wrap gap-2">
           {classes.map((cc, i) => (
             <button
               key={cc.id}

@@ -64,7 +64,26 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
   return (
     <>
       {spread ? (
-        <CaseSpread data={spread} car={item.car} serviceName={item.serviceName} tags={item.tags} />
+        <>
+          <CaseSpread data={spread} car={item.car} serviceName={item.serviceName} tags={item.tags} />
+          {item.gallery.length > 0 && (
+            <section aria-labelledby="case-gallery" className="pt-12 md:pt-16">
+              <div className="ds-container">
+                <p className="text-overline uppercase text-ink-tertiary">
+                  <span className="text-accent">Фотоотчёт /</span> {item.gallery.length} фото
+                </p>
+                <h2 id="case-gallery" className="mt-2 font-display text-h3 text-ink">
+                  Фото работы
+                </h2>
+                <GalleryLightbox
+                  images={item.gallery}
+                  alt={`${item.car} — ${item.serviceName ?? "детейлинг"}`}
+                  priorityFirst={false}
+                />
+              </div>
+            </section>
+          )}
+        </>
       ) : (
         <section className="pt-28 md:pt-40">
           <div className="ds-container">
@@ -96,7 +115,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
 
       {/* Соседние кейсы */}
       <div className="ds-container">
-        <div className="mt-12 flex items-center justify-between gap-4 border-t border-line pt-6">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-6">
           {nav.prev ? (
             <Link
               href={`/portfolio/${nav.prev.slug}`}

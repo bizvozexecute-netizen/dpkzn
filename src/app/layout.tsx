@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Unbounded } from "next/font/google";
+import { Inter, JetBrains_Mono, Unbounded } from "next/font/google";
 import "@/styles/globals.css";
 
 // Веса не перечисляем: обе гарнитуры вариативные, и список весов заставляет
@@ -18,6 +18,15 @@ const inter = Inter({
 const unbounded = Unbounded({
   subsets: ["cyrillic"],
   variable: "--font-unbounded",
+  display: "optional",
+  preload: false,
+});
+
+// Моно-метки v10 (номера секций, факты, цены-«от»): JetBrains Mono, один вес.
+const jetbrains = JetBrains_Mono({
+  subsets: ["cyrillic"],
+  weight: ["500"],
+  variable: "--font-jetbrains",
   display: "optional",
   preload: false,
 });
@@ -61,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className={`${inter.variable} ${unbounded.variable}`}>
+    <html lang="ru" className={`${inter.variable} ${unbounded.variable} ${jetbrains.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

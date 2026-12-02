@@ -114,7 +114,7 @@ export default function PriceTable({
                         pkg.isPopular && "md:bg-surface",
                       )}
                     >
-                      <span className="block font-display text-h4 text-ink">{pkg.name}</span>
+                      <span className="block hyphens-auto font-display text-h4 text-ink [overflow-wrap:anywhere]">{pkg.name}</span>
                       {pkg.isPopular && <PopularBadge className="mt-2 inline-block" />}
                       {pkg.description && (
                         <span className="mt-1.5 block text-body-sm text-ink-secondary">{pkg.description}</span>
@@ -156,36 +156,50 @@ export default function PriceTable({
 
       {/* Пакеты без классов и одна позиция */}
       {!isMatrix && (
-        <div className={cn("grid gap-4", packages.length > 1 ? "md:grid-cols-3" : "max-w-xl")}>
-          {packages.map((pkg) => (
-            <div
-              key={pkg.name}
-              className={cn(
-                "flex flex-col rounded-lg border bg-surface p-6",
-                pkg.isPopular ? "border-line-strong" : "border-line",
-              )}
-            >
-              {pkg.isPopular && <PopularBadge className="mb-3 self-start" />}
-              <p className="font-display text-h4 text-ink">{pkg.name}</p>
-              {pkg.description && <p className="mt-1 text-body-sm text-ink-secondary">{pkg.description}</p>}
+        <div className={cn("grid gap-4", packages.length > 1 && "md:grid-cols-3")}>
+          {packages.map((pkg) => {
+            // Один тариф: на планшете и десктопе карточка во всю ширину сетки
+            // в три колонки (название и цена → состав → кнопка), а не одиночная
+            // карточка в левой трети с пустым рядом (замечание арт-директора).
+            const single = packages.length === 1;
+            return (
+              <div
+                key={pkg.name}
+                className={cn(
+                  "flex flex-col rounded-lg border bg-surface p-6",
+                  single &&
+                    "md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(11rem,14rem)] md:items-center md:gap-10 md:p-8",
+                  pkg.isPopular ? "border-line-strong" : "border-line",
+                )}
+              >
+                <div className="flex min-w-0 flex-col">
+                  {pkg.isPopular && <PopularBadge className="mb-3 self-start" />}
+                  <p className="font-display text-h4 text-ink">{pkg.name}</p>
+                  {pkg.description && <p className="mt-1 text-body-sm text-ink-secondary">{pkg.description}</p>}
 
-              <p className="ds-nums mt-4 font-display text-price text-ink">
-                <PriceValue value={pkg.classPrices[0]} />
-              </p>
+                  <p className="ds-nums mt-4 font-display text-price text-ink">
+                    <PriceValue value={pkg.classPrices[0]} />
+                  </p>
+                </div>
 
-              {pkg.features.length > 0 && (
-                <ul className="mt-4 space-y-2">
-                  {pkg.features.map((f) => (
-                    <li key={f}>
-                      <Feature text={f} className="text-body-sm" />
-                    </li>
-                  ))}
-                </ul>
-              )}
+                {pkg.features.length > 0 ? (
+                  <ul className={cn("mt-4 min-w-0 space-y-2", single && "md:mt-0")}>
+                    {pkg.features.map((f) => (
+                      <li key={f}>
+                        <Feature text={f} className="text-body-sm" />
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  single && <span className="hidden md:block" aria-hidden="true" />
+                )}
 
-              <AddToQuizButton packageName={pkg.name} fullWidth />
-            </div>
-          ))}
+                <div className={cn("mt-auto", single && "md:mt-0 md:[&>*]:mt-0")}>
+                  <AddToQuizButton packageName={pkg.name} fullWidth />
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
 

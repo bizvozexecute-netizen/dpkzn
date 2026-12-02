@@ -1,3 +1,4 @@
+import { getServiceCopy, type ServiceCopy } from "@/lib/db/queries/service-copy";
 import { getAllServices, getCarClassesForPricing, getService } from "@/lib/db/queries/services";
 import { getVisibleReviews } from "@/lib/db/queries/content";
 import { getSettings } from "@/lib/db/queries/settings";
@@ -22,6 +23,10 @@ export interface ServicePageData {
   related: { slug: string; href: string; title: string; tagline: string; priceFrom: string | null; image: string }[];
   crossSell?: { title: string; text: string; href: string; image: string };
   allReviewsUrl: string;
+  /** Тексты блоков из БД (page_copy) */
+  copy: ServiceCopy;
+  /** Стартовая цена из прайса страницы, «от N ₽» */
+  priceFrom: string | null;
 }
 
 /** Название услуги без «в Казани…» — как в текущем блоке «Также вам может быть интересно». */
@@ -61,6 +66,8 @@ export function getServicePageData(slug: string): ServicePageData | null {
 
   return {
     service,
+    copy: getServiceCopy(slug),
+    priceFrom: priceFromOf(service),
     carClasses: getCarClassesForPricing(),
     reviews: getVisibleReviews(),
     hero: getHeroMedia(slug),

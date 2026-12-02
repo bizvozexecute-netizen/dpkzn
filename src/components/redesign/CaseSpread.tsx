@@ -28,7 +28,7 @@ export default function CaseSpread({ data, car, serviceName, tags }: CaseSpreadP
     <>
       {/* Хедер-фото 21:9 со скримом */}
       <section className="relative flex min-h-[420px] items-end overflow-hidden md:aspect-[21/9] md:min-h-[520px]">
-        <Image src={data.hero} alt={`${car} — ${serviceName ?? tags.join(", ")}`} fill priority quality={80} sizes="100vw" className="object-cover" />
+        <Image src={data.hero} alt={`${car} — ${serviceName ?? tags.join(", ")}`} fill priority fetchPriority="high" quality={80} sizes="100vw" className="object-cover" />
         <div className="ds-hero-scrim absolute inset-0" />
         <div className="ds-container relative w-full pb-10 pt-28 md:pb-14">
           <Breadcrumbs items={[{ label: "Портфолио", href: "/portfolio" }, { label: car }]} className="mb-5" />
@@ -68,7 +68,7 @@ export default function CaseSpread({ data, car, serviceName, tags }: CaseSpreadP
                       <span key={svc}>
                         {i > 0 && " + "}
                         {href ? (
-                          <Link href={href} className="ds-focus rounded-sm underline decoration-line-strong underline-offset-4 hover:text-accent">
+                          <Link href={href} className="ds-focus inline-flex min-h-11 min-w-11 items-center rounded-sm underline decoration-line-strong underline-offset-4 hover:text-accent">
                             {svc}
                           </Link>
                         ) : (

@@ -57,12 +57,12 @@ export default function Footer({
   maxUrl,
 }: FooterProps) {
   const serviceLinks = (
-    <ul className="grid grid-cols-1 gap-x-6 gap-y-2 md:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-x-6 gap-y-2 md:grid-cols-2 md:gap-y-0">
       {services.map((item) => (
         <li key={item.slug}>
           <Link
             href={item.href}
-            className="ds-focus block min-h-[44px] rounded-sm py-2 text-body-sm text-ink-secondary transition-colors duration-150 hover:text-accent md:min-h-0 md:py-0"
+            className="ds-focus flex min-h-[44px] items-center rounded-sm py-2 text-body-sm text-ink-secondary transition-colors duration-150 hover:text-accent md:py-0"
           >
             {item.label}
           </Link>
@@ -72,12 +72,12 @@ export default function Footer({
   );
 
   const companyLinks = (
-    <ul className="space-y-2">
+    <ul className="space-y-2 md:space-y-0">
       {infoNav.map((item) => (
         <li key={item.href}>
           <Link
             href={item.href}
-            className="ds-focus block min-h-[44px] rounded-sm py-2 text-body-sm text-ink-secondary transition-colors duration-150 hover:text-accent md:min-h-0 md:py-0"
+            className="ds-focus flex min-h-[44px] items-center rounded-sm py-2 text-body-sm text-ink-secondary transition-colors duration-150 hover:text-accent md:py-0"
           >
             {item.label}
           </Link>
@@ -86,7 +86,7 @@ export default function Footer({
       <li>
         <Link
           href="/privacy"
-          className="ds-focus block min-h-[44px] rounded-sm py-2 text-body-sm text-ink-secondary transition-colors duration-150 hover:text-accent md:min-h-0 md:py-0"
+          className="ds-focus flex min-h-[44px] items-center rounded-sm py-2 text-body-sm text-ink-secondary transition-colors duration-150 hover:text-accent md:py-0"
         >
           Политика конфиденциальности
         </Link>
@@ -180,12 +180,12 @@ export default function Footer({
           </div>
         </div>
 
-        {/* Журнальная подпись: имя студии во всю ширину едва заметным контуром.
+        {/* Журнальная подпись: имя студии во всю ширину.
             aria-hidden — скринридеру это дубль названия; футер вне <main>,
             в контент-гейт не попадает. */}
         <p
           aria-hidden="true"
-          className="mt-14 select-none overflow-hidden whitespace-nowrap font-display font-semibold leading-none tracking-tight text-[clamp(2.5rem,8vw,8.5rem)] text-[rgba(255,255,255,0.05)]"
+          className="mt-14 select-none whitespace-nowrap font-display font-semibold leading-none tracking-tight text-[clamp(1.5rem,8vw,8.5rem)] text-ink-secondary"
         >
           Detailing Place
         </p>

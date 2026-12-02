@@ -73,6 +73,7 @@ export default function ArticleCard({
             alt=""
             fill
             priority={priority}
+            fetchPriority={priority ? "high" : undefined}
             sizes={featured ? "(max-width: 768px) 100vw, 60vw" : "(max-width: 768px) 100vw, 400px"}
             className="object-cover transition-transform duration-400 ease-out md:group-hover:scale-[1.06]"
           />

@@ -107,9 +107,9 @@ export default async function ServicePage({ params }: PageProps) {
           <h1 className="font-display text-h1 text-ink">Антикор автомобиля в Казани</h1>
           <p className="mt-6 text-body-lg text-ink">Антикоррозийную обработку днища мы не выполняем. Для защиты кузова от реагентов предлагаем антигравийную плёнку и защитные покрытия.</p>
           <div className="mt-8 flex flex-wrap gap-4 text-accent">
-            <Link className="ds-focus underline" href="/broneplenka">Защита кузова плёнкой</Link>
-            <Link className="ds-focus underline" href="/zashchitnye-pokrytiya">Защитные покрытия</Link>
-            <Link className="ds-focus underline" href="/contacts">Связаться со студией</Link>
+            <Link className="ds-focus inline-flex min-h-11 items-center underline" href="/broneplenka">Защита кузова плёнкой</Link>
+            <Link className="ds-focus inline-flex min-h-11 items-center underline" href="/zashchitnye-pokrytiya">Защитные покрытия</Link>
+            <Link className="ds-focus inline-flex min-h-11 items-center underline" href="/contacts">Связаться со студией</Link>
           </div>
         </div>
       </section>

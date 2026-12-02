@@ -6,7 +6,6 @@
     "version": "1.0.0",
     "date": "2026-08-28"
   },
-
   "color": {
     "bg": {
       "base": "#0A0A0C",
@@ -23,7 +22,7 @@
     },
     "text": {
       "primary": "#F5F5F7",
-      "secondary": "#8E8E93",
+      "secondary": "#A1A1A8",
       "tertiary": "#6E6E73",
       "inverse": "#0A0A0C",
       "on-accent": "#0A0A0C"
@@ -72,28 +71,130 @@
       "rating-star": "#FFD60A"
     }
   },
-
   "typography": {
     "fontFamily": {
-      "display": ["Unbounded", "Arial Black", "sans-serif"],
-      "text": ["Inter", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+      "display": [
+        "Unbounded",
+        "Arial Black",
+        "sans-serif"
+      ],
+      "text": [
+        "Inter",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "sans-serif"
+      ],
       "_alt-pair": "Запасная пара, если Unbounded покажется слишком широким на живых макетах: display = Oswald (condensed), text = Golos Text. Оба с кириллицей на Google Fonts. Подключение — self-host через next/font (не CDN).",
-      "_weights": { "display": [500, 600, 700], "text": [400, 500, 600, 700] }
+      "_weights": {
+        "display": [
+          500,
+          600,
+          700
+        ],
+        "text": [
+          400,
+          500,
+          600,
+          700
+        ]
+      }
     },
     "fontSize": {
       "_format": "tailwind fontSize: [size, { lineHeight, letterSpacing, fontWeight }]. Значения в rem (базис 16px). Мобильные размеры — вторым значением в комментарии, реализуются через clamp() ниже.",
-      "display-1": ["6rem", { "lineHeight": "1.02", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-      "display-2": ["4.5rem", { "lineHeight": "1.05", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-      "h1": ["4rem", { "lineHeight": "1.05", "letterSpacing": "-0.015em", "fontWeight": "600" }],
-      "h2": ["3rem", { "lineHeight": "1.1", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-      "h3": ["2rem", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "500" }],
-      "h4": ["1.5rem", { "lineHeight": "1.3", "letterSpacing": "0em", "fontWeight": "500" }],
-      "body-lg": ["1.25rem", { "lineHeight": "1.55", "fontWeight": "400" }],
-      "body": ["1.0625rem", { "lineHeight": "1.6", "fontWeight": "400" }],
-      "body-sm": ["0.9375rem", { "lineHeight": "1.5", "fontWeight": "400" }],
-      "caption": ["0.8125rem", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500" }],
-      "overline": ["0.75rem", { "lineHeight": "1.3", "letterSpacing": "0.12em", "fontWeight": "600" }],
-      "price": ["1.75rem", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+      "display-1": [
+        "6rem",
+        {
+          "lineHeight": "1.02",
+          "letterSpacing": "-0.02em",
+          "fontWeight": "600"
+        }
+      ],
+      "display-2": [
+        "4.5rem",
+        {
+          "lineHeight": "1.05",
+          "letterSpacing": "-0.02em",
+          "fontWeight": "600"
+        }
+      ],
+      "h1": [
+        "4rem",
+        {
+          "lineHeight": "1.05",
+          "letterSpacing": "-0.015em",
+          "fontWeight": "600"
+        }
+      ],
+      "h2": [
+        "3rem",
+        {
+          "lineHeight": "1.1",
+          "letterSpacing": "-0.01em",
+          "fontWeight": "600"
+        }
+      ],
+      "h3": [
+        "2rem",
+        {
+          "lineHeight": "1.2",
+          "letterSpacing": "-0.01em",
+          "fontWeight": "500"
+        }
+      ],
+      "h4": [
+        "1.5rem",
+        {
+          "lineHeight": "1.3",
+          "letterSpacing": "0em",
+          "fontWeight": "500"
+        }
+      ],
+      "body-lg": [
+        "1.25rem",
+        {
+          "lineHeight": "1.55",
+          "fontWeight": "400"
+        }
+      ],
+      "body": [
+        "1.0625rem",
+        {
+          "lineHeight": "1.6",
+          "fontWeight": "400"
+        }
+      ],
+      "body-sm": [
+        "0.9375rem",
+        {
+          "lineHeight": "1.5",
+          "fontWeight": "400"
+        }
+      ],
+      "caption": [
+        "0.8125rem",
+        {
+          "lineHeight": "1.4",
+          "letterSpacing": "0.01em",
+          "fontWeight": "500"
+        }
+      ],
+      "overline": [
+        "0.75rem",
+        {
+          "lineHeight": "1.3",
+          "letterSpacing": "0.12em",
+          "fontWeight": "600"
+        }
+      ],
+      "price": [
+        "1.75rem",
+        {
+          "lineHeight": "1.2",
+          "letterSpacing": "-0.01em",
+          "fontWeight": "600"
+        }
+      ]
     },
     "fluid": {
       "_usage": "Крупные заголовки — через clamp, чтобы не плодить брейкпоинты",
@@ -105,7 +206,6 @@
     },
     "numeric": "tabular-nums для всех цен и таблиц (font-variant-numeric)"
   },
-
   "spacing": {
     "_base": "шкала 4px; ниже — только дополнения к дефолтной шкале Tailwind",
     "18": "4.5rem",
@@ -120,14 +220,16 @@
     "section-mobile": "4.5rem",
     "section-lg-mobile": "6rem"
   },
-
   "container": {
     "max": "1280px",
     "wide": "1440px",
     "prose": "720px",
-    "padding": { "mobile": "1.25rem", "tablet": "2rem", "desktop": "3rem" }
+    "padding": {
+      "mobile": "1.25rem",
+      "tablet": "2rem",
+      "desktop": "3rem"
+    }
   },
-
   "borderRadius": {
     "sm": "0.5rem",
     "md": "0.75rem",
@@ -135,7 +237,6 @@
     "xl": "1.5rem",
     "pill": "999px"
   },
-
   "boxShadow": {
     "card": "0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 32px rgba(0,0,0,0.45)",
     "card-hover": "0 1px 0 rgba(255,255,255,0.06) inset, 0 16px 48px rgba(0,0,0,0.55)",
@@ -144,13 +245,11 @@
     "glow-accent-strong": "0 0 64px rgba(var(--accent-rgb), 0.35)",
     "studio-light": "0 -120px 240px -80px rgba(255,255,255,0.07) inset"
   },
-
   "backgroundImage": {
     "studio-spot": "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,255,255,0.06), transparent)",
     "accent-spot": "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(var(--accent-rgb), 0.10), transparent)",
     "hero-scrim": "linear-gradient(180deg, rgba(10,10,12,0.2) 0%, rgba(10,10,12,0.55) 60%, #0A0A0C 100%)"
   },
-
   "screens": {
     "sm": "640px",
     "md": "768px",
@@ -158,7 +257,6 @@
     "xl": "1280px",
     "2xl": "1536px"
   },
-
   "zIndex": {
     "header": "50",
     "megamenu": "60",
@@ -166,7 +264,6 @@
     "modal": "80",
     "toast": "90"
   },
-
   "motion": {
     "duration": {
       "fast": "150ms",
@@ -180,12 +277,17 @@
       "in-out": "cubic-bezier(0.65, 0, 0.35, 1)",
       "linear": "linear"
     },
-    "reveal": { "translateY": "24px", "opacity": "0 -> 1", "stagger": "80ms", "threshold": 0.2, "once": true },
+    "reveal": {
+      "translateY": "24px",
+      "opacity": "0 -> 1",
+      "stagger": "80ms",
+      "threshold": 0.2,
+      "once": true
+    },
     "hover-scale": "1.03",
     "parallax-max": "6%",
     "reduced-motion": "при prefers-reduced-motion: все transition/animation до 1ms, parallax и autoplay-видео отключаются (постер вместо видео)"
   },
-
   "cssVariables": {
     "_usage": "Выбранный вариант акцента кладётся в :root. Пример для варианта A (янтарный):",
     ":root": {
@@ -197,7 +299,6 @@
       "--font-text": "'Inter', -apple-system, 'Segoe UI', sans-serif"
     }
   },
-
   "tailwind": {
     "_usage": "Готовый фрагмент: import tokens from './02-design-tokens.json'; theme: { extend: tokens.tailwind }",
     "colors": {
@@ -209,7 +310,7 @@
       "line-strong": "rgba(255,255,255,0.14)",
       "ink": "#F5F5F7",
       "ink-secondary": "#8E8E93",
-      "ink-tertiary": "#6E6E73",
+      "ink-tertiary": "#8A8A90",
       "accent": {
         "DEFAULT": "var(--accent)",
         "hover": "var(--accent-hover)",
@@ -221,12 +322,58 @@
       "error": "#FF453A"
     },
     "fontFamily": {
-      "display": ["var(--font-display)"],
-      "text": ["var(--font-text)"]
+      "display": [
+        "var(--font-display)"
+      ],
+      "text": [
+        "var(--font-text)"
+      ]
     },
-    "borderRadius": { "sm": "0.5rem", "md": "0.75rem", "lg": "1rem", "xl": "1.5rem", "pill": "999px" },
-    "screens": { "sm": "640px", "md": "768px", "lg": "1024px", "xl": "1280px", "2xl": "1536px" },
-    "transitionDuration": { "fast": "150ms", "base": "250ms", "slow": "400ms", "reveal": "600ms" },
-    "transitionTimingFunction": { "out": "cubic-bezier(0.22,1,0.36,1)", "in-out": "cubic-bezier(0.65,0,0.35,1)" }
+    "borderRadius": {
+      "sm": "0.5rem",
+      "md": "0.75rem",
+      "lg": "1rem",
+      "xl": "1.5rem",
+      "pill": "999px"
+    },
+    "screens": {
+      "sm": "640px",
+      "md": "768px",
+      "lg": "1024px",
+      "xl": "1280px",
+      "2xl": "1536px"
+    },
+    "transitionDuration": {
+      "fast": "150ms",
+      "base": "250ms",
+      "slow": "400ms",
+      "reveal": "600ms"
+    },
+    "transitionTimingFunction": {
+      "out": "cubic-bezier(0.22,1,0.36,1)",
+      "in-out": "cubic-bezier(0.65,0,0.35,1)"
+    }
+  },
+  "v10_delta": {
+    "date": "2026-11-18",
+    "source": "Claude Design v10, Spec — дельта токенов (D1, D4, D10, D17–D19)",
+    "color.accent": {
+      "base": "#FFDA35",
+      "hover": "#FFE36A",
+      "pressed": "#E6C21F",
+      "rgb": "255, 218, 53"
+    },
+    "color.brass": "#C9A66B — номера секций, линии шагов, уголки рамок; не для кнопок",
+    "color.text.secondary": "#A1A1A8",
+    "color.text.tertiary": "#6E6E73 — только линии и неактивные иконки",
+    "color.semantic.error": "#FF453A (без изменений)",
+    "typography.fontFamily.mono": "\"JetBrains Mono\", ui-monospace, monospace; 12px, 0.08em, uppercase",
+    "spacing.section": "4rem (64px) desktop / 3rem (48px) mobile",
+    "container.padding.mobile": "1rem (16px)",
+    "size.tap": "44px",
+    "motion.reveal.translateY": "16px (mobile 12px)",
+    "motion.parallax-max": "4% только desktop, mobile 0",
+    "motion.reduced-motion": "всё до 1ms, без параллакса и автозапуска видео; метки сразу видимы, спиннер статичен",
+    "implemented_in": "src/styles/tokens.css (--accent*, --brass, --size-tap, --reveal-shift, --parallax-max, --color-ink-secondary, --font-mono, .ds-section, .ds-container, .ds-mono, .ds-corners, .ds-tap, .ds-spinner)"
   }
 }

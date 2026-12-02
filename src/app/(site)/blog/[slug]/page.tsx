@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ds/Breadcrumbs";
+import Button from "@/components/ds/Button";
 import ArticleCard from "@/components/ds/ArticleCard";
 import { ALARM_HUB_URL, getAlarmLandings } from "@/lib/db/queries/alarm";
 import SeoProse from "@/components/ds/SeoProse";
@@ -131,7 +132,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <li key={item.id}>
           <a
             href={`#${item.id}`}
-            className="ds-focus flex gap-2.5 rounded-sm py-1 text-body-sm text-ink-secondary transition-colors duration-150 hover:text-ink"
+            className="ds-focus flex gap-2.5 rounded-sm py-3 text-body-sm text-ink-secondary transition-colors duration-150 hover:text-ink"
           >
             <span className="ds-nums text-ink-tertiary">{String(i + 1).padStart(2, "0")}</span>
             {item.label}
@@ -177,6 +178,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   sizes="(max-width: 768px) 100vw, 720px"
                   className="object-cover"
                   priority
+                  fetchPriority="high"
                 />
               </div>
             )}
@@ -187,7 +189,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <div data-gate-new="оглавление статьи из её H2 (ТЗ блога §2)">
                 {/* Мобайл и планшет: сворачиваемый блок */}
                 <details className="mt-8 rounded-md border border-line bg-elevated p-5 xl:hidden">
-                  <summary className="ds-focus cursor-pointer rounded-sm font-display text-h4 text-ink">
+                  <summary className="ds-focus min-h-11 cursor-pointer rounded-sm py-2 font-display text-h4 text-ink">
                     Содержание
                   </summary>
                   <div className="mt-4">{tocList}</div>
@@ -216,33 +218,34 @@ export default async function BlogPostPage({ params }: PageProps) {
               className="mx-auto mt-12 max-w-[720px]"
               data-gate-new="CTA-компакт со ссылкой на услугу по категории статьи (ТЗ блога §4)"
             >
-              <Link
-                href={`${service.url}#quiz`}
-                className="ds-focus group flex flex-wrap items-center gap-4 rounded-lg border border-line bg-elevated p-5 transition-colors duration-150 hover:border-line-strong md:gap-6 md:p-6"
-              >
-                <span className="relative hidden h-24 w-32 flex-shrink-0 overflow-hidden rounded-md sm:block">
-                  <Image
-                    src={`/images/hero/${service.slug}.webp`}
-                    alt=""
-                    fill
-                    sizes="128px"
-                    className="object-cover transition-transform duration-400 ease-out md:group-hover:scale-[1.06]"
-                  />
-                </span>
-                <span className="min-w-[180px] flex-1">
-                  <span className="block font-display text-h4 text-ink">
-                    {service.h1.replace(/ в Казани.*/, "").replace(/ — .*/, "")}
+              <div className="relative overflow-hidden rounded-lg border border-line bg-elevated p-5 md:p-7">
+                <div className="flex flex-wrap items-center gap-5 md:gap-6">
+                  <span className="relative hidden h-24 w-32 flex-shrink-0 overflow-hidden rounded-md border border-line sm:block">
+                    <Image src={`/images/hero/${service.slug}.webp`} alt="" fill sizes="128px" className="object-cover" />
                   </span>
-                  {servicePrice && (
-                    <span className="ds-nums mt-1 block text-body-sm text-ink-secondary">
-                      от {servicePrice.replace(/^от\s*/i, "")}
-                    </span>
-                  )}
-                </span>
-                <span className="inline-flex h-11 flex-shrink-0 items-center rounded-pill bg-ink px-5 text-body-sm font-semibold text-bg transition-colors duration-250 group-hover:bg-accent-hover">
-                  Расчёт по фото
-                </span>
-              </Link>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-overline uppercase text-ink-tertiary">
+                      <span className="text-accent">Услуга /</span> по теме статьи
+                    </p>
+                    <p className="mt-2 font-display text-h4 text-ink">
+                      {service.h1.replace(/ в Казани.*/, "").replace(/ — .*/, "")}
+                    </p>
+                    {servicePrice && (
+                      <p className="ds-nums mt-1 text-body-sm text-ink-secondary">
+                        от {servicePrice.replace(/^от\s*/i, "")}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                  <Button variant="primary" href={`${service.url}#quiz`}>
+                    Расчёт по фото
+                  </Button>
+                  <Button variant="secondary" href={service.url}>
+                    Цены и сроки
+                  </Button>
+                </div>
+              </div>
             </div>
           )}
         </div>

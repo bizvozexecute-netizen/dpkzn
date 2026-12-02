@@ -407,3 +407,12 @@ export const workTagsRelations = relations(workTags, ({ one }) => ({
 export const workImagesRelations = relations(workImages, ({ one }) => ({
   work: one(works, { fields: [workImages.workId], references: [works.id] }),
 }));
+
+// ── Тексты блоков страниц услуг (оффер hero, подзаголовки, CTA) ──
+// scope = "_default" — общие для всех услуг; scope = slug — замены для страницы.
+// data — JSON-объект ServiceCopy (src/lib/db/queries/service-copy.ts).
+// URL, title, description, H1, SEO-текст и FAQ здесь не хранятся.
+export const pageCopy = sqliteTable("page_copy", {
+  scope: text("scope").primaryKey(),
+  data: text("data").notNull().default("{}"),
+});

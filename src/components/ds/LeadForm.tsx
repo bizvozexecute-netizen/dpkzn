@@ -148,7 +148,7 @@ export default function LeadForm({
           onPhoto={onPhoto}
           describedBy={hint ? hintId : undefined}
         />
-        <Button type="submit" disabled={lead.sending} className="h-12 flex-shrink-0 px-5 md:h-12 md:px-6">
+        <Button type="submit" disabled={lead.sending} className="h-12 min-w-0 flex-shrink-0 whitespace-normal px-5 text-center leading-tight md:h-12 md:px-6">
           {lead.sending ? (
             "Отправляем…"
           ) : submitLabelShort ? (

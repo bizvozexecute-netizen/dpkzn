@@ -44,7 +44,7 @@ export default function ReviewsRail({ reviews, allReviewsUrl }: ReviewsRailProps
 
       <div
         id={RAIL_ID}
-        className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:px-0"
+        className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:px-0"
       >
         {reviews.map((r, i) => (
           <div key={r.author + i} className="w-[300px] flex-shrink-0 snap-start md:w-[360px]">

@@ -14,12 +14,16 @@ import { ArrowLeft, ArrowRight, X } from "./icons";
 interface GalleryLightboxProps {
   images: string[];
   alt: string;
+  /** Первое фото — LCP страницы; ниже первого экрана (кейс-разворот) выключается */
+  priorityFirst?: boolean;
 }
 
-export default function GalleryLightbox({ images, alt }: GalleryLightboxProps) {
+export default function GalleryLightbox({ images, alt, priorityFirst = true }: GalleryLightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState(0);
   const [open, setOpen] = useState(false);
+  // Свайп на тач-устройствах: горизонтальный жест ≥ 40px листает фото
+  const touchX = useRef<number | null>(null);
 
   const show = (index: number) => {
     setCurrent(index);
@@ -58,7 +62,8 @@ export default function GalleryLightbox({ images, alt }: GalleryLightboxProps) {
               alt={`${alt} — фото ${i + 1}`}
               fill
               // Первое фото — LCP страницы галереи
-              priority={i === 0}
+              priority={priorityFirst && i === 0}
+              fetchPriority={priorityFirst && i === 0 ? "high" : undefined}
               sizes="(max-width: 768px) 50vw, 400px"
               className="object-cover transition-transform duration-400 ease-out md:group-hover:scale-[1.06]"
             />
@@ -76,7 +81,20 @@ export default function GalleryLightbox({ images, alt }: GalleryLightboxProps) {
         className="m-auto w-[min(96vw,1200px)] bg-transparent p-0 backdrop:bg-[rgba(6,6,8,0.9)]"
       >
         {open && (
-          <div className="relative">
+          <div
+            className="relative touch-pan-y"
+            onTouchStart={(e) => {
+              touchX.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const start = touchX.current;
+              touchX.current = null;
+              const end = e.changedTouches[0]?.clientX;
+              if (start === null || end === undefined || images.length < 2) return;
+              const dx = end - start;
+              if (Math.abs(dx) >= 40) step(dx < 0 ? 1 : -1);
+            }}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={images[current]}
@@ -101,7 +119,7 @@ export default function GalleryLightbox({ images, alt }: GalleryLightboxProps) {
                 >
                   <ArrowLeft size={18} />
                 </button>
-                <span className="ds-nums text-caption text-ink-secondary">
+                <span className="ds-nums text-caption text-ink-secondary" aria-live="polite" data-testid="lightbox-counter">
                   {current + 1} / {images.length}
                 </span>
                 <button

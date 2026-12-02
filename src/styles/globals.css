@@ -5,6 +5,10 @@
    (--color-bg, --font-display, --shadow-card, --font-sans) удалены ниже, ими
    владеет tokens.css. */
 @import "./tokens.css";
+/* Стили главной в общем бандле, а не отдельным файлом: отдельный CSS был
+   третьим блокирующим запросом первого экрана (замер Lighthouse — см. отчёт
+   задачи «Доработка главной»). */
+@import "./home.css";
 
 /* ===== THEME TOKENS ===== */
 @theme inline {
@@ -17,8 +21,11 @@
   --color-text: #F5F4F0;
   --color-text-secondary: #B0AAA4;
 
-  --color-accent-gold: #D4B830;
-  --color-accent-lime: #D4B830;
+  /* Устаревшие имена непеределанных страниц — алиасы фирменного акцента
+     #FFDA35 (решение владельца 18.11.2026). Своего цвета у них больше нет;
+     источник — --accent в tokens.css. Латунь #C9A66B — только --brass. */
+  --color-accent-gold: var(--accent);
+  --color-accent-lime: var(--accent);
   --color-accent-red: #D45555;
   --color-accent-whatsapp: #25D366;
   --color-accent-phone: #2E75B6;
@@ -41,8 +48,8 @@
 
   /* Shadows */
   --shadow-header: 0 4px 24px rgba(0, 0, 0, 0.5);
-  --shadow-glow-gold: 0 0 24px rgba(212, 184, 48, 0.12);
-  --shadow-glow-lime: 0 0 24px rgba(212, 184, 48, 0.12);
+  --shadow-glow-gold: 0 0 24px rgba(var(--accent-rgb),0.12);
+  --shadow-glow-lime: 0 0 24px rgba(var(--accent-rgb),0.12);
 
   /* Animations */
   --animate-pulse-ring: pulse-ring 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -83,6 +90,14 @@
     0%, 100% { opacity: 0.3; }
     50% { opacity: 0.6; }
   }
+}
+
+/* Нижние секции: content-visibility снят (25.11), но его paint-containment
+   обрезал вылет содержимого за правый край. Возвращаем только обрезку по
+   горизонтали: без неё размер документа на мобильных 989 px вместо 375
+   (скрыто overflow у body, но это лишний риск горизонтального сдвига). */
+.ds-defer-layout {
+  overflow-x: clip;
 }
 
 /* ===== BASE ===== */
@@ -140,6 +155,9 @@ body::after {
     padding-bottom: 1.5rem;
   }
   .ds-fast-hero h1 { line-height: 1.1; }
+  /* Нижние секции на мобильных не считаются до прокрутки: меньше стилей и
+     раскладки в первом кадре (TBT и LCP). Как в main; overflow-x: clip выше
+     остаётся, вылет за правый край по-прежнему обрезан. */
   .ds-defer-layout {
     content-visibility: auto;
     contain-intrinsic-block-size: auto var(--section-height, 650px);
@@ -189,7 +207,7 @@ input, select, textarea {
   /* Mobile: content sits at the bottom → stronger bottom darkening,
      warm gold spotlight from the top, soft edge vignette. */
   background:
-    radial-gradient(120% 75% at 82% 4%, rgba(212, 184, 48, 0.10) 0%, transparent 46%),
+    radial-gradient(120% 75% at 82% 4%, rgba(var(--accent-rgb),0.10) 0%, transparent 46%),
     radial-gradient(150% 130% at 50% 118%, transparent 55%, rgba(12, 11, 9, 0.55) 100%),
     linear-gradient(
       to bottom,
@@ -206,7 +224,7 @@ input, select, textarea {
     /* Desktop: left scrim for the text column (right stays lighter — quiz has
        its own dark card), gold studio spotlight top-right, bottom fade. */
     background:
-      radial-gradient(70% 75% at 88% 14%, rgba(212, 184, 48, 0.12) 0%, transparent 52%),
+      radial-gradient(70% 75% at 88% 14%, rgba(var(--accent-rgb),0.12) 0%, transparent 52%),
       linear-gradient(
         to right,
         rgba(12, 11, 9, 0.92) 0%,
@@ -255,7 +273,7 @@ input, select, textarea {
 
 /* CTA button — brand yellow */
 .btn-cta {
-  background: linear-gradient(135deg, #D4B830 0%, #B89E20 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-pressed) 100%);
   color: #0C0B09;
   border-radius: var(--radius-button);
   font-weight: 700;
@@ -267,8 +285,8 @@ input, select, textarea {
 }
 
 .btn-cta:hover {
-  background: linear-gradient(135deg, #E0C840 0%, #D4B830 100%);
-  box-shadow: 0 0 20px rgba(212, 184, 48, 0.25);
+  background: linear-gradient(135deg, var(--accent-hover) 0%, var(--accent) 100%);
+  box-shadow: 0 0 20px rgba(var(--accent-rgb),0.25);
 }
 
 .btn-cta:active {
@@ -288,7 +306,7 @@ input, select, textarea {
 }
 
 .btn-secondary:hover {
-  background-color: rgba(212, 184, 48, 0.08);
+  background-color: rgba(var(--accent-rgb),0.08);
 }
 
 .btn-whatsapp {
@@ -323,7 +341,7 @@ input, select, textarea {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--shadow-header);
-  border-top: 1px solid rgba(212, 184, 48, 0.06);
+  border-top: 1px solid rgba(var(--accent-rgb),0.06);
 }
 
 .no-scrollbar {
@@ -359,9 +377,9 @@ input, select, textarea {
   background: linear-gradient(
     135deg,
     transparent 30%,
-    rgba(212, 184, 48, 0.015) 45%,
-    rgba(212, 184, 48, 0.03) 50%,
-    rgba(212, 184, 48, 0.015) 55%,
+    rgba(var(--accent-rgb),0.015) 45%,
+    rgba(var(--accent-rgb),0.03) 50%,
+    rgba(var(--accent-rgb),0.015) 55%,
     transparent 70%
   );
   pointer-events: none;
@@ -379,13 +397,13 @@ input, select, textarea {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, var(--color-accent-gold) 40%, rgba(212, 184, 48, 0.2) 70%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, var(--color-accent-gold) 40%, rgba(var(--accent-rgb),0.2) 70%, transparent 100%);
   opacity: 0.4;
 }
 
 /* Glow CTA button — warm gold glow */
 .btn-cta-glow {
-  box-shadow: 0 0 20px rgba(212, 184, 48, 0.2), 0 0 40px rgba(212, 184, 48, 0.08);
+  box-shadow: 0 0 20px rgba(var(--accent-rgb),0.2), 0 0 40px rgba(var(--accent-rgb),0.08);
 }
 
 /* Desktop-only: the glow slowly "breathes" to draw the eye to the primary CTA. */
@@ -398,10 +416,10 @@ input, select, textarea {
 @keyframes cta-breathe {
   0%,
   100% {
-    box-shadow: 0 0 20px rgba(212, 184, 48, 0.2), 0 0 40px rgba(212, 184, 48, 0.08);
+    box-shadow: 0 0 20px rgba(var(--accent-rgb),0.2), 0 0 40px rgba(var(--accent-rgb),0.08);
   }
   50% {
-    box-shadow: 0 0 26px rgba(212, 184, 48, 0.32), 0 0 52px rgba(212, 184, 48, 0.14);
+    box-shadow: 0 0 26px rgba(var(--accent-rgb),0.32), 0 0 52px rgba(var(--accent-rgb),0.14);
   }
 }
 
@@ -461,8 +479,8 @@ input, select, textarea {
 /* CTA section background — warm radial glow */
 .cta-section-bg {
   background:
-    radial-gradient(ellipse at 20% 50%, rgba(212, 184, 48, 0.04) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 50%, rgba(212, 184, 48, 0.02) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 50%, rgba(var(--accent-rgb),0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(var(--accent-rgb),0.02) 0%, transparent 60%),
     linear-gradient(to bottom, var(--color-bg), var(--color-bg-gradient-end));
 }
 
@@ -496,7 +514,7 @@ input, select, textarea {
 .paint-lab-range::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 3px;
-  background: linear-gradient(90deg, var(--color-accent-gold), rgba(212, 184, 48, 0.25));
+  background: linear-gradient(90deg, var(--accent), rgba(var(--accent-rgb), 0.25));
 }
 .paint-lab-range::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -505,37 +523,53 @@ input, select, textarea {
   height: 26px;
   margin-top: -10px;
   border-radius: 50%;
-  background: var(--color-accent-gold);
+  background: var(--accent);
   border: 3px solid var(--color-bg);
-  box-shadow: 0 2px 10px rgba(212, 184, 48, 0.45);
+  box-shadow: 0 2px 10px rgba(var(--accent-rgb), 0.45);
 }
 .paint-lab-range::-moz-range-track {
   height: 6px;
   border-radius: 3px;
-  background: linear-gradient(90deg, var(--color-accent-gold), rgba(212, 184, 48, 0.25));
+  background: linear-gradient(90deg, var(--accent), rgba(var(--accent-rgb), 0.25));
 }
 .paint-lab-range::-moz-range-thumb {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--color-accent-gold);
+  background: var(--accent);
   border: 3px solid var(--color-bg);
-  box-shadow: 0 2px 10px rgba(212, 184, 48, 0.45);
+  box-shadow: 0 2px 10px rgba(var(--accent-rgb), 0.45);
 }
 .paint-lab-range:focus-visible {
-  outline: 2px solid var(--color-accent-gold);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
   border-radius: 4px;
 }
 
-/* One native type family from the first paint through the service sections. */
-:root:has(main.site-content) {
-  --font-inter: system-ui;
-  --font-unbounded: system-ui;
-  --font-sans: system-ui, sans-serif;
+/* One native type family from the first paint through the service sections.
+   26.11: подмена на system-ui возвращена, как в production (main). Фирменные
+   гарнитуры (+147 КБ woff2 в критическом пути) поднимали симулированный LCP
+   mobile с ~2,3–3,0 до 3,2–3,7 с; решение владельца «скорость не ухудшить».
+   Вернуть Unbounded/Inter/JetBrains Mono — вместе с задачей ускорения CSS/JS. */
+/* Вторая ветка :has — JSON-LD, который (site)/layout выводит до шапки: без неё
+   правило включалось только после разбора <main>, и текст шапки успевал
+   запросить фирменные woff2 (гонка при потоковой отдаче HTML). */
+/* 26.11 (вторая правка): подмена только на мобильных (< 768 px), где LCP
+   считается по медленной сети. На планшете и десктопе — фирменные Unbounded,
+   Inter и JetBrains Mono (требование проекта к типографике). */
+:root:has(main.site-content, body > script[type="application/ld+json"]) {
   --studio-yellow: #ffda35;
-  --font-text: var(--font-sans);
-  --font-display: var(--font-sans);
+}
+@media (max-width: 767px) {
+  :root:has(main.site-content, body > script[type="application/ld+json"]) {
+    --font-inter: system-ui;
+    --font-unbounded: system-ui;
+    --font-jetbrains: ui-monospace;
+    --font-mono: ui-monospace, monospace;
+    --font-sans: system-ui, sans-serif;
+    --font-text: var(--font-sans);
+    --font-display: var(--font-sans);
+  }
 }
 /* The studio photograph and the caption panel form one diagonal cut. */
 [data-compact-hero] {
@@ -574,14 +608,16 @@ input, select, textarea {
   }
 }
 @media (max-width: 767px) {
+  /* Первый экран на мобильном — в тёмной гамме сайта (как на 1440 px):
+     светлая «бумажная» подложка ломала стиль и контраст жёлтой цены. */
   [data-compact-hero] {
-    background: var(--studio-paper);
+    background: #101419;
   }
   [data-compact-hero] img, [data-compact-hero] video {
     height: 15rem;
   }
   [data-compact-hero] > .ds-hero-scrim {
-    background: linear-gradient(173deg, transparent calc(13.7rem - 2px), var(--studio-yellow) calc(13.7rem - 1px), var(--studio-yellow) 13.95rem, var(--studio-paper) calc(13.95rem + 1px));
+    background: linear-gradient(173deg, transparent calc(13.7rem - 2px), var(--studio-yellow) calc(13.7rem - 1px), var(--studio-yellow) 13.95rem, #101419 calc(13.95rem + 1px));
   }
   [data-compact-hero] > .studio-frame-label {
     top: 8.75rem;
@@ -590,22 +626,6 @@ input, select, textarea {
   }
   [data-compact-hero] > .ds-container {
     padding-top: 15rem;
-  }
-  [data-compact-hero] :is(h1, .ds-container > p, summary) {
-    color: #181713;
-    text-shadow: none;
-  }
-  [data-compact-hero] .ds-container a[href]:not(details a) {
-    color: #181713;
-  }
-  [data-compact-hero] details[open] {
-    background: #151719;
-    color: #fff;
-    border-radius: .75rem;
-    padding: 0 1rem 1rem;
-  }
-  [data-compact-hero] details[open] summary {
-    color: #fff;
   }
 }
 

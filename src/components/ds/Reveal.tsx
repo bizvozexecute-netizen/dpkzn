@@ -6,10 +6,15 @@ import { cn } from "@/lib/utils";
 /**
  * Появление секции при скролле — единственная анимация входа на сайте (ДС §5).
  *
- * IntersectionObserver вместо scroll-листенера: обработчик скролла на 80% мобильного
- * трафика съедает main thread ровно в окне LCP. Срабатывает один раз и отписывается.
+ * Контент по умолчанию ВИДЕН (SSR, без JS, при сбое наблюдателя). Скрипт «взводит»
+ * только элементы ниже первого экрана (data-reveal-armed), их показывает
+ * IntersectionObserver с запасом rootMargin (высокие секции тоже срабатывают),
+ * а запасной таймер показывает всё через REVEAL_FALLBACK_MS. Элементы первого
+ * экрана не взводятся вовсе — ни мигания, ни задержки LCP.
  * При prefers-reduced-motion CSS сразу показывает контент (см. tokens.css).
  */
+const REVEAL_FALLBACK_MS = 2500;
+
 interface RevealProps {
   as?: ElementType;
   /** Задержка ступеньки внутри группы, мс (ДС: stagger 80ms) */
@@ -26,18 +31,28 @@ export default function Reveal({ as: Tag = "div", delay = 0, variant = "up", cla
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    // Уже на экране или выше — оставляем видимым, без анимации.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
 
+    const show = () => {
+      el.dataset.revealed = "true";
+      io.disconnect();
+      window.clearTimeout(timer);
+    };
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        el.dataset.revealed = "true";
-        io.disconnect();
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) show();
       },
-      { threshold: 0.2 },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
     );
+    el.dataset.revealArmed = "";
     io.observe(el);
-    return () => io.disconnect();
+    const timer = window.setTimeout(show, REVEAL_FALLBACK_MS);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return (

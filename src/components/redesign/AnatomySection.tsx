@@ -4,13 +4,14 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { AnatomyData, AnatomyIndexMap } from "@/components/ds/Anatomy";
-import AnatomyEstimate from "@/components/ds/AnatomyEstimate";
 import type { CarPick } from "@/components/ds/CarPicker";
 import { sendQuizPreset } from "@/lib/redesign/events";
 import { ANATOMY_ASSETS_VERSION } from "@/lib/redesign/anatomy-version";
 import { withExtraZones } from "@/lib/redesign/anatomy-extra";
 import { RISK_ZONES, seasonBenefit, seasonIsLive } from "@/lib/redesign/season";
 import type { CarClass, SeasonalOfferData } from "@/lib/types";
+
+const AnatomyEstimate = dynamic(() => import("@/components/ds/AnatomyEstimate"));
 
 /**
  * «Анатомия детейлинга» на главной (03-template-home.md §4).
@@ -25,19 +26,24 @@ import type { CarClass, SeasonalOfferData } from "@/lib/types";
  * Скелет повторяет геометрию смонтированного блока (высоты рядов чипов),
  * чтобы ни ожидание данных, ни загрузка чанка не двигали контент (CLS).
  */
-function AnatomySkeleton({ note }: { note?: string }) {
+function AnatomySkeleton({ note, image = true }: { note?: string; image?: boolean }) {
   return (
     <div>
       <div aria-hidden="true" className="mb-4 h-11 border-b border-line" />
       <div>
         <div className="relative aspect-[4/3] w-full min-w-0 overflow-hidden rounded-lg border border-line bg-elevated lg:aspect-[1920/823]">
-          <Image
-            src={`/anatomy/still_S0.webp?v=${ANATOMY_ASSETS_VERSION}`}
+          {/* Кадр — только когда блок близко: native lazy грузил его ещё до
+              LCP главной (замер lh12 22.11.2026: запрос на 137 мс, LCP 164). */}
+          {image && <Image
+            src={`/anatomy/still_S2.webp?v=${ANATOMY_ASSETS_VERSION}`}
             alt="Автомобиль в студии: интерактивная схема зон детейлинга"
             fill
-            sizes="(max-width: 768px) 100vw, 1200px"
+            // Те же quality и sizes на телефоне, что у постера hero (тот же
+            // кадр): браузер берёт его из кеша, без второго запроса до LCP.
+            quality={80}
+            sizes="(max-width: 1023px) 100vw, 1200px"
             className="object-cover object-[47%_50%] lg:object-center"
-          />
+          />}
           {note && <p className="absolute bottom-3 left-4 text-caption text-ink-secondary">{note}</p>}
         </div>
       </div>
@@ -153,20 +159,31 @@ export default function AnatomySection({ quizAnchor = "#quiz", carClasses = [], 
   }, 0);
 
   return (
-    <section id="anatomy" className="ds-section ds-scene ds-numbered" data-gate-new="интерактивная схема «Анатомия детейлинга» (ТЗ главной §4)">
+    <section id="anatomy" className="ds-section ds-scene" data-gate-new="интерактивная схема «Анатомия детейлинга» (ТЗ главной §4)">
       <div className="ds-container relative">
-        <span aria-hidden="true" className="ds-secnum" />
-        <h2 className="font-display text-h2 text-ink">Анатомия детейлинга</h2>
-        {/* Инструкция, а не описание: человек сразу понимает, что делать и что
-            получит (владелец 23.09.2026: «сложная сразу») */}
-        <p className="mt-3 max-w-[56ch] text-body text-ink-secondary">
-          Нажмите на деталь машины или возьмите готовый набор — цену покажем сразу
-        </p>
+        <div className="home-sh">
+          <div>
+            <p className="home-mono">
+              <span className="home-brass">02 /</span> Анатомия детейлинга
+            </p>
+            <h2 className="font-display text-h2 text-ink">Нажмите на деталь — цену покажем сразу</h2>
+            <p className="mt-3 max-w-[56ch] text-body text-ink-secondary">
+              Или возьмите готовый набор: зоны риска, зимний комплект, оптика.
+            </p>
+          </div>
+          <a
+            href={quizAnchor}
+            className="ds-focus inline-flex min-h-11 items-center rounded-pill border border-line-strong px-5 text-body-sm font-semibold text-ink hover:border-accent"
+          >
+            Посчитать без выбора зон
+          </a>
+        </div>
 
-        <div ref={ref} className="mt-10">
+        <div ref={ref}>
           {data && indexMap ? (
             <Anatomy
               data={data}
+              initialStation="S2"
               indexMap={indexMap}
               selected={selected}
               onToggle={toggle}
@@ -182,6 +199,7 @@ export default function AnatomySection({ quizAnchor = "#quiz", carClasses = [], 
           ) : (
             // До инициализации — кадр без priority: LCP главной — постер hero
             <AnatomySkeleton
+              image={near}
               note={failed ? "Схема не загрузилась — услуги и цены есть в разделе ниже." : "Загружаем схему…"}
             />
           )}
@@ -208,7 +226,7 @@ export default function AnatomySection({ quizAnchor = "#quiz", carClasses = [], 
                 <p className="text-body-sm text-ink-secondary">
                   Отмечайте зоны на машине — соберём предварительный расчёт
                 </p>
-                <a href={quizAnchor} className="ds-focus rounded-sm text-body-sm text-ink-secondary underline decoration-line-strong underline-offset-4 hover:text-accent">
+                <a href={quizAnchor} className="ds-focus inline-flex min-h-11 items-center rounded-sm text-body-sm text-ink-secondary underline decoration-line-strong underline-offset-4 hover:text-accent">
                   или посчитать без выбора зон
                 </a>
               </div>

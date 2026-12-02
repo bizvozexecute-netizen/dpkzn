@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Служебные каталоги Studio: копии сборок и отчёты, не исходники проекта
+    ".studio-tmp/**",
+    ".studio-out/**",
   ]),
 ]);
 

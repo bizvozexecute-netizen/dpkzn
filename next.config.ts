@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // CSS встраивается в HTML: первая отрисовка (постер hero = LCP) не ждёт
+    // отдельного запроса стилей и успевает раньше выполнения react-dom.
+    // Замеры lh15 → lh16, 22.11.2026: см. .studio-out/lh16-summary.txt.
+    inlineCss: true,
+  },
   images: {
     // По умолчанию Next разрешает только качество 75. Постеру hero этого мало:
     // на экране с DPR 2 он сжимался до ~7 КБ, плотность падала ниже

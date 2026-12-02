@@ -97,6 +97,16 @@ export const goals = {
   TIMER_VIEW: "timer_view",
   LOAD_BAR_VIEW: "load_bar_view",
 
+  // Слой конверсии v10: inline-CTA после прайса и кейсов, кнопка «Расчёт по фото»
+  // в StickyCTA. Параметр place: "price" | "cases" | "custom" — где стоял призыв.
+  INLINE_CTA_CLICK: "inline_cta_click",
+  STICKY_PHOTO_CLICK: "sticky_photo_click",
+  // PaintDepthLab (/polirovka): ползунок и CTA «Проверить свой лак» → квиз #quiz
+  PAINT_LAB_INTERACT: "paint_lab_interact",
+  PAINT_LAB_CTA_CLICK: "paint_lab_cta_click",
+  // Главная: сезонный блок «сигнализации» → хаб /ustanovka-signalizacii
+  SEASON_ALARM_CLICK: "season_alarm_click",
+
   // Page
   PAGE_SCROLL_50: "page_scroll_50",
   PAGE_SCROLL_100: "page_scroll_100",

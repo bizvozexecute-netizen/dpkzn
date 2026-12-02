@@ -63,11 +63,26 @@ E2E testing uses Playwright (`playwright` package installed as devDependency).
 - Phone clickable via `tel:` on mobile
 - CTAForm shows "Ответим за 15 минут" + WhatsApp icon below form
 
-### DARK THEME TOKENS (gold monochrome — src/styles/globals.css is the source of truth)
+### DARK THEME TOKENS (DS v10 — src/styles/tokens.css is the source of truth)
+
+Новые компоненты (src/components/ds) берут токены только из tokens.css. Подробно — docs/redesign/02-design-system.md §v10.
+
 ```
+accent:     #FFDA35 (--accent: фирменный жёлтый Detailing Place — CTA-капсула, цены, ссылки)
+            #FFE36A (hover)     #E6C21F (pressed)
+brass:      #C9A66B (--brass: тихий второй акцент — номера секций, уголки, линии шагов; не кнопки)
+bg:         #0A0A0C (bg)  #111114 (elevated)  #141418 (surface)  #1C1C21 (surface2)
+ink:        #F5F5F7 (primary)   #A1A1A8 (secondary, 7,7:1)   #6E6E73 (tertiary — только линии/иконки)
+fonts:      Unbounded (display) / Inter (text) / JetBrains Mono (mono)
+spacing:    секции 48 px (mobile) / 64 px (desktop), тап-зона 44 px (--size-tap)
+```
+
+Устаревшие токены globals.css (только для непеределанных страниц и админки):
+
+```
+accent:     --color-accent-gold, --color-accent-lime → алиасы var(--accent) (#FFDA35), своего цвета нет
 bg:         #0C0B09 (primary)   #171513 (cards)     #1E1C18 (hover)   #110F0B (warm)
 text:       #F5F4F0 (primary)   #B0AAA4 (secondary)
-accent:     #D4B830 (gold — CTA, prices, badges, links; --color-accent-lime is aliased to gold)
             #D45555 (red — discounts, warnings)
             #25D366 (whatsapp)  #2E75B6 (phone)
 border:     #2A2723
@@ -111,7 +126,7 @@ src/
 │   └── layout.tsx              # Root layout
 ├── components/
 │   ├── layout/                 # Header, Footer, MobileFloatingPanel, FullscreenMenu
-│   ├── sections/               # 12+ reusable section blocks
+│   ├── ds/                     # дизайн-система v10 (Button, Quiz, StickyCTA, InlineCTA, TrustBlock, ChipGrid, TintLevels, PaintDepthLab…); sections/ удалён
 │   ├── funnel/                 # ExitPopup, Callback, Quiz, Toast, Timer, LoadBar, ScrollTracker
 │   └── ui/                     # Button, Input, Badge, Card, Modal, AnimatedSection, etc.
 ├── lib/

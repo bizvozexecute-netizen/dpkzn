@@ -30,7 +30,7 @@ export default function ServicesPicker({ items }: { items: ServiceGridItem[] }) 
           <p className="font-display text-h4 text-ink">С чем к нам приезжают</p>
           <Link
             href="#services"
-            className="ds-focus flex-shrink-0 rounded-sm text-body-sm text-ink-secondary underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-ink"
+            className="ds-focus inline-flex min-h-11 flex-shrink-0 items-center rounded-sm text-body-sm text-ink-secondary underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-ink"
           >
             Все услуги
           </Link>

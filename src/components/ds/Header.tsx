@@ -188,7 +188,7 @@ export default function Header({
         <div className="hidden items-center gap-4 lg:flex">
           <a
             href={`tel:+${phoneRaw}`}
-            className="ds-focus rounded-sm text-body-sm font-semibold text-ink transition-colors duration-150 hover:text-accent"
+            className="ds-focus inline-flex min-h-11 items-center rounded-sm text-body-sm font-semibold text-ink transition-colors duration-150 hover:text-accent"
             onClick={() => reachGoal(goals.PHONE_CLICK)}
           >
             {phone}

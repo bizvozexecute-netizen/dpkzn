@@ -49,7 +49,7 @@ export default function ContactsPage() {
             <TrackedLink
               goal="PHONE_CLICK"
               href={`tel:+${phoneRaw}`}
-              className="ds-focus ds-nums block whitespace-nowrap rounded-sm font-display text-h2 text-ink transition-colors duration-150 hover:text-accent"
+              className="ds-focus ds-nums block min-h-11 whitespace-nowrap rounded-sm font-display text-[1.625rem] leading-[1.1] text-ink min-[400px]:text-h2 transition-colors duration-150 hover:text-accent"
             >
               {phone}
             </TrackedLink>
@@ -105,6 +105,17 @@ export default function ContactsPage() {
                 <dt className="text-overline uppercase text-ink-tertiary">Адрес</dt>
                 <dd className="mt-1 text-body-lg text-ink">{address}</dd>
                 <dd className="mt-0.5 text-caption text-ink-secondary">Казань</dd>
+                <dd className="mt-2">
+                  {/* Маршрут — частый вопрос у карты: открывается в Яндекс Картах/навигаторе */}
+                  <a
+                    href={`https://yandex.ru/maps/?rtext=~${lat},${lng}&rtt=auto`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ds-focus inline-flex min-h-11 items-center gap-2 rounded-sm text-body-sm font-semibold text-accent underline-offset-4 hover:underline"
+                  >
+                    Построить маршрут →
+                  </a>
+                </dd>
               </div>
               <div>
                 <dt className="text-overline uppercase text-ink-tertiary">Часы работы</dt>

@@ -17,12 +17,11 @@ type Size = "md" | "sm";
 
 const VARIANTS: Record<Variant, string> = {
   primary: [
-    // Слоновая кость с тёмным текстом — как у премиальных автобрендов на
-    // чёрном; латунная шторка (ds-btn-shutter) заезжает под текст при hover.
-    // Владелец 02.09: янтарные пилюли на каждом экране кричали.
-    // Цвет текста — классом ds-btn-primary: text-bg терялся в tailwind-merge
-    // (конфликт с text-body из SIZES), текст был белым на любом фоне
-    "ds-btn-shutter ds-btn-primary bg-ink font-semibold",
+    // Капсула фирменного жёлтого #FFDA35 (v10, D1) с тёмным текстом; при
+    // hover заезжает светлая шторка (ds-btn-shutter). Primary — максимум один
+    // на вьюпорт. Цвет текста — классом ds-btn-primary: text-bg терялся в
+    // tailwind-merge (конфликт с text-body из SIZES).
+    "ds-btn-shutter ds-btn-primary bg-accent font-semibold",
     "hover:shadow-glow-accent",
     "active:shadow-none active:translate-y-px",
     "disabled:bg-surface2 disabled:text-ink-tertiary disabled:shadow-none disabled:translate-y-0",
@@ -65,14 +64,22 @@ interface CommonProps {
   fullWidth?: boolean;
   className?: string;
   children: ReactNode;
+  /** Отправка идёт: кнопка недоступна, aria-busy, спиннер вместо иконки (States v10) */
+  loading?: boolean;
 }
 
 type ButtonAsButton = CommonProps & Omit<ComponentProps<"button">, "children" | "className"> & { href?: undefined };
 type ButtonAsLink = CommonProps & Omit<ComponentProps<"a">, "children" | "className" | "href"> & { href: string };
 
 export default function Button(props: ButtonAsButton | ButtonAsLink) {
-  const { variant = "primary", size = "md", fullWidth, className, children, ...rest } = props;
-  const classes = cn(BASE, VARIANTS[variant], SIZES[size], fullWidth && "w-full", className);
+  const { variant = "primary", size = "md", fullWidth, className, children: label, loading, ...rest } = props;
+  const classes = cn(BASE, VARIANTS[variant], SIZES[size], fullWidth && "w-full", loading && "cursor-wait", className);
+  const children = loading ? (
+    <>
+      <span aria-hidden="true" className="ds-spinner" />
+      {label}
+    </>
+  ) : label;
 
   if ("href" in rest && rest.href) {
     const { href, ...anchorProps } = rest as ButtonAsLink;
@@ -102,7 +109,7 @@ export default function Button(props: ButtonAsButton | ButtonAsLink) {
 
   const buttonProps = rest as Omit<ButtonAsButton, keyof CommonProps>;
   return (
-    <button className={classes} {...buttonProps}>
+    <button className={classes} {...buttonProps} disabled={buttonProps.disabled || loading} aria-busy={loading || undefined}>
       {children}
     </button>
   );

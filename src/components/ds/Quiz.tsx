@@ -8,7 +8,8 @@ import { submitForm } from "@/lib/form-submit";
 import CarPicker from "./CarPicker";
 import { reachGoal, goals } from "@/lib/analytics";
 import { QUIZ_PRESET_EVENT, sendQuizContactStep, type QuizPresetDetail } from "@/lib/redesign/events";
-import { cn, formatPhoneInput } from "@/lib/utils";
+import { cn, formatPhoneInput, isWorkingHours } from "@/lib/utils";
+import { HOURS, HOURS_OPEN, PHONE, PHONE_RAW } from "@/lib/constants";
 import Button from "./Button";
 import PhotoAttachments from "./PhotoAttachments";
 
@@ -30,6 +31,7 @@ export interface QuizOption {
 }
 
 interface QuizProps {
+  classFirst?: boolean;
   /** Слаг услуги — уходит в заявку, чтобы мастер видел страницу входа */
   serviceSlug?: string;
   serviceName?: string;
@@ -97,6 +99,7 @@ export default function Quiz({
   serviceName,
   carClasses,
   options = [],
+  classFirst = false,
   optionsTitle = "Что делаем?",
   multiple = false,
   optionsExtra,
@@ -190,7 +193,7 @@ export default function Quiz({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (phone.replace(/\D/g, "").length < 11) {
-      setError("Введите корректный номер");
+      setError("В номере не хватает цифр: нужен +7 и ещё 10 цифр");
       setShake(true);
       window.setTimeout(() => setShake(false), 220);
       return;
@@ -201,8 +204,6 @@ export default function Quiz({
 
     // В заявку уходят человекочитаемые названия: значения опций могут быть
     // техническими (id зон кузова для синка с «Анатомией»).
-
-
     const result = await submitForm({
       phone,
       carClass,
@@ -219,7 +220,9 @@ export default function Quiz({
       reachGoal(goals.QUIZ_SUCCESS);
       setDone(true);
     } else {
-      setError(result.error || "Ошибка отправки");
+      // Ответы квиза остаются в состоянии — повтор не требует проходить шаги заново
+      setError(`${result.error || "Не получилось отправить"}. Ответы сохранены — нажмите «Отправить ещё раз» или позвоните ${PHONE}`);
+      reachGoal(goals.FORM_ERROR, { form: "quiz" });
     }
   }
 
@@ -229,9 +232,13 @@ export default function Quiz({
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-pill bg-accent-subtle">
           <Check size={28} className="text-accent" />
         </div>
-        <p className="mt-5 font-display text-h3 text-ink">Заявка у мастера</p>
+        <p className="mt-5 font-display text-h3 text-ink" role="status">Заявка у мастера</p>
+        {/* Следующий шаг: что произойдёт и когда (States v10, успех). В нерабочее
+            время честно говорим, что ответ будет утром. */}
         <p className="mt-3 text-body-sm text-ink-secondary">
-          Ответим в рабочее время
+          {isWorkingHours()
+            ? `Мастер посмотрит заявку и напишет в ${channel || "мессенджер"} с расчётом. Если удобнее — напишите первым:`
+            : `Сейчас нерабочее время (${HOURS}). Мастер ответит в ${channel || "мессенджер"} после ${String(HOURS_OPEN).padStart(2, "0")}:00. Можно написать первым:`}
         </p>
         <div className="mx-auto mt-6 flex max-w-sm flex-col gap-2 sm:flex-row">
           <Button
@@ -259,6 +266,13 @@ export default function Quiz({
             Telegram
           </Button>
         </div>
+        <a
+          href={`tel:+${PHONE_RAW}`}
+          className="ds-focus ds-tap mt-3 inline-flex items-center justify-center gap-2 text-body-sm text-ink-secondary hover:text-ink"
+          onClick={() => reachGoal(goals.PHONE_CLICK, { place: "quiz_success" })}
+        >
+          <Phone size={16} /> {PHONE}
+        </a>
       </div>
     );
   }
@@ -280,13 +294,13 @@ export default function Quiz({
               type="button"
               onClick={back}
               aria-label="Назад"
-              className="ds-focus -ml-1 flex h-8 w-8 items-center justify-center rounded-pill text-ink-secondary transition-colors duration-150 hover:text-ink"
+              className="ds-focus -ml-3 flex h-11 w-11 items-center justify-center rounded-pill text-ink-secondary transition-colors duration-150 hover:text-ink"
             >
               <ArrowLeft size={18} />
             </button>
           )}
           <span className="text-caption text-ink-secondary">
-            Шаг {index + 1} из {steps.length}
+            Шаг {index + 1} из {steps.length}{classFirst && step === 1 && " · Класс автомобиля"}
           </span>
         </div>
 
@@ -298,7 +312,29 @@ export default function Quiz({
         )}
 
         <div key={step} className="ds-step mt-7">
-          {step === 1 && (
+          {step === 1 && classFirst && (
+            <div className="space-y-4">
+              <div role="group" aria-label="Класс автомобиля" className="flex flex-wrap gap-2">
+                {carClasses.map(({ id, label, example }) => (
+                  <button key={id} type="button" aria-pressed={carClass === label}
+                    className="ds-focus min-h-11 rounded-pill border border-line-strong px-4 text-body-sm aria-pressed:border-accent aria-pressed:text-accent"
+                    onClick={() => { setCarClass(label); setCarBrand(""); }}>
+                    {label}{example && ` · ${example}`}
+                  </button>
+                ))}
+              </div>
+              <label className="block text-body-sm">Телефон
+                <input type="tel" autoComplete="tel" value={phone} placeholder="+7 (___) ___-__-__"
+                  className="ds-focus mt-2 block min-h-11 w-full rounded-lg border border-line-strong bg-surface px-4"
+                  onChange={(event) => setPhone(formatPhoneInput(event.target.value))} />
+              </label>
+              <button type="button" disabled={!carClass} className="ds-focus min-h-11 w-full rounded-pill bg-accent text-black disabled:opacity-60"
+                onClick={() => { reachGoal(goals.QUIZ_START); go(hasOptionsStep && !presetScope ? 2 : afterOptions); }}>
+                Далее — выбрать услугу
+              </button>
+            </div>
+          )}
+          {step === 1 && !classFirst && (
             <div className="space-y-3">
               <p className="text-body font-semibold text-ink">Какой у вас автомобиль?</p>
               {/* Марка и модель → класс определяем сами (владелец 02.09: «откуда
@@ -394,6 +430,7 @@ export default function Quiz({
                   autoComplete="tel"
                   aria-label="Телефон"
                   aria-invalid={Boolean(error)}
+                  aria-describedby={error ? "quiz-phone-error" : undefined}
                   placeholder="+7 (___) ___-__-__"
                   value={phone}
                   onChange={(e) => {
@@ -407,12 +444,12 @@ export default function Quiz({
                     shake && "ds-shake",
                   )}
                 />
-                {error && <p className="mt-2 text-caption text-error">{error}</p>}
+                {error && <p id="quiz-phone-error" role="alert" className="mt-2 text-caption text-error">{error}</p>}
               </div>
 
               <PhotoAttachments files={photos} onChange={setPhotos} disabled={sending} />
-              <Button type="submit" fullWidth disabled={sending}>
-                {sending ? "Отправляем…" : "Получить расчёт"}
+              <Button type="submit" fullWidth loading={sending}>
+                {sending ? "Отправляем…" : error && phone.replace(/\D/g, "").length >= 11 ? "Отправить ещё раз" : "Получить расчёт"}
               </Button>
 
               <p className="text-caption text-ink-secondary">
