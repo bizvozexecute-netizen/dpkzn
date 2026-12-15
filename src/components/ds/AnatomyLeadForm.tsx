@@ -7,6 +7,8 @@ import type { AnatomyZone } from "./Anatomy";
 import type { CarClass } from "@/lib/types";
 import { submitForm } from "@/lib/form-submit";
 import { goals, reachGoal } from "@/lib/analytics";
+import { parseRuPhone } from "@/lib/phone";
+import ContactLink from "./ContactLink";
 import { cn } from "@/lib/utils";
 
 /**
@@ -49,9 +51,9 @@ export default function AnatomyLeadForm({
   });
 
   async function submit() {
-    const digits = phone.replace(/\D/g, "");
-    if (digits.length < 10) {
-      setError("Введите номер телефона");
+    const parsed = parseRuPhone(phone);
+    if (!parsed.ok) {
+      setError(parsed.hint);
       return;
     }
     setSending(true);
@@ -77,11 +79,25 @@ export default function AnatomyLeadForm({
 
   if (done) {
     return (
-      <div className={cn("rounded-md border border-line bg-surface p-4", className)}>
+      <div data-lead-success="anatomy" className={cn("rounded-md border border-line bg-surface p-4", className)}>
         <p className="text-body font-semibold text-ink">Заявка принята — свяжемся в рабочее время</p>
         <p className="mt-1 text-caption text-ink-secondary">
           {zones.length} {zones.length === 1 ? "зона" : "зон"} · от {estimateFrom.toLocaleString("ru-RU")} ₽
         </p>
+        {/* Можно написать первым: выбранные зоны уже в тексте сообщения */}
+        <div className="mt-3 flex flex-wrap gap-2">
+          {(["whatsapp", "telegram"] as const).map((kind) => (
+            <ContactLink
+              key={kind}
+              kind={kind}
+              place="success"
+              answers={{ car: pick?.brand ? `${pick.brand} ${pick.model}` : pick?.classLabel, options: zones.map((z) => z.label) }}
+              className="ds-focus inline-flex h-11 items-center rounded-pill border border-line bg-elevated px-4 text-body-sm font-semibold text-ink transition-colors duration-150 hover:border-line-strong"
+            >
+              {kind === "whatsapp" ? "WhatsApp" : "Telegram"}
+            </ContactLink>
+          ))}
+        </div>
       </div>
     );
   }

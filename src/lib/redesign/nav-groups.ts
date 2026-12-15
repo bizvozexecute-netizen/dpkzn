@@ -11,7 +11,7 @@
 export const MEGAMENU_GROUPS: { title: string; slugs: string[] }[] = [
   {
     title: "Защита",
-    slugs: ["ppf", "broneplenka", "zashchitnye-pokrytiya", "antikor", "antidozhd"],
+    slugs: ["ppf", "broneplenka", "zashchitnye-pokrytiya", "antidozhd"],
   },
   {
     title: "Оптика",
@@ -19,7 +19,7 @@ export const MEGAMENU_GROUPS: { title: string; slugs: string[] }[] = [
   },
   {
     title: "Полировка и уход",
-    slugs: ["polirovka", "polirovka-stekol", "polirovka-far", "himchistka", "detayling-kuzova", "vyezdnoj-detayling"],
+    slugs: ["polirovka", "polirovka-stekol", "polirovka-far", "detayling-kuzova", "vyezdnoj-detayling"],
   },
   {
     title: "Стайлинг и комфорт",

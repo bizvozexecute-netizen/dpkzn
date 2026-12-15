@@ -1,5 +1,7 @@
 import { eq, asc, and } from "drizzle-orm";
+import { cache } from "react";
 import { db } from "../index";
+import { isNoindexService } from "../../seo/service-seo";
 import {
   services,
   carClasses,
@@ -219,7 +221,7 @@ function transformService(
  * Get a single service by slug, with all nested data fully transformed
  * into the ServiceData interface.
  */
-export function getService(slug: string): ServiceData | undefined {
+export const getService = cache(function getService(slug: string): ServiceData | undefined {
   const raw = db.query.services.findFirst({
     where: eq(services.slug, slug),
     with: serviceWithRelations,
@@ -229,7 +231,7 @@ export function getService(slug: string): ServiceData | undefined {
 
   const orderedClasses = getOrderedCarClasses();
   return transformService(raw, orderedClasses);
-}
+});
 
 /**
  * Get all active services ordered by sortOrder, each fully transformed
@@ -359,7 +361,8 @@ export function getServiceMenuItems(): ServiceMenuItem[] {
   const labelByHref = new Map(navRows.map((n) => [n.href, n.label]));
   const orderedClasses = getOrderedCarClasses();
 
-  return rows.filter((svc) => svc.slug !== "antikor").map((svc) => {
+  // Услуги, которых студия не оказывает, в меню не показываем
+  return rows.filter((svc) => !isNoindexService(svc.slug)).map((svc) => {
     const href = `/${svc.slug}`;
     const firstPkg = [...(svc.packages ?? [])].sort((a, b) => a.sortOrder - b.sortOrder)[0];
     const raw = firstPkg

@@ -52,6 +52,7 @@ const STATUS_LABELS: Record<string, string> = {
   won: "Сделка",
   lost: "Отказ",
   needs_phone: "Нужен номер",
+  suspicious: "Подозрительная",
 };
 
 export default function LeadCardPage() {
@@ -98,7 +99,8 @@ export default function LeadCardPage() {
         body: JSON.stringify({ phone, name, status: nextStatus, managerNote: note }),
       });
       if (!res.ok) {
-        setError("Ошибка сохранения");
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || "Ошибка сохранения");
         return;
       }
       router.push("/admin/leads");

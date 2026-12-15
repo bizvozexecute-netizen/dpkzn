@@ -1,0 +1,92 @@
+[
+  {
+    "path": "/contacts",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/about",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/portfolio",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/blog/antidozhd-zachem-nuzhen",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/portfolio/bmw-420d-detailing",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/polirovka",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/himchistka",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/shumoizolyaciya",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/antihrom",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/tonirovka",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/ustanovka-linz",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/regulirovka-far",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/polirovka-stekol",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  },
+  {
+    "path": "/ppf",
+    "submits": 1,
+    "persisted": 1,
+    "ok": true
+  }
+]

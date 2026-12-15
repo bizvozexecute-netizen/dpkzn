@@ -4,7 +4,7 @@ import { getService, getAllServices } from "@/lib/db/queries/services";
 import { getSeasonalOffer, getSettings } from "@/lib/db/queries/settings";
 import { getServicePageData } from "@/lib/redesign/service-page";
 import ServiceTemplate from "@/components/redesign/ServiceTemplate";
-import { formatPageTitle } from "@/lib/utils";
+import { buildServiceTitle, isNoindexService, serviceCanonical } from "@/lib/seo/service-seo";
 import Link from "next/link";
 import CrossSell from "@/components/ds/CrossSell";
 import AlarmHubLinks from "@/components/redesign/AlarmHubLinks";
@@ -24,11 +24,12 @@ function buildServiceJsonLd(service: ReturnType<typeof getService>) {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.h1,
+    url: `https://dpkzn.ru${service.url}`,
     description: service.seoDescription ?? service.subtitle,
     provider: {
       "@id": "https://dpkzn.ru/#organization",
     },
-    areaServed: "Казань",
+    areaServed: { "@type": "City", name: "Казань" },
     offers:
       service.packages.length > 0
         ? {
@@ -47,9 +48,6 @@ interface PageProps {
   params: Promise<{ service: string }>;
 }
 
-/** Услуги, где в заголовке сниппета стоит цена «от» — см. generateMetadata */
-const PRICE_IN_TITLE = new Set(["polirovka", "himchistka"]);
-
 export async function generateStaticParams() {
   return getAllServices().map((s) => ({ service: s.slug }));
 }
@@ -61,22 +59,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: "Антикор автомобиля в Казани | Detailing Place",
       description: "Антикор днища мы не выполняем. Поможем выбрать плёнку или покрытие для защиты кузова от реагентов.",
       alternates: { canonical: "https://dpkzn.ru/antikor" },
+      // Услуги нет: адрес открывается, но в индекс и sitemap не идёт
+      robots: { index: false, follow: true },
     };
   }
   const service = getService(slug);
   // Выключенная услуга (isActive=false в сиде) — 404, как и несуществующая
   if (!service || !service.isActive) return {};
 
-  // Цена в заголовке сниппета — эксперимент на двух кластерах (26.09.2026).
-  // По полировке и химчистке сотни показов в неделю на позициях 8–10 и ноль
-  // кликов, а запросы почти все про цену («сколько стоит полировка кузова»,
-  // «химчистка авто стоимость»). Линзы на тех же позициях кликают в 7% — там
-  // конкретика уже в сниппете. Цена — минимальная из прайса, как на карточке
-  // главной. Через 2–3 недели сравнить CTR в Вебмастере и решить про остальные.
-  const minPrice = PRICE_IN_TITLE.has(slug) ? service.packages[0]?.classPrices[0] : null;
-  const title = minPrice
-    ? formatPageTitle(`${service.h1} от ${minPrice.replace(/^от\s*/i, "").replace(/₽$/, " ₽")}`)
-    : formatPageTitle(service.h1);
+  // <title> — из заготовленного SEO-заголовка услуги (services.title), а не из H1:
+  // в заготовках есть «цены» и уточнения, которых нет в H1. Лимит — 60 знаков.
+  const title = buildServiceTitle(service.title);
   const description = service.seoDescription ?? service.subtitle;
   const url = `https://dpkzn.ru${service.url}`;
 
@@ -93,8 +86,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: "Detailing Place",
     },
     alternates: {
-      canonical: url,
+      // /ppf и /broneplenka делят один спрос: canonical второй ведёт на главную
+      canonical: serviceCanonical(slug),
     },
+    ...(isNoindexService(slug) ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

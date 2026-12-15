@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, MessageCircle, Phone, Send, X } from "./icons";
 import type { ServiceMenuItem } from "@/lib/types";
 import { reachGoal, goals } from "@/lib/analytics";
+import { useContacts } from "@/components/ds/ContactLink";
 import { cn } from "@/lib/utils";
 import Button from "./Button";
 
@@ -43,14 +44,11 @@ export default function Header({
   groups,
   infoNav,
   phone,
-  phoneRaw,
-  whatsappUrl,
-  telegramUrl,
-  maxUrl,
   quizHref = "#quiz",
   season,
 }: HeaderProps) {
   const pathname = usePathname();
+  const contact = useContacts("header");
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -136,6 +134,7 @@ export default function Header({
       <div className="ds-container flex h-15 items-center justify-between md:h-18">
         <Link
           href="/"
+          prefetch={false}
           className="ds-focus flex h-11 flex-shrink-0 items-center rounded-sm"
           aria-label="Detailing Place — на главную"
           onClick={closeMenus}
@@ -148,6 +147,7 @@ export default function Header({
             height={109}
             unoptimized
             loading="eager"
+            fetchPriority="low"
           />
         </Link>
 
@@ -187,9 +187,8 @@ export default function Header({
 
         <div className="hidden items-center gap-4 lg:flex">
           <a
-            href={`tel:+${phoneRaw}`}
+            {...contact.phone}
             className="ds-focus inline-flex min-h-11 items-center rounded-sm text-body-sm font-semibold text-ink transition-colors duration-150 hover:text-accent"
-            onClick={() => reachGoal(goals.PHONE_CLICK)}
           >
             {phone}
           </a>
@@ -202,10 +201,9 @@ export default function Header({
         {/* ── Мобайл ── */}
         <div className="flex items-center gap-2 lg:hidden">
           <a
-            href={`tel:+${phoneRaw}`}
+            {...contact.phone}
             className="ds-focus flex h-11 w-11 items-center justify-center rounded-pill border border-line text-ink"
             aria-label="Позвонить"
-            onClick={() => reachGoal(goals.PHONE_CLICK)}
           >
             <Phone size={18} />
           </a>
@@ -279,15 +277,14 @@ export default function Header({
     </header>
 
       {/* ── Мобильная панель ── */}
-      <div
+      {mobileOpen && <div
         className={cn(
           // Вне <header>: у шапки при открытом меню включается backdrop-filter, а он
           // делает шапку контейнером для position: fixed — панель получала
           // top/bottom относительно 60px шапки и схлопывалась в ноль
           "fixed inset-x-0 top-15 bottom-0 z-40 overflow-y-auto bg-bg transition-[opacity,transform] duration-250 ease-out lg:hidden",
-          mobileOpen ? "translate-x-0 opacity-100" : "hidden",
+          "translate-x-0 opacity-100",
         )}
-        inert={!mobileOpen}
       >
         <div className="ds-container flex min-h-full flex-col py-6">
           {season && (
@@ -363,42 +360,32 @@ export default function Header({
 
           <div className="mt-auto pt-8">
             <a
-              href={`tel:+${phoneRaw}`}
+              {...contact.phone}
               className="ds-focus ds-nums inline-flex min-h-11 items-center rounded-sm text-price font-semibold text-ink"
-              onClick={() => reachGoal(goals.PHONE_CLICK)}
             >
               {phone}
             </a>
             <div className="mt-4 grid grid-cols-3 gap-2">
               <Button
-                href={whatsappUrl}
+                {...contact.whatsapp}
                 variant="messenger"
                 size="sm"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => reachGoal(goals.WHATSAPP_CLICK)}
               >
                 <MessageCircle size={18} className="text-whatsapp" />
                 WhatsApp
               </Button>
               <Button
-                href={telegramUrl}
+                {...contact.telegram}
                 variant="messenger"
                 size="sm"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => reachGoal(goals.TELEGRAM_CLICK)}
               >
                 <Send size={18} className="text-telegram" />
                 Telegram
               </Button>
               <Button
-                href={maxUrl}
+                {...contact.max}
                 variant="messenger"
                 size="sm"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => reachGoal(goals.MAX_CLICK)}
               >
                 <MessageCircle size={18} className="text-max" />
                 Max
@@ -406,7 +393,7 @@ export default function Header({
             </div>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

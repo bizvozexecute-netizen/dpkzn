@@ -1,14 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { jwtVerify } from "jose";
-
-const COOKIE_NAME = "dp_admin_session";
-
-function getJwtSecret(): Uint8Array {
-  const secret = process.env.ADMIN_JWT_SECRET || (process.env.NODE_ENV !== "production" ? "detailing-place-default-jwt-secret-change-me" : "");
-  if (!secret) throw new Error("ADMIN_JWT_SECRET is required in production");
-  return new TextEncoder().encode(secret);
-}
+import { COOKIE_NAME, verifySessionJwt } from "@/lib/admin-session";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -18,18 +10,11 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const token = request.cookies.get(COOKIE_NAME)?.value;
-
-  if (!token) {
-    return handleUnauthorized(request, pathname);
-  }
-
-  try {
-    await jwtVerify(token, getJwtSecret());
+  // Подпись, срок и отпечаток текущего токена: после смены токена старая кука не проходит
+  if (await verifySessionJwt(request.cookies.get(COOKIE_NAME)?.value)) {
     return NextResponse.next();
-  } catch {
-    return handleUnauthorized(request, pathname);
   }
+  return handleUnauthorized(request, pathname);
 }
 
 function handleUnauthorized(request: NextRequest, pathname: string) {

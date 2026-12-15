@@ -1,0 +1,655 @@
+{
+  "method": "До — опубликованные медианы DPK-20. После — три новых последовательных мобильных прогона на 127.0.0.1:3100. Для LCP, Performance и CLS взяты отдельные медианы. Элемент и фазы — из среднего по Performance прогона. Парный эксперимент на предыдущем варианте приведён в dpk-21-ab.md.",
+  "rows": [
+    {
+      "path": "/",
+      "before": {
+        "lcp": 2613,
+        "perf": 96,
+        "cls": 0,
+        "element": "img.home-hero__img",
+        "loadDelay": 800,
+        "renderDelay": 1311
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/home-2.json",
+        "lcp": 2462,
+        "perf": 97,
+        "cls": 0,
+        "element": "div.ds-container > div.home-frame > picture > img.home-hero__img",
+        "loadDelay": 824,
+        "renderDelay": 1128
+      },
+      "delta": -151,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/home-1.json",
+          "lcp": 2471,
+          "perf": 96,
+          "cls": 0,
+          "element": "div.ds-container > div.home-frame > picture > img.home-hero__img",
+          "loadDelay": 1240,
+          "renderDelay": 718
+        },
+        {
+          "raw": ".studio-out/verified/raw/home-2.json",
+          "lcp": 2462,
+          "perf": 97,
+          "cls": 0,
+          "element": "div.ds-container > div.home-frame > picture > img.home-hero__img",
+          "loadDelay": 824,
+          "renderDelay": 1128
+        },
+        {
+          "raw": ".studio-out/verified/raw/home-3.json",
+          "lcp": 2455,
+          "perf": 98,
+          "cls": 0,
+          "element": "div.ds-container > div.home-frame > picture > img.home-hero__img",
+          "loadDelay": 669,
+          "renderDelay": 1265
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "before": {
+        "lcp": 2662,
+        "perf": 96,
+        "cls": 0,
+        "element": "blockquote.mt-6",
+        "loadDelay": 0,
+        "renderDelay": 2208
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/about-2.json",
+        "lcp": 2990,
+        "perf": 94,
+        "cls": 0,
+        "element": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+        "loadDelay": 0,
+        "renderDelay": 2536
+      },
+      "delta": 328,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/about-1.json",
+          "lcp": 3206,
+          "perf": 93,
+          "cls": 0,
+          "element": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "loadDelay": 0,
+          "renderDelay": 2750
+        },
+        {
+          "raw": ".studio-out/verified/raw/about-2.json",
+          "lcp": 2990,
+          "perf": 94,
+          "cls": 0,
+          "element": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "loadDelay": 0,
+          "renderDelay": 2536
+        },
+        {
+          "raw": ".studio-out/verified/raw/about-3.json",
+          "lcp": 2178,
+          "perf": 97,
+          "cls": 0,
+          "element": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "loadDelay": 0,
+          "renderDelay": 1720
+        }
+      ]
+    },
+    {
+      "path": "/antikor",
+      "before": {
+        "lcp": 2300,
+        "perf": 98,
+        "cls": 0,
+        "element": "p.mt-6",
+        "loadDelay": 0,
+        "renderDelay": 1697
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/antikor-2.json",
+        "lcp": 2155,
+        "perf": 98,
+        "cls": 0,
+        "element": "main.site-content > section.ds-section > div.ds-container > p.mt-6",
+        "loadDelay": 0,
+        "renderDelay": 1697
+      },
+      "delta": -145,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/antikor-1.json",
+          "lcp": 2155,
+          "perf": 98,
+          "cls": 0,
+          "element": "main.site-content > section.ds-section > div.ds-container > p.mt-6",
+          "loadDelay": 0,
+          "renderDelay": 1700
+        },
+        {
+          "raw": ".studio-out/verified/raw/antikor-2.json",
+          "lcp": 2150,
+          "perf": 98,
+          "cls": 0,
+          "element": "main.site-content > section.ds-section > div.ds-container > p.mt-6",
+          "loadDelay": 0,
+          "renderDelay": 1697
+        },
+        {
+          "raw": ".studio-out/verified/raw/antikor-3.json",
+          "lcp": 2158,
+          "perf": 98,
+          "cls": 0,
+          "element": "main.site-content > section.ds-section > div.ds-container > p.mt-6",
+          "loadDelay": 0,
+          "renderDelay": 1702
+        }
+      ]
+    },
+    {
+      "path": "/blog",
+      "before": {
+        "lcp": 3040,
+        "perf": 94,
+        "cls": 0,
+        "element": "img.object-cover",
+        "loadDelay": 596,
+        "renderDelay": 1903
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/blog-2.json",
+        "lcp": 2985,
+        "perf": 94,
+        "cls": 0,
+        "element": "div > a.ds-focus > div.relative > img.object-cover",
+        "loadDelay": 547,
+        "renderDelay": 1854
+      },
+      "delta": -55,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/blog-1.json",
+          "lcp": 2985,
+          "perf": 94,
+          "cls": 0,
+          "element": "div > a.ds-focus > div.relative > img.object-cover",
+          "loadDelay": 915,
+          "renderDelay": 989
+        },
+        {
+          "raw": ".studio-out/verified/raw/blog-2.json",
+          "lcp": 2993,
+          "perf": 94,
+          "cls": 0,
+          "element": "div > a.ds-focus > div.relative > img.object-cover",
+          "loadDelay": 547,
+          "renderDelay": 1854
+        },
+        {
+          "raw": ".studio-out/verified/raw/blog-3.json",
+          "lcp": 2089,
+          "perf": 99,
+          "cls": 0,
+          "element": "div > a.ds-focus > div.relative > img.object-cover",
+          "loadDelay": 523,
+          "renderDelay": 1012
+        }
+      ]
+    },
+    {
+      "path": "/blog/antidozhd-zachem-nuzhen",
+      "before": {
+        "lcp": 2165,
+        "perf": 98,
+        "cls": 0,
+        "element": "img.object-cover",
+        "loadDelay": 450,
+        "renderDelay": 1203
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/blog_antidozhd-zachem-nuzhen-1.json",
+        "lcp": 2135,
+        "perf": 98,
+        "cls": 0,
+        "element": "div.ds-container > div.mx-auto > div.relative > img.object-cover",
+        "loadDelay": 753,
+        "renderDelay": 755
+      },
+      "delta": -30,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/blog_antidozhd-zachem-nuzhen-1.json",
+          "lcp": 2135,
+          "perf": 98,
+          "cls": 0,
+          "element": "div.ds-container > div.mx-auto > div.relative > img.object-cover",
+          "loadDelay": 753,
+          "renderDelay": 755
+        },
+        {
+          "raw": ".studio-out/verified/raw/blog_antidozhd-zachem-nuzhen-2.json",
+          "lcp": 2085,
+          "perf": 99,
+          "cls": 0,
+          "element": "div.ds-container > div.mx-auto > div.relative > img.object-cover",
+          "loadDelay": 157,
+          "renderDelay": 1312
+        },
+        {
+          "raw": ".studio-out/verified/raw/blog_antidozhd-zachem-nuzhen-3.json",
+          "lcp": 2708,
+          "perf": 96,
+          "cls": 0,
+          "element": "div.ds-container > div.mx-auto > div.relative > img.object-cover",
+          "loadDelay": 272,
+          "renderDelay": 1818
+        }
+      ]
+    },
+    {
+      "path": "/contacts",
+      "before": {
+        "lcp": 2536,
+        "perf": 97,
+        "cls": 0,
+        "element": "p.mt-3",
+        "loadDelay": 0,
+        "renderDelay": 2083
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/contacts-2.json",
+        "lcp": 1960,
+        "perf": 99,
+        "cls": 0,
+        "element": "div.ds-container > div.mt-10 > div > p.mt-3",
+        "loadDelay": 0,
+        "renderDelay": 1577
+      },
+      "delta": -576,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/contacts-1.json",
+          "lcp": 1960,
+          "perf": 99,
+          "cls": 0,
+          "element": "div.ds-container > div.mt-10 > div > p.mt-3",
+          "loadDelay": 0,
+          "renderDelay": 1505
+        },
+        {
+          "raw": ".studio-out/verified/raw/contacts-2.json",
+          "lcp": 2032,
+          "perf": 99,
+          "cls": 0,
+          "element": "div.ds-container > div.mt-10 > div > p.mt-3",
+          "loadDelay": 0,
+          "renderDelay": 1577
+        },
+        {
+          "raw": ".studio-out/verified/raw/contacts-3.json",
+          "lcp": 1958,
+          "perf": 99,
+          "cls": 0,
+          "element": "div.ds-container > div.mt-10 > div > p.mt-3",
+          "loadDelay": 0,
+          "renderDelay": 1504
+        }
+      ]
+    },
+    {
+      "path": "/polirovka",
+      "before": {
+        "lcp": 2541,
+        "perf": 97,
+        "cls": 0,
+        "element": "p.mt-5",
+        "loadDelay": 0,
+        "renderDelay": 2039
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/polirovka-1.json",
+        "lcp": 2386,
+        "perf": 97,
+        "cls": 0,
+        "element": "main.site-content > section.ds-fast-hero > div.ds-container > p.mt-5",
+        "loadDelay": 0,
+        "renderDelay": 1933
+      },
+      "delta": -155,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/polirovka-1.json",
+          "lcp": 2386,
+          "perf": 97,
+          "cls": 0,
+          "element": "main.site-content > section.ds-fast-hero > div.ds-container > p.mt-5",
+          "loadDelay": 0,
+          "renderDelay": 1933
+        },
+        {
+          "raw": ".studio-out/verified/raw/polirovka-2.json",
+          "lcp": 2398,
+          "perf": 96,
+          "cls": 0,
+          "element": "main.site-content > section.ds-fast-hero > div.ds-container > p.mt-5",
+          "loadDelay": 0,
+          "renderDelay": 1943
+        },
+        {
+          "raw": ".studio-out/verified/raw/polirovka-3.json",
+          "lcp": 2312,
+          "perf": 98,
+          "cls": 0,
+          "element": "main.site-content > section.ds-fast-hero > div.ds-container > p.mt-5",
+          "loadDelay": 0,
+          "renderDelay": 1858
+        }
+      ]
+    },
+    {
+      "path": "/portfolio",
+      "before": {
+        "lcp": 2542,
+        "perf": 96,
+        "cls": 0,
+        "element": "img.object-cover",
+        "loadDelay": 257,
+        "renderDelay": 1713
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/portfolio-3.json",
+        "lcp": 3093,
+        "perf": 94,
+        "cls": 0,
+        "element": "div.ds-container > div.mt-8 > a.ds-focus > img.object-cover",
+        "loadDelay": 159,
+        "renderDelay": 2338
+      },
+      "delta": 551,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/portfolio-1.json",
+          "lcp": 2673,
+          "perf": 96,
+          "cls": 0,
+          "element": "div.ds-container > div.mt-8 > a.ds-focus > img.object-cover",
+          "loadDelay": 709,
+          "renderDelay": 1226
+        },
+        {
+          "raw": ".studio-out/verified/raw/portfolio-2.json",
+          "lcp": 3414,
+          "perf": 91,
+          "cls": 0,
+          "element": "div.ds-container > div.mt-8 > a.ds-focus > img.object-cover",
+          "loadDelay": 430,
+          "renderDelay": 2114
+        },
+        {
+          "raw": ".studio-out/verified/raw/portfolio-3.json",
+          "lcp": 3093,
+          "perf": 94,
+          "cls": 0,
+          "element": "div.ds-container > div.mt-8 > a.ds-focus > img.object-cover",
+          "loadDelay": 159,
+          "renderDelay": 2338
+        }
+      ]
+    },
+    {
+      "path": "/portfolio/bmw-420d-detailing",
+      "before": {
+        "lcp": 2390,
+        "perf": 98,
+        "cls": 0,
+        "element": "h1.font-display",
+        "loadDelay": 0,
+        "renderDelay": 1934
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/portfolio_bmw-420d-detailing-3.json",
+        "lcp": 2411,
+        "perf": 97,
+        "cls": 0,
+        "element": "main.site-content > section.pt-28 > div.ds-container > h1.font-display",
+        "loadDelay": 0,
+        "renderDelay": 1954
+      },
+      "delta": 21,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/portfolio_bmw-420d-detailing-1.json",
+          "lcp": 2783,
+          "perf": 96,
+          "cls": 0,
+          "element": "main.site-content > section.pt-28 > div.ds-container > h1.font-display",
+          "loadDelay": 0,
+          "renderDelay": 2329
+        },
+        {
+          "raw": ".studio-out/verified/raw/portfolio_bmw-420d-detailing-2.json",
+          "lcp": 2260,
+          "perf": 99,
+          "cls": 0,
+          "element": "main.site-content > section.pt-28 > div.ds-container > h1.font-display",
+          "loadDelay": 0,
+          "renderDelay": 1805
+        },
+        {
+          "raw": ".studio-out/verified/raw/portfolio_bmw-420d-detailing-3.json",
+          "lcp": 2411,
+          "perf": 97,
+          "cls": 0,
+          "element": "main.site-content > section.pt-28 > div.ds-container > h1.font-display",
+          "loadDelay": 0,
+          "renderDelay": 1954
+        }
+      ]
+    },
+    {
+      "path": "/ppf",
+      "before": {
+        "lcp": 2544,
+        "perf": 96,
+        "cls": 0,
+        "element": "img.absolute",
+        "loadDelay": 632,
+        "renderDelay": 1427
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/ppf-3.json",
+        "lcp": 2423,
+        "perf": 95,
+        "cls": 0,
+        "element": "main.site-content > section.ds-fast-hero > picture > img.absolute",
+        "loadDelay": 1012,
+        "renderDelay": 1224
+      },
+      "delta": -121,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/ppf-1.json",
+          "lcp": 2245,
+          "perf": 98,
+          "cls": 0,
+          "element": "main.site-content > section.ds-fast-hero > picture > img.absolute",
+          "loadDelay": 773,
+          "renderDelay": 940
+        },
+        {
+          "raw": ".studio-out/verified/raw/ppf-2.json",
+          "lcp": 2423,
+          "perf": 95,
+          "cls": 0.09520234996582162,
+          "element": "main.site-content > section.ds-fast-hero > picture > img.absolute",
+          "loadDelay": 907,
+          "renderDelay": 873
+        },
+        {
+          "raw": ".studio-out/verified/raw/ppf-3.json",
+          "lcp": 2853,
+          "perf": 95,
+          "cls": 0,
+          "element": "main.site-content > section.ds-fast-hero > picture > img.absolute",
+          "loadDelay": 1012,
+          "renderDelay": 1224
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "before": {
+        "lcp": 2150,
+        "perf": 98,
+        "cls": 0,
+        "element": "p",
+        "loadDelay": 0,
+        "renderDelay": 1697
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/privacy-3.json",
+        "lcp": 2455,
+        "perf": 97,
+        "cls": 0,
+        "element": "div.ds-container > div.mx-auto > div.mt-8 > p",
+        "loadDelay": 0,
+        "renderDelay": 2020
+      },
+      "delta": 305,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/privacy-1.json",
+          "lcp": 2455,
+          "perf": 97,
+          "cls": 0,
+          "element": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "loadDelay": 0,
+          "renderDelay": 2000
+        },
+        {
+          "raw": ".studio-out/verified/raw/privacy-2.json",
+          "lcp": 2106,
+          "perf": 99,
+          "cls": 0,
+          "element": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "loadDelay": 0,
+          "renderDelay": 1653
+        },
+        {
+          "raw": ".studio-out/verified/raw/privacy-3.json",
+          "lcp": 2473,
+          "perf": 97,
+          "cls": 0,
+          "element": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "loadDelay": 0,
+          "renderDelay": 2020
+        }
+      ]
+    },
+    {
+      "path": "/ustanovka-signalizacii",
+      "before": {
+        "lcp": 2422,
+        "perf": 95,
+        "cls": 0,
+        "element": "p.mt-5",
+        "loadDelay": 0,
+        "renderDelay": 2292
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/ustanovka-signalizacii-1.json",
+        "lcp": 2756,
+        "perf": 95,
+        "cls": 0,
+        "element": "main.site-content > section.ds-fast-hero > div.ds-container > p.mt-5",
+        "loadDelay": 0,
+        "renderDelay": 1870
+      },
+      "delta": 334,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/ustanovka-signalizacii-1.json",
+          "lcp": 2327,
+          "perf": 95,
+          "cls": 0,
+          "element": "main.site-content > section.ds-fast-hero > div.ds-container > p.mt-5",
+          "loadDelay": 0,
+          "renderDelay": 1870
+        },
+        {
+          "raw": ".studio-out/verified/raw/ustanovka-signalizacii-2.json",
+          "lcp": 2756,
+          "perf": 95,
+          "cls": 0,
+          "element": "main.site-content > section.ds-fast-hero > div.ds-container > p.mt-5",
+          "loadDelay": 0,
+          "renderDelay": 2302
+        },
+        {
+          "raw": ".studio-out/verified/raw/ustanovka-signalizacii-3.json",
+          "lcp": 2779,
+          "perf": 94,
+          "cls": 0,
+          "element": "main.site-content > section.ds-fast-hero > div.ds-container > p.mt-5",
+          "loadDelay": 0,
+          "renderDelay": 2325
+        }
+      ]
+    },
+    {
+      "path": "/ustanovka-signalizacii/avtozapusk",
+      "before": {
+        "lcp": 2403,
+        "perf": 95,
+        "cls": 0,
+        "element": "p.mt-5",
+        "loadDelay": 0,
+        "renderDelay": 2287
+      },
+      "after": {
+        "raw": ".studio-out/verified/raw/ustanovka-signalizacii_avtozapusk-1.json",
+        "lcp": 2480,
+        "perf": 97,
+        "cls": 0,
+        "element": "main.site-content > section.ds-fast-hero > div.ds-container > p.mt-5",
+        "loadDelay": 0,
+        "renderDelay": 2010
+      },
+      "delta": 77,
+      "runs": [
+        {
+          "raw": ".studio-out/verified/raw/ustanovka-signalizacii_avtozapusk-1.json",
+          "lcp": 2464,
+          "perf": 97,
+          "cls": 0,
+          "element": "main.site-content > section.ds-fast-hero > div.ds-container > p.mt-5",
+          "loadDelay": 0,
+          "renderDelay": 2010
+        },
+        {
+          "raw": ".studio-out/verified/raw/ustanovka-signalizacii_avtozapusk-2.json",
+          "lcp": 2480,
+          "perf": 96,
+          "cls": 0,
+          "element": "main.site-content > section.ds-fast-hero > div.ds-container > p.mt-5",
+          "loadDelay": 0,
+          "renderDelay": 2027
+        },
+        {
+          "raw": ".studio-out/verified/raw/ustanovka-signalizacii_avtozapusk-3.json",
+          "lcp": 2480,
+          "perf": 97,
+          "cls": 0,
+          "element": "main.site-content > section.ds-fast-hero > div.ds-container > p.mt-5",
+          "loadDelay": 0,
+          "renderDelay": 2027
+        }
+      ]
+    }
+  ]
+}

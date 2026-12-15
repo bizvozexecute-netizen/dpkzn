@@ -46,6 +46,7 @@ export default function Breadcrumbs({ items, className }: BreadcrumbsProps) {
               {c.href && i < chain.length - 1 ? (
                 <Link
                   href={c.href}
+                  prefetch={false}
                   // -my съедает добавленную высоту: тап-зона 44px без раздутых крошек
                   className="ds-focus -my-2.5 block min-w-11 rounded-sm py-2.5 transition-colors duration-150 hover:text-ink"
                 >

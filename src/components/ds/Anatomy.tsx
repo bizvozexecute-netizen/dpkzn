@@ -1,5 +1,6 @@
 "use client";
 
+import "@/styles/anatomy.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, X } from "./icons";
 import AnatomyEstimate from "./AnatomyEstimate";

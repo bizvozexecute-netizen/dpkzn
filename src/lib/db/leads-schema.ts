@@ -13,7 +13,7 @@ import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
  * менять их только парой (плюс копия DDL в scripts/import-leads.mjs).
  */
 
-export const LEAD_STATUSES = ["new", "in_progress", "booked", "won", "lost", "needs_phone"] as const;
+export const LEAD_STATUSES = ["new", "in_progress", "booked", "won", "lost", "needs_phone", "suspicious"] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
 
 export const LEAD_ORIGINS = ["site", "import-jsonl", "webvisor", "manual"] as const;
@@ -62,6 +62,9 @@ export const leads = sqliteTable("leads", {
   visitId: text("visit_id"),
   bookedAt: text("booked_at"),
   managerNote: text("manager_note"),
+  /** Причина пометки «подозрительная»: honeypot | rate_ip | rate_phone | flood | invalid_phone.
+   *  Такие заявки сохраняются со статусом suspicious и в Telegram не уходят. */
+  suspicious: text("suspicious"),
   /** Ключ идемпотентности: sha256 строки журнала / wv:{clientId}:{dt}:{goal}; NULL у ручных */
   dedupeKey: text("dedupe_key"),
 });

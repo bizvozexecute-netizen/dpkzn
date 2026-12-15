@@ -1,14 +1,10 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 @plugin "@tailwindcss/typography";
 
 /* Токены редизайна Dark Studio. Импорт до старого @theme: пересекающиеся ключи
    (--color-bg, --font-display, --shadow-card, --font-sans) удалены ниже, ими
    владеет tokens.css. */
 @import "./tokens.css";
-/* Стили главной в общем бандле, а не отдельным файлом: отдельный CSS был
-   третьим блокирующим запросом первого экрана (замер Lighthouse — см. отчёт
-   задачи «Доработка главной»). */
-@import "./home.css";
 
 /* ===== THEME TOKENS ===== */
 @theme inline {

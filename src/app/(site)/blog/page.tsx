@@ -5,11 +5,11 @@ import Breadcrumbs from "@/components/ds/Breadcrumbs";
 import BlogList from "@/components/redesign/BlogList";
 
 export const metadata: Metadata = {
-  title: "Блог о детейлинге — статьи и советы | Detailing Place",
-  description: "Полезные статьи о защите кузова, полировке, тонировке, уходе за автомобилем. Советы от специалистов Detailing Place.",
+  title: "Блог: детейлинг и автосигнализации | Detailing Place",
+  description: "Полезные статьи о защите кузова, полировке, тонировке, уходе за автомобилем, сигнализациях и автозапуске. Советы от специалистов Detailing Place.",
   openGraph: {
-    title: "Блог о детейлинге — статьи и советы | Detailing Place",
-    description: "Полезные статьи о защите кузова, полировке, тонировке, уходе за автомобилем. Советы от специалистов Detailing Place.",
+    title: "Блог: детейлинг и автосигнализации | Detailing Place",
+    description: "Полезные статьи о защите кузова, полировке, тонировке, уходе за автомобилем, сигнализациях и автозапуске. Советы от специалистов Detailing Place.",
     url: "https://dpkzn.ru/blog",
   },
   alternates: { canonical: "https://dpkzn.ru/blog" },

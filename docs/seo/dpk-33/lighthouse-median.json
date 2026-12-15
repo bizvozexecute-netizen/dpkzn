@@ -1,0 +1,652 @@
+{
+  "base": "http://127.0.0.1:3100",
+  "label": "Локальный `next start` на тестовой БД",
+  "blocked": [],
+  "runsPerTemplate": 5,
+  "lighthouse": "12.8.2",
+  "date": "2026-12-14T17:27:04.688Z",
+  "results": [
+    {
+      "name": "home-mobile",
+      "url": "/",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "perf": 81,
+          "a11y": 100,
+          "LCP_ms": 1983,
+          "CLS": 0,
+          "TBT_ms": 739,
+          "FCP_ms": 952,
+          "JS_kB": 164,
+          "total_kB": 270,
+          "runtimeError": null
+        },
+        {
+          "perf": 91,
+          "a11y": 100,
+          "LCP_ms": 2547,
+          "CLS": 0,
+          "TBT_ms": 286,
+          "FCP_ms": 931,
+          "JS_kB": 164,
+          "total_kB": 270,
+          "runtimeError": null
+        },
+        {
+          "perf": 92,
+          "a11y": 100,
+          "LCP_ms": 2119,
+          "CLS": 0,
+          "TBT_ms": 327,
+          "FCP_ms": 935,
+          "JS_kB": 164,
+          "total_kB": 270,
+          "runtimeError": null
+        },
+        {
+          "perf": 98,
+          "a11y": 100,
+          "LCP_ms": 1722,
+          "CLS": 0,
+          "TBT_ms": 154,
+          "FCP_ms": 950,
+          "JS_kB": 164,
+          "total_kB": 270,
+          "runtimeError": null
+        },
+        {
+          "perf": 88,
+          "a11y": 100,
+          "LCP_ms": 2626,
+          "CLS": 0,
+          "TBT_ms": 363,
+          "FCP_ms": 974,
+          "JS_kB": 164,
+          "total_kB": 270,
+          "runtimeError": null
+        }
+      ],
+      "okRuns": 5,
+      "median": {
+        "perf": 91,
+        "a11y": 100,
+        "LCP_ms": 2119,
+        "CLS": 0,
+        "TBT_ms": 327,
+        "FCP_ms": 950,
+        "JS_kB": 164,
+        "total_kB": 270
+      },
+      "range": {
+        "perf": [
+          81,
+          98
+        ],
+        "a11y": [
+          100,
+          100
+        ],
+        "LCP_ms": [
+          1722,
+          2626
+        ],
+        "CLS": [
+          0,
+          0
+        ],
+        "TBT_ms": [
+          154,
+          739
+        ],
+        "FCP_ms": [
+          931,
+          974
+        ],
+        "JS_kB": [
+          164,
+          164
+        ],
+        "total_kB": [
+          270,
+          270
+        ]
+      }
+    },
+    {
+      "name": "service-mobile",
+      "url": "/broneplenka",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "perf": 80,
+          "a11y": 100,
+          "LCP_ms": 2385,
+          "CLS": 0,
+          "TBT_ms": 761,
+          "FCP_ms": 1156,
+          "JS_kB": 172,
+          "total_kB": 305,
+          "runtimeError": null
+        },
+        {
+          "perf": 90,
+          "a11y": 100,
+          "LCP_ms": 2348,
+          "CLS": 0,
+          "TBT_ms": 361,
+          "FCP_ms": 1072,
+          "JS_kB": 172,
+          "total_kB": 305,
+          "runtimeError": null
+        },
+        {
+          "perf": 81,
+          "a11y": 100,
+          "LCP_ms": 2333,
+          "CLS": 0,
+          "TBT_ms": 710,
+          "FCP_ms": 1105,
+          "JS_kB": 172,
+          "total_kB": 305,
+          "runtimeError": null
+        },
+        {
+          "perf": 86,
+          "a11y": 100,
+          "LCP_ms": 2395,
+          "CLS": 0,
+          "TBT_ms": 465,
+          "FCP_ms": 1108,
+          "JS_kB": 172,
+          "total_kB": 305,
+          "runtimeError": null
+        },
+        {
+          "perf": 86,
+          "a11y": 100,
+          "LCP_ms": 2370,
+          "CLS": 0,
+          "TBT_ms": 453,
+          "FCP_ms": 1392,
+          "JS_kB": 172,
+          "total_kB": 305,
+          "runtimeError": null
+        }
+      ],
+      "okRuns": 5,
+      "median": {
+        "perf": 86,
+        "a11y": 100,
+        "LCP_ms": 2370,
+        "CLS": 0,
+        "TBT_ms": 465,
+        "FCP_ms": 1108,
+        "JS_kB": 172,
+        "total_kB": 305
+      },
+      "range": {
+        "perf": [
+          80,
+          90
+        ],
+        "a11y": [
+          100,
+          100
+        ],
+        "LCP_ms": [
+          2333,
+          2395
+        ],
+        "CLS": [
+          0,
+          0
+        ],
+        "TBT_ms": [
+          361,
+          761
+        ],
+        "FCP_ms": [
+          1072,
+          1392
+        ],
+        "JS_kB": [
+          172,
+          172
+        ],
+        "total_kB": [
+          305,
+          305
+        ]
+      }
+    },
+    {
+      "name": "service-ppf-mobile",
+      "url": "/ppf",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "perf": 73,
+          "a11y": 100,
+          "LCP_ms": 2730,
+          "CLS": 0,
+          "TBT_ms": 1105,
+          "FCP_ms": 1199,
+          "JS_kB": 166,
+          "total_kB": 314,
+          "runtimeError": null
+        },
+        {
+          "perf": 89,
+          "a11y": 100,
+          "LCP_ms": 2416,
+          "CLS": 0,
+          "TBT_ms": 374,
+          "FCP_ms": 1070,
+          "JS_kB": 166,
+          "total_kB": 314,
+          "runtimeError": null
+        },
+        {
+          "perf": 65,
+          "a11y": 100,
+          "LCP_ms": 3518,
+          "CLS": 0,
+          "TBT_ms": 1418,
+          "FCP_ms": 1157,
+          "JS_kB": 166,
+          "total_kB": 314,
+          "runtimeError": null
+        },
+        {
+          "perf": 86,
+          "a11y": 100,
+          "LCP_ms": 2483,
+          "CLS": 0,
+          "TBT_ms": 469,
+          "FCP_ms": 1119,
+          "JS_kB": 166,
+          "total_kB": 314,
+          "runtimeError": null
+        },
+        {
+          "perf": 76,
+          "a11y": 100,
+          "LCP_ms": 2503,
+          "CLS": 0,
+          "TBT_ms": 979,
+          "FCP_ms": 1229,
+          "JS_kB": 166,
+          "total_kB": 314,
+          "runtimeError": null
+        }
+      ],
+      "okRuns": 5,
+      "median": {
+        "perf": 76,
+        "a11y": 100,
+        "LCP_ms": 2503,
+        "CLS": 0,
+        "TBT_ms": 979,
+        "FCP_ms": 1157,
+        "JS_kB": 166,
+        "total_kB": 314
+      },
+      "range": {
+        "perf": [
+          65,
+          89
+        ],
+        "a11y": [
+          100,
+          100
+        ],
+        "LCP_ms": [
+          2416,
+          3518
+        ],
+        "CLS": [
+          0,
+          0
+        ],
+        "TBT_ms": [
+          374,
+          1418
+        ],
+        "FCP_ms": [
+          1070,
+          1229
+        ],
+        "JS_kB": [
+          166,
+          166
+        ],
+        "total_kB": [
+          314,
+          314
+        ]
+      }
+    },
+    {
+      "name": "alarms-mobile",
+      "url": "/ustanovka-signalizacii",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "perf": 70,
+          "a11y": 100,
+          "LCP_ms": 2428,
+          "CLS": 0,
+          "TBT_ms": 2058,
+          "FCP_ms": 1133,
+          "JS_kB": 166,
+          "total_kB": 279,
+          "runtimeError": null
+        },
+        {
+          "perf": 75,
+          "a11y": 100,
+          "LCP_ms": 2723,
+          "CLS": 0,
+          "TBT_ms": 983,
+          "FCP_ms": 1135,
+          "JS_kB": 166,
+          "total_kB": 279,
+          "runtimeError": null
+        },
+        {
+          "perf": 70,
+          "a11y": 100,
+          "LCP_ms": 3183,
+          "CLS": 0,
+          "TBT_ms": 1118,
+          "FCP_ms": 1115,
+          "JS_kB": 166,
+          "total_kB": 279,
+          "runtimeError": null
+        },
+        {
+          "perf": 70,
+          "a11y": 100,
+          "LCP_ms": 2904,
+          "CLS": 0,
+          "TBT_ms": 1370,
+          "FCP_ms": 1113,
+          "JS_kB": 166,
+          "total_kB": 279,
+          "runtimeError": null
+        },
+        {
+          "perf": 92,
+          "a11y": 100,
+          "LCP_ms": 2362,
+          "CLS": 0,
+          "TBT_ms": 299,
+          "FCP_ms": 1107,
+          "JS_kB": 166,
+          "total_kB": 279,
+          "runtimeError": null
+        }
+      ],
+      "okRuns": 5,
+      "median": {
+        "perf": 70,
+        "a11y": 100,
+        "LCP_ms": 2723,
+        "CLS": 0,
+        "TBT_ms": 1118,
+        "FCP_ms": 1115,
+        "JS_kB": 166,
+        "total_kB": 279
+      },
+      "range": {
+        "perf": [
+          70,
+          92
+        ],
+        "a11y": [
+          100,
+          100
+        ],
+        "LCP_ms": [
+          2362,
+          3183
+        ],
+        "CLS": [
+          0,
+          0
+        ],
+        "TBT_ms": [
+          299,
+          2058
+        ],
+        "FCP_ms": [
+          1107,
+          1135
+        ],
+        "JS_kB": [
+          166,
+          166
+        ],
+        "total_kB": [
+          279,
+          279
+        ]
+      }
+    },
+    {
+      "name": "article-mobile",
+      "url": "/blog/starline-a93-s96-e96-kakuyu-vybrat",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "perf": 87,
+          "a11y": 100,
+          "LCP_ms": 2037,
+          "CLS": 0,
+          "TBT_ms": 494,
+          "FCP_ms": 970,
+          "JS_kB": 157,
+          "total_kB": 240,
+          "runtimeError": null
+        },
+        {
+          "perf": 82,
+          "a11y": 100,
+          "LCP_ms": 2739,
+          "CLS": 0,
+          "TBT_ms": 559,
+          "FCP_ms": 961,
+          "JS_kB": 157,
+          "total_kB": 240,
+          "runtimeError": null
+        },
+        {
+          "perf": 76,
+          "a11y": 100,
+          "LCP_ms": 2115,
+          "CLS": 0,
+          "TBT_ms": 1159,
+          "FCP_ms": 954,
+          "JS_kB": 157,
+          "total_kB": 240,
+          "runtimeError": null
+        },
+        {
+          "perf": 74,
+          "a11y": 100,
+          "LCP_ms": 2168,
+          "CLS": 0,
+          "TBT_ms": 1372,
+          "FCP_ms": 980,
+          "JS_kB": 157,
+          "total_kB": 240,
+          "runtimeError": null
+        },
+        {
+          "perf": 85,
+          "a11y": 100,
+          "LCP_ms": 2546,
+          "CLS": 0,
+          "TBT_ms": 474,
+          "FCP_ms": 941,
+          "JS_kB": 157,
+          "total_kB": 240,
+          "runtimeError": null
+        }
+      ],
+      "okRuns": 5,
+      "median": {
+        "perf": 82,
+        "a11y": 100,
+        "LCP_ms": 2168,
+        "CLS": 0,
+        "TBT_ms": 559,
+        "FCP_ms": 961,
+        "JS_kB": 157,
+        "total_kB": 240
+      },
+      "range": {
+        "perf": [
+          74,
+          87
+        ],
+        "a11y": [
+          100,
+          100
+        ],
+        "LCP_ms": [
+          2037,
+          2739
+        ],
+        "CLS": [
+          0,
+          0
+        ],
+        "TBT_ms": [
+          474,
+          1372
+        ],
+        "FCP_ms": [
+          941,
+          980
+        ],
+        "JS_kB": [
+          157,
+          157
+        ],
+        "total_kB": [
+          240,
+          240
+        ]
+      }
+    },
+    {
+      "name": "blog-mobile",
+      "url": "/blog",
+      "formFactor": "mobile",
+      "runs": [
+        {
+          "perf": 88,
+          "a11y": 100,
+          "LCP_ms": 2806,
+          "CLS": 0,
+          "TBT_ms": 333,
+          "FCP_ms": 1040,
+          "JS_kB": 160,
+          "total_kB": 321,
+          "runtimeError": null
+        },
+        {
+          "perf": 73,
+          "a11y": 100,
+          "LCP_ms": 2143,
+          "CLS": 0,
+          "TBT_ms": 1523,
+          "FCP_ms": 986,
+          "JS_kB": 160,
+          "total_kB": 321,
+          "runtimeError": null
+        },
+        {
+          "perf": 91,
+          "a11y": 100,
+          "LCP_ms": 2509,
+          "CLS": 0,
+          "TBT_ms": 308,
+          "FCP_ms": 920,
+          "JS_kB": 160,
+          "total_kB": 321,
+          "runtimeError": null
+        },
+        {
+          "perf": 86,
+          "a11y": 100,
+          "LCP_ms": 2341,
+          "CLS": 0,
+          "TBT_ms": 470,
+          "FCP_ms": 1046,
+          "JS_kB": 160,
+          "total_kB": 321,
+          "runtimeError": null
+        },
+        {
+          "perf": 86,
+          "a11y": 100,
+          "LCP_ms": 2520,
+          "CLS": 0,
+          "TBT_ms": 472,
+          "FCP_ms": 931,
+          "JS_kB": 160,
+          "total_kB": 321,
+          "runtimeError": null
+        }
+      ],
+      "okRuns": 5,
+      "median": {
+        "perf": 86,
+        "a11y": 100,
+        "LCP_ms": 2509,
+        "CLS": 0,
+        "TBT_ms": 470,
+        "FCP_ms": 986,
+        "JS_kB": 160,
+        "total_kB": 321
+      },
+      "range": {
+        "perf": [
+          73,
+          91
+        ],
+        "a11y": [
+          100,
+          100
+        ],
+        "LCP_ms": [
+          2143,
+          2806
+        ],
+        "CLS": [
+          0,
+          0
+        ],
+        "TBT_ms": [
+          308,
+          1523
+        ],
+        "FCP_ms": [
+          920,
+          1046
+        ],
+        "JS_kB": [
+          160,
+          160
+        ],
+        "total_kB": [
+          321,
+          321
+        ]
+      }
+    }
+  ]
+}

@@ -14,6 +14,8 @@ npm run dev          # localhost:3000
 npm run build        # db:migrate + next build; preserves existing content
 npm run start        # Run production server
 npm run lint         # ESLint (eslint-config-next with core-web-vitals + typescript)
+npm test             # node:test — тексты кнопок связи, проверка номера, приём заявок (тестовая БД, Telegram подменён)
+npm run test:e2e     # после build: Playwright — кнопки WhatsApp/Telegram/MAX, одно событие за нажатие, квиз и форма
 
 # Database
 npm run db:generate  # Generate Drizzle migrations from schema changes
@@ -29,7 +31,7 @@ npm run feed:images  # JPG-копии из public/images/hero/ в public/images/
 # npm run feed:images — JPG-копии из public/images/hero/ для YML-фида Яндекс Бизнеса (public/images/feed/)
 # npm run indexnow — IndexNow-пинг Яндексу/Bing об изменённых URL (ключ в public/*.txt, скрипт scripts/indexnow.mjs)
 # Env vars in .env.local on server: CRM_WEBHOOK_URL, TG_BOT_TOKEN, TG_CHAT_ID, BOT_API_PROXY (CONNECT-прокси к api.telegram.org, фолбэк на прямое соединение — src/lib/telegram.ts)
-# db:seed deletes existing content; use only for initial setup with ADMIN_PASSWORD set
+# db:seed deletes existing content; use only for initial setup
 ```
 
 E2E testing uses Playwright (`playwright` package installed as devDependency).
@@ -44,7 +46,7 @@ E2E testing uses Playwright (`playwright` package installed as devDependency).
 - React Hook Form 7 + Zod 4 (forms + validation)
 - Lucide React (icons), sharp (image processing)
 - next/font/google: Inter (400,600,700) + Montserrat (700,800)
-- jose + bcryptjs (admin auth via JWT)
+- jose (admin session JWT); admin login by access token, see docs/ADMIN_TOKEN.md
 
 ## Principles (violation = bug)
 
@@ -162,7 +164,7 @@ The `(site)/layout.tsx` fetches shared data (phone, nav, live status, seasonal o
 Each `[service]/page.tsx` = import sections + `getService(slug)` from DB. Standard order: HeroSection -> BeforeAfterSlider (if visual) -> ServicePackages -> ProcessSteps -> WorkExamples -> FAQAccordion -> CTAForm -> SEOText -> CrossSellBanner.
 
 ### Admin panel
-Full CRUD at `/admin` with JWT auth (jose + bcryptjs). REST API routes under `src/app/api/admin/`. Manages all DB content: services (with nested packages, prices, FAQ, process steps), blog, portfolio, reviews, team, and site settings.
+Full CRUD at `/admin`. Login by access token (only its SHA-256 is stored in `ADMIN_TOKEN_SHA256`), session in a JWT cookie — `src/lib/auth.ts`, `src/lib/admin-session.ts`, `docs/ADMIN_TOKEN.md`. REST API routes under `src/app/api/admin/`. Manages all DB content: services (with nested packages, prices, FAQ, process steps), blog, portfolio, reviews, team, and site settings.
 
 ### Pricing model
 Two pricing patterns in DB: **package-based** (servicePackages -> packageClassPrices matrix by car class) and **element-based** (elementPrices -> elementClassPrices matrix). Car classes are 5 pricing tiers. Price can be NULL = "Дог." (negotiable).

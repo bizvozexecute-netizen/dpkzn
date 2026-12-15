@@ -10,7 +10,7 @@ import fs from "node:fs";
 const BASE = process.env.BASE || "http://127.0.0.1:3100";
 const LEADS_DB = process.env.LEADS_DB;
 const OUT = process.argv[2] || "docs/audit/evidence/ppf-quiz-recheck.json";
-const SHOTS = "docs/audit/screens";
+const SHOTS = process.env.SHOTS || "docs/audit/screens";
 const BLOCK = /mc\.yandex|metrika|top-fwz|vk\.com\/rtrg|googletagmanager|google-analytics/;
 const leads = () => {
   if (!fs.existsSync(LEADS_DB)) return { n: 0, last: null };

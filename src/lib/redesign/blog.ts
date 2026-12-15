@@ -16,6 +16,7 @@ export const CATEGORY_SERVICE: Record<string, string> = {
   Детейлинг: "/detayling-kuzova",
   "Оклейка и плёнки": "/oklejka-avto",
   Стайлинг: "/antihrom",
+  "Охранные системы": "/ustanovka-signalizacii",
 };
 
 const stripTags = (html: string) => html.replace(/<[^>]+>/g, " ");

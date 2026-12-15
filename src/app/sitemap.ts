@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { getAllServices } from "@/lib/db/queries/services";
 import { getBlogPosts, getPortfolioItems } from "@/lib/db/queries/content";
+import { isInSitemap } from "@/lib/seo/service-seo";
 import { ALARM_HUB_URL, getAlarmLandings } from "@/lib/db/queries/alarm";
 
 const DOMAIN = "https://dpkzn.ru";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const services = getAllServices().map((s) => ({
+  // Без noindex-страниц и неканонических адресов (src/lib/seo/service-seo.ts)
+  const services = getAllServices().filter((s) => isInSitemap(s.slug)).map((s) => ({
     url: `${DOMAIN}${s.url}`,
     changeFrequency: "monthly" as const,
     priority: 0.9,
@@ -15,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogPosts = getBlogPosts().map((p) => {
     return {
       url: `${DOMAIN}/blog/${p.slug}`,
+      // Дата статьи из БД; у остальных адресов достоверной даты правки нет
+      ...(p.date && !Number.isNaN(Date.parse(p.date)) ? { lastModified: new Date(p.date) } : {}),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     };
@@ -37,7 +41,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(services.some((s) => s.url === `${DOMAIN}${ALARM_HUB_URL}`)
       ? getAlarmLandings().map((l) => ({ url: `${DOMAIN}${l.url}`, changeFrequency: "monthly" as const, priority: 0.8 }))
       : []),
-    { url: `${DOMAIN}/antikor` },
     {
       url: `${DOMAIN}/portfolio`,
       changeFrequency: "weekly",

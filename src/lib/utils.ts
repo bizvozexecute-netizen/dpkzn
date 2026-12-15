@@ -1,6 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { HOURS_CLOSE, HOURS_OPEN } from "./constants";
+import { parseRuPhone } from "./phone";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -14,10 +15,9 @@ export function formatPhone(phone: string): string {
   return phone;
 }
 
+/** Номер РФ, который примет /api/submit (правила — parseRuPhone в phone.ts) */
 export function isValidPhone(phone: string): boolean {
-  const digits = phone.replace(/\D/g, "");
-  return (digits.length === 10 || digits.length === 11) &&
-    (digits.length === 10 || digits.startsWith("7") || digits.startsWith("8"));
+  return parseRuPhone(phone).ok;
 }
 
 /** Normalize phone to +7XXXXXXXXXX format (11 digits starting with 7) */

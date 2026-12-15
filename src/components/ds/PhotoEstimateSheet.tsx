@@ -10,6 +10,8 @@ import { MessageCircle, Send, X } from "./icons";
 import type { CarClass } from "@/lib/types";
 import { submitForm } from "@/lib/form-submit";
 import { goals, reachGoal } from "@/lib/analytics";
+import ContactLink from "./ContactLink";
+import { parseRuPhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 import { PHOTO_SERVICES, photoServiceText, serviceForPath } from "@/lib/photo-estimate-services";
 
@@ -89,9 +91,9 @@ export default function PhotoEstimateSheet({
   }, [open, onClose]);
 
   async function submit() {
-    const digits = phone.replace(/\D/g, "");
-    if (digits.length < 10 || digits.length > 15) {
-      setError("Введите номер телефона");
+    const parsed = parseRuPhone(phone);
+    if (!parsed.ok) {
+      setError(parsed.hint);
       phoneRef.current?.focus();
       return;
     }
@@ -118,10 +120,15 @@ export default function PhotoEstimateSheet({
   }
 
   const messengers = [
-    { href: whatsappUrl, label: "WhatsApp", goal: goals.WHATSAPP_CLICK, icon: <MessageCircle size={20} className="text-whatsapp" /> },
-    { href: telegramUrl, label: "Telegram", goal: goals.TELEGRAM_CLICK, icon: <Send size={20} className="text-telegram" /> },
-    { href: maxUrl, label: "Max", goal: goals.MAX_CLICK, icon: <MessageCircle size={20} className="text-max" /> },
-  ];
+    { kind: "whatsapp", href: whatsappUrl, label: "WhatsApp", icon: <MessageCircle size={20} className="text-whatsapp" /> },
+    { kind: "telegram", href: telegramUrl, label: "Telegram", icon: <Send size={20} className="text-telegram" /> },
+    { kind: "max", href: maxUrl, label: "Max", icon: <MessageCircle size={20} className="text-max" /> },
+  ] as const;
+  // Текст для мессенджера: выбранная услуга и автомобиль (без телефона и фото)
+  const answers = {
+    car: pick?.brand || pick?.classLabel,
+    options: service === "other" || service === "unknown" ? [] : [photoServiceText(service)],
+  };
 
   return (
     <div
@@ -169,24 +176,24 @@ export default function PhotoEstimateSheet({
         </div>
 
         {done ? (
-          <div className="mt-4">
+          <div className="mt-4" data-lead-success="photo">
             <p className="text-body text-ink">Заявка принята — свяжемся в рабочее время.</p>
             <p className="mt-2 text-body-sm text-ink-secondary">
               {photos.length ? "Заявка и прикреплённые фотографии сохранены. Дополнительно отправлять их в мессенджер не нужно." : "Заявка сохранена. Свяжемся с вами, чтобы уточнить детали."}
             </p>
             <div className="mt-4 grid grid-cols-3 gap-2">
               {messengers.map((m) => (
-                <a
+                <ContactLink
                   key={m.label}
+                  kind={m.kind}
+                  place="success"
                   href={m.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => reachGoal(m.goal)}
+                  answers={answers}
                   className="ds-focus flex h-12 items-center justify-center gap-2 rounded-pill border border-line bg-surface text-body-sm font-semibold text-ink"
                 >
                   {m.icon}
                   {m.label}
-                </a>
+                </ContactLink>
               ))}
             </div>
           </div>
@@ -264,17 +271,17 @@ export default function PhotoEstimateSheet({
             <p className="mt-5 text-caption text-ink-secondary">Или напишите в мессенджер</p>
             <div className="mt-4 grid grid-cols-3 gap-2">
               {messengers.map((m) => (
-                <a
+                <ContactLink
                   key={m.label}
+                  kind={m.kind}
+                  place="sticky"
                   href={m.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => reachGoal(m.goal)}
+                  answers={answers}
                   className="ds-focus flex h-12 items-center justify-center gap-2 rounded-pill border border-line bg-surface text-body-sm font-semibold text-ink transition-colors duration-150 hover:border-line-strong"
                 >
                   {m.icon}
                   {m.label}
-                </a>
+                </ContactLink>
               ))}
             </div>
           </>

@@ -10,12 +10,23 @@ import { METRIKA_ID } from "@/lib/constants";
  *
  * Цели — по id счётчика 108387254 (список снят через Management API
  * 11.09.2026). Метки — человеческие, не технические: отчёт читает заказчик.
+ *
+ * Клики по мессенджерам (DPK-36). Сайт шлёт JS-события whatsapp_click,
+ * telegram_click, max_click. Отчёт же читал старые цели 544295144 «Клик
+ * WhatsApp» и 544296762 «Клик Max» — они заведены до JS-событий и к этим
+ * идентификаторам не привязаны, поэтому показывали 0. По списку целей от
+ * 05.07.2026 (docs/seo/direct-audit.md §6) событие max_click принимает цель
+ * 579361487 «Клик Max (JS)» — отчёт переведён на неё. Для whatsapp_click
+ * JS-цели в счётчике нет: после её создания id задаётся переменной окружения
+ * METRIKA_GOAL_WHATSAPP_CLICK (до этого остаётся старая цель).
  */
+const WHATSAPP_GOAL_ID = Number(process.env.METRIKA_GOAL_WHATSAPP_CLICK) || 544295144;
+
 export const REPORT_GOALS = [
   { id: 544253622, key: "phone", label: "Клик по телефону", group: "contact" },
-  { id: 544295144, key: "whatsapp", label: "Переход в WhatsApp", group: "contact" },
+  { id: WHATSAPP_GOAL_ID, key: "whatsapp", label: "Переход в WhatsApp", group: "contact" },
   { id: 544295167, key: "telegram", label: "Переход в Telegram", group: "contact" },
-  { id: 544296762, key: "max", label: "Переход в Max", group: "contact" },
+  { id: 579361487, key: "max", label: "Переход в Max", group: "contact" },
   { id: 579361452, key: "quiz_start", label: "Квиз: начали проходить", group: "funnel" },
   { id: 579361469, key: "callback_open", label: "Открыли «Перезвоните» / «Расчёт по фото»", group: "funnel" },
   { id: 579361448, key: "quiz_success", label: "Заявка из квиза", group: "lead" },
