@@ -1,7 +1,6 @@
 import { db } from "./index";
 import {
   settings,
-  adminUsers,
   carClasses,
   services,
   servicePackages,
@@ -30,8 +29,6 @@ import {
   seasonalOffer,
   stats,
 } from "./schema";
-import bcrypt from "bcryptjs";
-import { readFileSync } from "node:fs";
 import { HOURS } from "../constants";
 
 // ══════════════════════════════════════
@@ -40,9 +37,6 @@ import { HOURS } from "../constants";
 // ══════════════════════════════════════
 
 console.log("Seeding database...\n");
-
-// Validate the administrator password before deleting any existing content.
-const initialAdminPassword = readAdminPassword();
 
 // ── 1. Delete all data (reverse dependency order) ──
 
@@ -62,7 +56,6 @@ db.delete(packageClassPrices).run();
 db.delete(servicePackages).run();
 db.delete(services).run();
 db.delete(carClasses).run();
-db.delete(adminUsers).run();
 db.delete(settings).run();
 db.delete(navItems).run();
 db.delete(quizCategories).run();
@@ -114,28 +107,9 @@ for (const s of SETTINGS_DATA) {
 console.log(`Settings: ${SETTINGS_DATA.length}`);
 
 // ── 3. Admin user ──
-
-// Пароль — из ADMIN_PASSWORD в окружении или .env.local (сид идёт из tsx, Next
-// его env-файлы сюда не подгружает). Сборка пересеивает БД, поэтому пароль,
-// сменённый в админке, жил бы до первого деплоя; env переживает деплой.
-// Без пароля seed останавливается до удаления данных.
-function readAdminPassword(): string {
-  if (process.env.ADMIN_PASSWORD) return process.env.ADMIN_PASSWORD;
-  try {
-    const env = readFileSync(".env.local", "utf8");
-    const m = env.match(/^ADMIN_PASSWORD=(.+)$/m);
-    if (m) return m[1].trim().replace(/^["']|["']$/g, "");
-  } catch {
-    /* файла нет — дев-окружение */
-  }
-  throw new Error("ADMIN_PASSWORD is required before seeding the database");
-}
-
-const passwordHash = bcrypt.hashSync(initialAdminPassword, 10);
-db.insert(adminUsers)
-  .values({ username: "admin", passwordHash, createdAt: new Date().toISOString() })
-  .run();
-console.log("Admin user: 1");
+// Вход в админку — по токену доступа (ADMIN_TOKEN_SHA256, scripts/admin-token.mjs),
+// пользователей и паролей сид не создаёт и не требует. Таблица admin_users
+// остаётся в схеме и сидом не трогается.
 
 // ── 4. Car Classes ──
 

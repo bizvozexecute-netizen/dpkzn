@@ -1,0 +1,366 @@
+[
+  {
+    "path": "/about",
+    "width": 375,
+    "height": [
+      4012,
+      4012
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/about-375-3241.png",
+      ".studio-out/dpk22/about-375-3100.png"
+    ]
+  },
+  {
+    "path": "/about",
+    "width": 1440,
+    "height": [
+      3738,
+      3738
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/about-1440-3241.png",
+      ".studio-out/dpk22/about-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/privacy",
+    "width": 375,
+    "height": [
+      3673,
+      3673
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/privacy-375-3241.png",
+      ".studio-out/dpk22/privacy-375-3100.png"
+    ]
+  },
+  {
+    "path": "/privacy",
+    "width": 1440,
+    "height": [
+      2866,
+      2866
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/privacy-1440-3241.png",
+      ".studio-out/dpk22/privacy-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/blog",
+    "width": 375,
+    "height": [
+      15916,
+      15916
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/blog-375-3241.png",
+      ".studio-out/dpk22/blog-375-3100.png"
+    ]
+  },
+  {
+    "path": "/blog",
+    "width": 1440,
+    "height": [
+      6776,
+      6776
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/blog-1440-3241.png",
+      ".studio-out/dpk22/blog-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/",
+    "width": 375,
+    "height": [
+      10303,
+      10303
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/home-375-3241.png",
+      ".studio-out/dpk22/home-375-3100.png"
+    ]
+  },
+  {
+    "path": "/",
+    "width": 1440,
+    "height": [
+      6024,
+      6024
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/home-1440-3241.png",
+      ".studio-out/dpk22/home-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/antikor",
+    "width": 375,
+    "height": [
+      1454,
+      1454
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/antikor-375-3241.png",
+      ".studio-out/dpk22/antikor-375-3100.png"
+    ]
+  },
+  {
+    "path": "/antikor",
+    "width": 1440,
+    "height": [
+      1266,
+      1266
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/antikor-1440-3241.png",
+      ".studio-out/dpk22/antikor-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/blog/antidozhd-zachem-nuzhen",
+    "width": 375,
+    "height": [
+      5760,
+      5760
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/blog-antidozhd-zachem-nuzhen-375-3241.png",
+      ".studio-out/dpk22/blog-antidozhd-zachem-nuzhen-375-3100.png"
+    ]
+  },
+  {
+    "path": "/blog/antidozhd-zachem-nuzhen",
+    "width": 1440,
+    "height": [
+      4164,
+      4164
+    ],
+    "different": 74902,
+    "shots": [
+      ".studio-out/dpk22/blog-antidozhd-zachem-nuzhen-1440-3241.png",
+      ".studio-out/dpk22/blog-antidozhd-zachem-nuzhen-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/contacts",
+    "width": 375,
+    "height": [
+      2593,
+      2593
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/contacts-375-3241.png",
+      ".studio-out/dpk22/contacts-375-3100.png"
+    ]
+  },
+  {
+    "path": "/contacts",
+    "width": 1440,
+    "height": [
+      2186,
+      2186
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/contacts-1440-3241.png",
+      ".studio-out/dpk22/contacts-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/polirovka",
+    "width": 375,
+    "height": [
+      14136,
+      14136
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/polirovka-375-3241.png",
+      ".studio-out/dpk22/polirovka-375-3100.png"
+    ]
+  },
+  {
+    "path": "/polirovka",
+    "width": 1440,
+    "height": [
+      10702,
+      10702
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/polirovka-1440-3241.png",
+      ".studio-out/dpk22/polirovka-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/portfolio",
+    "width": 375,
+    "height": [
+      5518,
+      5518
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/portfolio-375-3241.png",
+      ".studio-out/dpk22/portfolio-375-3100.png"
+    ]
+  },
+  {
+    "path": "/portfolio",
+    "width": 1440,
+    "height": [
+      5403,
+      5403
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/portfolio-1440-3241.png",
+      ".studio-out/dpk22/portfolio-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/portfolio/bmw-420d-detailing",
+    "width": 375,
+    "height": [
+      2513,
+      2513
+    ],
+    "different": 30,
+    "shots": [
+      ".studio-out/dpk22/portfolio-bmw-420d-detailing-375-3241.png",
+      ".studio-out/dpk22/portfolio-bmw-420d-detailing-375-3100.png"
+    ]
+  },
+  {
+    "path": "/portfolio/bmw-420d-detailing",
+    "width": 1440,
+    "height": [
+      2850,
+      2850
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/portfolio-bmw-420d-detailing-1440-3241.png",
+      ".studio-out/dpk22/portfolio-bmw-420d-detailing-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/ppf",
+    "width": 375,
+    "height": [
+      13303,
+      13303
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/ppf-375-3241.png",
+      ".studio-out/dpk22/ppf-375-3100.png"
+    ]
+  },
+  {
+    "path": "/ppf",
+    "width": 1440,
+    "height": [
+      10169,
+      10169
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/ppf-1440-3241.png",
+      ".studio-out/dpk22/ppf-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/ustanovka-signalizacii",
+    "width": 375,
+    "height": [
+      12429,
+      12429
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/ustanovka-signalizacii-375-3241.png",
+      ".studio-out/dpk22/ustanovka-signalizacii-375-3100.png"
+    ]
+  },
+  {
+    "path": "/ustanovka-signalizacii",
+    "width": 1440,
+    "height": [
+      7345,
+      7345
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/ustanovka-signalizacii-1440-3241.png",
+      ".studio-out/dpk22/ustanovka-signalizacii-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/ustanovka-signalizacii/avtozapusk",
+    "width": 375,
+    "height": [
+      8147,
+      8147
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/ustanovka-signalizacii-avtozapusk-375-3241.png",
+      ".studio-out/dpk22/ustanovka-signalizacii-avtozapusk-375-3100.png"
+    ]
+  },
+  {
+    "path": "/ustanovka-signalizacii/avtozapusk",
+    "width": 1440,
+    "height": [
+      5003,
+      5003
+    ],
+    "different": 11,
+    "shots": [
+      ".studio-out/dpk22/ustanovka-signalizacii-avtozapusk-1440-3241.png",
+      ".studio-out/dpk22/ustanovka-signalizacii-avtozapusk-1440-3100.png"
+    ]
+  },
+  {
+    "path": "/tonirovka",
+    "width": 375,
+    "height": [
+      12873,
+      12873
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/tonirovka-375-3241.png",
+      ".studio-out/dpk22/tonirovka-375-3100.png"
+    ]
+  },
+  {
+    "path": "/tonirovka",
+    "width": 1440,
+    "height": [
+      8617,
+      8617
+    ],
+    "different": 0,
+    "shots": [
+      ".studio-out/dpk22/tonirovka-1440-3241.png",
+      ".studio-out/dpk22/tonirovka-1440-3100.png"
+    ]
+  }
+]

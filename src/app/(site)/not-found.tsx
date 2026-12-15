@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Button from "@/components/ds/Button";
-import TrackedLink from "@/components/ui/TrackedLink";
+import ContactLink from "@/components/ds/ContactLink";
 import { MessageCircle, Phone } from "@/components/ds/icons";
 import { PHONE, PHONE_RAW, WHATSAPP_URL } from "@/lib/constants";
 import { getAllServices } from "@/lib/db/queries/services";
@@ -51,24 +51,24 @@ export default function NotFound() {
 
             <p className="mt-10 text-overline uppercase text-ink-tertiary">Быстрая связь</p>
             <div className="mt-3 flex flex-wrap gap-3">
-              <TrackedLink
-                goal="PHONE_CLICK"
+              <ContactLink
+              kind="phone"
+              place="service"
                 href={`tel:+${phoneRaw}`}
                 className="ds-focus ds-nums inline-flex h-11 items-center gap-2 rounded-pill border border-line bg-surface px-5 text-body-sm font-semibold text-ink transition-colors duration-150 hover:border-line-strong"
               >
                 <Phone size={18} className="text-phone" />
                 {phone}
-              </TrackedLink>
-              <TrackedLink
-                goal="WHATSAPP_CLICK"
+              </ContactLink>
+              <ContactLink
+              kind="whatsapp"
+              place="service"
                 href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="ds-focus inline-flex h-11 items-center gap-2 rounded-pill border border-line bg-surface px-5 text-body-sm font-semibold text-ink transition-colors duration-150 hover:border-line-strong"
               >
                 <MessageCircle size={18} />
                 WhatsApp
-              </TrackedLink>
+              </ContactLink>
             </div>
           </div>
 

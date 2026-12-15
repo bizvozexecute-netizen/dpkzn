@@ -27,7 +27,8 @@ if (!(sqlite.prepare("PRAGMA table_info(leads)").all() as {name:string}[]).some(
 
 sqlite.transaction(() => {
   const columns = sqlite.prepare("PRAGMA table_info(leads)").all() as {name:string}[];
-  for (const name of ["visit_id", "booked_at"]) {
+  // suspicious — причина, по которой заявка не ушла в Telegram (ловушка, поток, неверный номер)
+  for (const name of ["visit_id", "booked_at", "suspicious"]) {
     if (!columns.some(column => column.name === name)) sqlite.exec(`ALTER TABLE leads ADD COLUMN ${name} TEXT`);
   }
   sqlite.exec(`
@@ -40,6 +41,7 @@ sqlite.transaction(() => {
       clicked_at TEXT, lead_id INTEGER REFERENCES leads(id) ON DELETE SET NULL, confirmed_at TEXT
     );
     CREATE INDEX IF NOT EXISTS contact_touches_lead ON contact_touches(lead_id);
+    CREATE INDEX IF NOT EXISTS leads_suspicious ON leads(suspicious);
     CREATE INDEX IF NOT EXISTS contact_touches_visit ON contact_touches(visit_id);
     CREATE INDEX IF NOT EXISTS funnel_visits_date ON funnel_visits(started_at);
     CREATE INDEX IF NOT EXISTS leads_visit ON leads(visit_id);
@@ -51,5 +53,14 @@ sqlite.transaction(() => {
     BEGIN UPDATE leads SET booked_at=NEW.created_at WHERE id=NEW.id; END;
   `);
 }).immediate();
+
+// Журнал нажатий: место кнопки и услуга страницы (DPK-36). Личных данных нет:
+// код обращения и id визита — случайные строки, IP и телефон не хранятся.
+{
+  const touchColumns = sqlite.prepare("PRAGMA table_info(contact_touches)").all() as {name:string}[];
+  for (const name of ["place", "service"]) {
+    if (!touchColumns.some(column => column.name === name)) sqlite.exec(`ALTER TABLE contact_touches ADD COLUMN ${name} TEXT`);
+  }
+}
 
 export const leadsDb = drizzle(sqlite, { schema });

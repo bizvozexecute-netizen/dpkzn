@@ -6,6 +6,7 @@ import { MEGAMENU_GROUPS } from "@/lib/redesign/nav-groups";
 import ScrollTracker from "@/components/funnel/ScrollTracker";
 import CursorWheel from "@/components/fx/CursorWheel";
 import ClientAnalytics from "@/components/analytics/ClientAnalytics";
+import { ContactLinksProvider } from "@/components/ds/ContactLink";
 import { getSettings, getNavItems } from "@/lib/db/queries/settings";
 import { getCarClassesForPricing, getServiceMenuItems } from "@/lib/db/queries/services";
 import { METRIKA_SCRIPT, VK_PIXEL_SCRIPT } from "@/lib/analytics";
@@ -135,6 +136,7 @@ export default function SiteLayout({
         </div>
       </noscript>
 
+      <ContactLinksProvider links={{ phoneRaw, whatsappUrl, telegramUrl, maxUrl }}>
       <DsHeader
         groups={megaGroups}
         infoNav={nav.info}
@@ -165,6 +167,8 @@ export default function SiteLayout({
         phoneRaw={phoneRaw}
         carClasses={getCarClassesForPricing()}
       />
+
+      </ContactLinksProvider>
 
       <CursorWheel />
       <ScrollTracker />

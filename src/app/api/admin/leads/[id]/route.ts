@@ -3,6 +3,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { leadsDb } from "@/lib/db/leads";
 import { LEAD_STATUSES, leads } from "@/lib/db/leads-schema";
 import { normalizePhone } from "@/lib/phone";
+import { LEAD_FIELD_LIMITS } from "@/lib/lead-limits";
+
+const FIELD_LABELS: Record<string, string> = {
+  phone: "Телефон", name: "Имя", carClass: "Класс авто", carBrand: "Марка", service: "Услуга", managerNote: "Заметка",
+};
 
 export async function GET(
   _request: NextRequest,
@@ -22,7 +27,26 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  const body = await request.json();
+  let body: Record<string, unknown>;
+  try {
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("not an object");
+    body = parsed as Record<string, unknown>;
+  } catch {
+    return NextResponse.json({ error: "Неверный запрос: ожидается JSON" }, { status: 400 });
+  }
+
+  // Длина полей — как в форме сайта (src/lib/lead-limits.ts). Слишком длинное поле:
+  // отказ 400, запись не меняется.
+  for (const [field, max] of Object.entries(LEAD_FIELD_LIMITS)) {
+    const value = body[field];
+    if (typeof value === "string" && value.length > max) {
+      return NextResponse.json(
+        { error: `Слишком длинный текст в поле «${FIELD_LABELS[field] ?? field}»: не больше ${max} знаков`, field, max },
+        { status: 400 },
+      );
+    }
+  }
 
   // Белый список редактируемых полей — остальное живёт как пришло с сайта
   const patch: Record<string, unknown> = { updatedAt: new Date().toISOString() };

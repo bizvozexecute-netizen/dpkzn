@@ -14,7 +14,7 @@
 | БД | SQLite (`better-sqlite3`) |
 | ORM | Drizzle ORM |
 | Админ UI | Next.js App Router (`/admin/*`) |
-| Аутентификация | Session cookie + bcrypt |
+| Аутентификация | Токен доступа + session cookie (см. docs/ADMIN_TOKEN.md) |
 | Загрузка файлов | `/public/uploads/` |
 | Стилизация | Tailwind CSS |
 
@@ -267,7 +267,7 @@ CRUD           /api/admin/stats
 
 ## Безопасность
 
-- Пароль хранится как bcrypt-хеш, никогда в открытом виде
+- Вход по токену доступа: на сервере только его SHA-256 (`ADMIN_TOKEN_SHA256`), см. docs/ADMIN_TOKEN.md
 - Session cookie: `httpOnly`, `secure`, `sameSite: strict`
 - Middleware блокирует доступ к `/admin/*` без валидной сессии
 - Загрузка файлов: валидация типа (только изображения), лимит размера (5 МБ)

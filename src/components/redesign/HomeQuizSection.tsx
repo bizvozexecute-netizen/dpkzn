@@ -6,6 +6,7 @@ import type { CarClass } from "@/lib/types";
 import type Quiz from "@/components/ds/Quiz";
 import LeadForm from "@/components/ds/LeadForm";
 import Button from "@/components/ds/Button";
+import ContactLink from "@/components/ds/ContactLink";
 import { QUIZ_PRESET_EVENT, type QuizPresetDetail } from "@/lib/redesign/events";
 
 /** Место под квиз до загрузки: высоты сняты с собранной главной 22.11.2026
@@ -134,9 +135,9 @@ export default function HomeQuizSection({
             </div>
             <p className="home-mono mt-5">Или напишите</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              <a className={ch} href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <a className={ch} href={telegramUrl} target="_blank" rel="noopener noreferrer">Telegram</a>
-              {maxUrl && <a className={ch} href={maxUrl} target="_blank" rel="noopener noreferrer">Max</a>}
+              <ContactLink kind="whatsapp" place="service" className={ch} href={whatsappUrl}>WhatsApp</ContactLink>
+              <ContactLink kind="telegram" place="service" className={ch} href={telegramUrl}>Telegram</ContactLink>
+              {maxUrl && <ContactLink kind="max" place="service" className={ch} href={maxUrl}>Max</ContactLink>}
             </div>
           </div>
           <DeferredQuiz

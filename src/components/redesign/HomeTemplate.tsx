@@ -1,3 +1,4 @@
+import "@/styles/home.css";
 import Image from "next/image";
 import type { Review, CarClass, SeasonalOfferData } from "@/lib/types";
 import HeroHome, { type HeroHotspot } from "@/components/ds/HeroHome";

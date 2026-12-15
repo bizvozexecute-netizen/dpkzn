@@ -24,6 +24,7 @@ const STATUS_LABELS: Record<string, string> = {
   won: "Сделка",
   lost: "Отказ",
   needs_phone: "Нужен номер",
+  suspicious: "Подозрительная",
 };
 
 const GROUP_TITLES: Record<GoalGroup, string> = {

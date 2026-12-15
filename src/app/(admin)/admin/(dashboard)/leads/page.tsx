@@ -33,6 +33,7 @@ const STATUS_LABELS: Record<string, string> = {
   won: "Сделка",
   lost: "Отказ",
   needs_phone: "Нужен номер",
+  suspicious: "Подозрительная",
 };
 
 const STATUS_COLORS: Record<string, string> = {
@@ -41,9 +42,10 @@ const STATUS_COLORS: Record<string, string> = {
   won: "bg-[#3ddc84]/20 text-[#3ddc84]",
   lost: "bg-[#FF4444]/20 text-[#FF4444]",
   needs_phone: "bg-[#FFB020]/20 text-[#FFB020]",
+  suspicious: "bg-[#FF5C5C]/20 text-[#FF5C5C]",
 };
 
-const TABS = ["all", "new", "needs_phone", "in_progress", "booked", "won", "lost"] as const;
+const TABS = ["all", "new", "needs_phone", "in_progress", "booked", "won", "lost", "suspicious"] as const;
 
 function fmtDate(iso: string | null): string {
   if (!iso) return "—";

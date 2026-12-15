@@ -5,20 +5,22 @@
   "scripts": {
     "dev": "next dev",
     "build": "npm run db:migrate && next build --webpack",
-    "start": "next start",
+    "start": "next start -H 127.0.0.1",
     "lint": "eslint",
+    "test": "node --import tsx --import ./tests/helpers/test-log.ts --test tests/*.test.ts",
+    "test:e2e": "node --import tsx scripts/check-contact-buttons.mjs && node scripts/check-admin-auth.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "tsx src/lib/db/seed.ts && npm run content:owner-copy && npm run content:seo-articles",
+    "db:seed": "tsx src/lib/db/seed.ts && npm run content:owner-copy && npm run content:seo-articles && npm run content:seo-plan",
     "content:owner-copy": "node scripts/update-owner-copy.mjs",
     "content:seo-articles": "node scripts/publish-seo-articles.mjs",
+    "content:seo-plan": "node scripts/apply-seo-plan-2026-12.mjs",
     "db:reset": "rm -f data/detailing.db && npm run db:migrate && npm run db:seed",
     "indexnow": "node scripts/indexnow.mjs",
     "feed:images": "node scripts/build-feed-images.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
-    "bcryptjs": "^3.0.3",
     "better-sqlite3": "^12.6.2",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.1",
@@ -38,7 +40,6 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@tailwindcss/typography": "^0.5.19",
-    "@types/bcryptjs": "^2.4.6",
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^20",
     "@types/react": "^19",

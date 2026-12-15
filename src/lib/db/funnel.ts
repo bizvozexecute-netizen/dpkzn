@@ -15,7 +15,7 @@ export function funnelReport(days: number) {
   // Attribute each phone to its earliest confirmed, trackable contact in the selected cohort.
   const rows = db.prepare(`WITH cohort AS (SELECT * FROM funnel_visits WHERE started_at>=?),
     evidence AS (
-      SELECT l.phone,l.id,l.visit_id,l.created_at AS time FROM leads l JOIN cohort c ON c.id=l.visit_id WHERE l.origin='site'
+      SELECT l.phone,l.id,l.visit_id,l.created_at AS time FROM leads l JOIN cohort c ON c.id=l.visit_id WHERE l.origin='site' AND l.status!='suspicious'
       UNION ALL
       SELECT l.phone,l.id,t.visit_id,t.confirmed_at FROM contact_touches t JOIN leads l ON l.id=t.lead_id
       LEFT JOIN cohort c ON c.id=t.visit_id WHERE c.id IS NOT NULL OR (t.visit_id IS NULL AND t.confirmed_at>=?)

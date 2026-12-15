@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -51,10 +51,18 @@ export default function ArticleCard({
   className,
 }: ArticleCardProps) {
   const meta = [date, readingMinutes ? `${readingMinutes} мин чтения` : null].filter(Boolean).join(" · ");
+  const imageProps = {
+    src: image ?? "",
+    alt: "",
+    fill: true,
+    sizes: featured ? "(max-width: 767px) calc(100vw - 2rem), 60vw" : "(max-width: 767px) calc(100vw - 2rem), 400px",
+    className: "object-cover transition-transform duration-400 ease-out md:group-hover:scale-[1.06]",
+  };
 
   return (
     <Link
       href={href}
+      prefetch={false}
       className={cn(
         "ds-focus ds-card-glow group block rounded-lg",
         featured && "md:grid md:grid-cols-5 md:items-center md:gap-8",
@@ -68,15 +76,18 @@ export default function ArticleCard({
             featured && "md:col-span-3 md:aspect-[16/10]",
           )}
         >
-          <Image
-            src={image}
-            alt=""
-            fill
-            priority={priority}
-            fetchPriority={priority ? "high" : undefined}
-            sizes={featured ? "(max-width: 768px) 100vw, 60vw" : "(max-width: 768px) 100vw, 400px"}
-            className="object-cover transition-transform duration-400 ease-out md:group-hover:scale-[1.06]"
-          />
+          {priority ? (
+            <Image {...imageProps} alt="" priority fetchPriority="high"
+              loader={image === "/images/hero/ppf.webp" ? ({ src, width, quality }) =>
+                width === 750 ? "/images/hero/ppf-blog-750.webp"
+                  : `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality ?? 75}`
+                : undefined}
+            />
+          ) : (
+            // Сохраняем оптимизированные srcset и размеры, без React-состояния для каждой обложки.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img {...getImageProps(imageProps).props} alt="" loading="lazy" fetchPriority="low" />
+          )}
         </div>
       )}
 

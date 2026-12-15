@@ -19,7 +19,7 @@ const LABEL = process.env.LABEL || "Локальный `next start` на тес�
 const OUT = process.argv[2] || "docs/audit/evidence/lighthouse-median";
 fs.mkdirSync(RAW, { recursive: true });
 
-const TEMPLATES = [
+const DEFAULT_TEMPLATES = [
   ["home", "/"],
   ["service", "/ppf"],
   ["alarms", "/ustanovka-signalizacii"],
@@ -29,7 +29,11 @@ const TEMPLATES = [
   ["blog", "/blog"],
   ["contacts", "/contacts"],
 ];
-const FACTORS = ["mobile", "desktop"];
+// TEMPLATES="service=/broneplenka,article=/blog/slug" и FACTORS="mobile" сужают прогон до изменённых шаблонов
+const TEMPLATES = process.env.TEMPLATES
+  ? process.env.TEMPLATES.split(",").map((x) => x.trim().split("="))
+  : DEFAULT_TEMPLATES;
+const FACTORS = (process.env.FACTORS || "mobile,desktop").split(",").map((x) => x.trim());
 const median = (a) => { const s = a.filter((v) => v != null).sort((x, y) => x - y); if (!s.length) return null; const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 const pick = (j) => {

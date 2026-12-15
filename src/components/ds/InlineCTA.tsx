@@ -2,7 +2,8 @@
 
 import { MessageCircle, Phone, Send } from "./icons";
 import { reachGoal, goals } from "@/lib/analytics";
-import { PHONE, PHONE_RAW } from "@/lib/constants";
+import { useContacts } from "@/components/ds/ContactLink";
+import { PHONE } from "@/lib/constants";
 import { scrollToForm } from "@/lib/redesign/scroll-to-form";
 import { cn } from "@/lib/utils";
 
@@ -36,10 +37,9 @@ export default function InlineCTA({
   place,
   packageName,
   target = "quiz",
-  whatsappUrl,
-  telegramUrl,
   className,
 }: InlineCTAProps) {
+  const contact = useContacts("service");
   function go() {
     reachGoal(goals.INLINE_CTA_CLICK, { place });
     scrollToForm(target, packageName);
@@ -67,13 +67,13 @@ export default function InlineCTA({
         >
           {action}
         </button>
-        <a href={`tel:+${PHONE_RAW}`} aria-label={`Позвонить ${PHONE}`} className={channel} onClick={() => reachGoal(goals.PHONE_CLICK, { place: `inline_${place}` })}>
+        <a {...contact.phone} aria-label={`Позвонить ${PHONE}`} className={channel}>
           <Phone size={18} /> <span className="md:sr-only">Звонок</span>
         </a>
-        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className={channel} onClick={() => reachGoal(goals.WHATSAPP_CLICK, { place: `inline_${place}` })}>
+        <a {...contact.whatsapp} aria-label="WhatsApp" className={channel}>
           <MessageCircle size={18} className="text-whatsapp" /> <span className="md:sr-only">WhatsApp</span>
         </a>
-        <a href={telegramUrl} target="_blank" rel="noopener noreferrer" aria-label="Telegram" className={channel} onClick={() => reachGoal(goals.TELEGRAM_CLICK, { place: `inline_${place}` })}>
+        <a {...contact.telegram} aria-label="Telegram" className={channel}>
           <Send size={18} className="text-telegram" /> <span className="md:sr-only">Telegram</span>
         </a>
       </div>

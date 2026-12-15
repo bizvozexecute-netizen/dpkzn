@@ -1,3 +1,4 @@
+import { isNoindexHref } from "../../seo/service-seo";
 import { eq, asc } from "drizzle-orm";
 import { db } from "../index";
 import {
@@ -62,6 +63,8 @@ export function getNavItems(): { service: NavItem[]; info: NavItem[] } {
   const info: NavItem[] = [];
 
   for (const row of rows) {
+    // Страницы без индексации (услуг нет) в меню и подвал не выводим
+    if (isNoindexHref(row.href)) continue;
     const item: NavItem = {
       label: row.label,
       href: row.href,

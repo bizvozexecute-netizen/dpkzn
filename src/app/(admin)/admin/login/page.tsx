@@ -5,8 +5,7 @@ import { useRouter } from "next/navigation";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const [token, setToken] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -19,13 +18,13 @@ export default function AdminLoginPage() {
       const res = await fetch("/api/admin/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ token: token.trim() }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        setError(data.error || "Ошибка входа");
+        setError(data.error || "Не удалось войти. Попробуйте ещё раз.");
         return;
       }
 
@@ -36,7 +35,7 @@ export default function AdminLoginPage() {
         router.push(/^\/admin(?:\/[a-zA-Z0-9_-]+)*$/.test(next) ? next : "/admin");
       }
     } catch {
-      setError("Ошибка сети");
+      setError("Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.");
     } finally {
       setLoading(false);
     }
@@ -56,42 +55,30 @@ export default function AdminLoginPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label
-                htmlFor="username"
+                htmlFor="token"
                 className="block text-sm text-[#A0A0A0] mb-1"
               >
-                Логин
+                Токен доступа
               </label>
               <input
-                id="username"
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                className="w-full bg-[#252525] border border-[#333333] rounded-lg px-4 py-3 text-[#F5F5F5] text-base focus:outline-none focus:border-[#00F0FF] transition-colors"
-                autoComplete="username"
-                required
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm text-[#A0A0A0] mb-1"
-              >
-                Пароль
-              </label>
-              <input
-                id="password"
+                id="token"
+                name="token"
                 type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                value={token}
+                onChange={(e) => setToken(e.target.value)}
                 className="w-full bg-[#252525] border border-[#333333] rounded-lg px-4 py-3 text-[#F5F5F5] text-base focus:outline-none focus:border-[#00F0FF] transition-colors"
                 autoComplete="current-password"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? "token-error" : undefined}
                 required
               />
             </div>
 
             {error && (
-              <p className="text-[#FF4444] text-sm text-center">{error}</p>
+              <p id="token-error" role="alert" className="text-[#FF6B6B] text-sm text-center">{error}</p>
             )}
 
             <button

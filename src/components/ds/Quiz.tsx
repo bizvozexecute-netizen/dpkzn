@@ -9,7 +9,9 @@ import CarPicker from "./CarPicker";
 import { reachGoal, goals } from "@/lib/analytics";
 import { QUIZ_PRESET_EVENT, sendQuizContactStep, type QuizPresetDetail } from "@/lib/redesign/events";
 import { cn, formatPhoneInput, isWorkingHours } from "@/lib/utils";
-import { HOURS, HOURS_OPEN, PHONE, PHONE_RAW } from "@/lib/constants";
+import { parseRuPhone } from "@/lib/phone";
+import ContactLink, { useContactLink } from "./ContactLink";
+import { HOURS, HOURS_OPEN, PHONE } from "@/lib/constants";
 import Button from "./Button";
 import PhotoAttachments from "./PhotoAttachments";
 
@@ -135,6 +137,20 @@ export default function Quiz({
   const [done, setDone] = useState(false);
 
   const labels = picked.map((value) => options.find((option) => option.value === value)?.label ?? value);
+  // Экран после заявки: текст для мессенджера из ответов квиза (без телефона)
+  const answers = { car: carBrand || carClass, options: labels, urgency };
+  const successLinks = {
+    whatsapp: useContactLink({ kind: "whatsapp", place: "success", href: whatsappUrl, answers }),
+    telegram: useContactLink({ kind: "telegram", place: "success", href: telegramUrl, answers }),
+    max: useContactLink({ kind: "max", place: "success", answers }),
+  };
+  const successAll = [
+    { kind: "whatsapp", label: "WhatsApp", Icon: MessageCircle, color: "text-whatsapp", link: successLinks.whatsapp },
+    { kind: "telegram", label: "Telegram", Icon: Send, color: "text-telegram", link: successLinks.telegram },
+    { kind: "max", label: "Max", Icon: MessageCircle, color: "text-max", link: successLinks.max },
+  ];
+  const chosen = successAll.filter((c) => c.label === channel);
+  const successChannels = chosen.length ? chosen : successAll.slice(0, 2);
   const index = steps.indexOf(step);
   const isContactStep = step === 4;
 
@@ -192,8 +208,9 @@ export default function Quiz({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (phone.replace(/\D/g, "").length < 11) {
-      setError("В номере не хватает цифр: нужен +7 и ещё 10 цифр");
+    const parsed = parseRuPhone(phone);
+    if (!parsed.ok) {
+      setError(parsed.hint);
       setShake(true);
       window.setTimeout(() => setShake(false), 220);
       return;
@@ -228,7 +245,7 @@ export default function Quiz({
 
   if (done) {
     return (
-      <div className={cn("rounded-xl border border-line bg-elevated p-6 text-center md:p-10", className)}>
+      <div data-lead-success="quiz" className={cn("rounded-xl border border-line bg-elevated p-6 text-center md:p-10", className)}>
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-pill bg-accent-subtle">
           <Check size={28} className="text-accent" />
         </div>
@@ -240,39 +257,24 @@ export default function Quiz({
             ? `Мастер посмотрит заявку и напишет в ${channel || "мессенджер"} с расчётом. Если удобнее — напишите первым:`
             : `Сейчас нерабочее время (${HOURS}). Мастер ответит в ${channel || "мессенджер"} после ${String(HOURS_OPEN).padStart(2, "0")}:00. Можно написать первым:`}
         </p>
+        {/* Кнопка выбранного мессенджера: в сообщении уже лежат ответы человека.
+            Выбран звонок — предлагаем оба мессенджера, как раньше. */}
         <div className="mx-auto mt-6 flex max-w-sm flex-col gap-2 sm:flex-row">
-          <Button
-            href={whatsappUrl}
-            variant="messenger"
-            size="sm"
-            fullWidth
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => reachGoal(goals.WHATSAPP_CLICK)}
-          >
-            <MessageCircle size={18} className="text-whatsapp" />
-            WhatsApp
-          </Button>
-          <Button
-            href={telegramUrl}
-            variant="messenger"
-            size="sm"
-            fullWidth
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => reachGoal(goals.TELEGRAM_CLICK)}
-          >
-            <Send size={18} className="text-telegram" />
-            Telegram
-          </Button>
+          {successChannels.map((c) => (
+            <Button key={c.kind} {...c.link} variant="messenger" size="sm" fullWidth>
+              <c.Icon size={18} className={c.color} />
+              {successChannels.length === 1 ? `Написать в ${c.label}` : c.label}
+            </Button>
+          ))}
         </div>
-        <a
-          href={`tel:+${PHONE_RAW}`}
+        <p className="mt-2 text-caption text-ink-secondary">Ваши ответы уже в тексте сообщения — останется нажать «Отправить»</p>
+        <ContactLink
+          kind="phone"
+          place="success"
           className="ds-focus ds-tap mt-3 inline-flex items-center justify-center gap-2 text-body-sm text-ink-secondary hover:text-ink"
-          onClick={() => reachGoal(goals.PHONE_CLICK, { place: "quiz_success" })}
         >
           <Phone size={16} /> {PHONE}
-        </a>
+        </ContactLink>
       </div>
     );
   }

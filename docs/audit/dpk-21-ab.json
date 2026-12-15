@@ -1,0 +1,1075 @@
+{
+  "method": "Lighthouse 12.8.2, mobile/simulate. A — результат DPK-20 в снимке 60999e8, B — сборка предыдущей итерации DPK-21. Два локальных next start на 127.0.0.1, порты 3211 и 3212. На каждом URL по пять последовательных пар A/B, один Chromium за раз. Диапазон — минимум и максимум всех пяти успешных прогонов. Одноминутный load average записан перед каждым запуском. Он включает нагрузку самого теста и не измеряет загрузку другими агентами отдельно.",
+  "paired": [
+    {
+      "page": "/blog",
+      "A": {
+        "LCP": {
+          "median": 2875,
+          "min": 2586,
+          "max": 3064
+        },
+        "P": {
+          "median": 94,
+          "min": 93,
+          "max": 97
+        },
+        "CLS": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "B": {
+        "LCP": {
+          "median": 3025,
+          "min": 2160,
+          "max": 3056
+        },
+        "P": {
+          "median": 94,
+          "min": 94,
+          "max": 98
+        },
+        "CLS": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "delta": 150
+    },
+    {
+      "page": "/portfolio",
+      "A": {
+        "LCP": {
+          "median": 2977,
+          "min": 2404,
+          "max": 3172
+        },
+        "P": {
+          "median": 94,
+          "min": 92,
+          "max": 97
+        },
+        "CLS": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "B": {
+        "LCP": {
+          "median": 2666,
+          "min": 2253,
+          "max": 3314
+        },
+        "P": {
+          "median": 94,
+          "min": 77,
+          "max": 99
+        },
+        "CLS": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "delta": -311
+    },
+    {
+      "page": "/privacy",
+      "A": {
+        "LCP": {
+          "median": 2162,
+          "min": 2150,
+          "max": 2666
+        },
+        "P": {
+          "median": 98,
+          "min": 93,
+          "max": 98
+        },
+        "CLS": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "B": {
+        "LCP": {
+          "median": 2614,
+          "min": 2185,
+          "max": 2759
+        },
+        "P": {
+          "median": 95,
+          "min": 91,
+          "max": 96
+        },
+        "CLS": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "delta": 452
+    },
+    {
+      "page": "/ustanovka-signalizacii",
+      "A": {
+        "LCP": {
+          "median": 2398,
+          "min": 1538,
+          "max": 2810
+        },
+        "P": {
+          "median": 79,
+          "min": 68,
+          "max": 91
+        },
+        "CLS": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "B": {
+        "LCP": {
+          "median": 2412,
+          "min": 1936,
+          "max": 2442
+        },
+        "P": {
+          "median": 93,
+          "min": 69,
+          "max": 95
+        },
+        "CLS": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "delta": 14
+    },
+    {
+      "page": "/ustanovka-signalizacii/avtozapusk",
+      "A": {
+        "LCP": {
+          "median": 2686,
+          "min": 2345,
+          "max": 2834
+        },
+        "P": {
+          "median": 96,
+          "min": 90,
+          "max": 97
+        },
+        "CLS": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "B": {
+        "LCP": {
+          "median": 2177,
+          "min": 1622,
+          "max": 2689
+        },
+        "P": {
+          "median": 95,
+          "min": 92,
+          "max": 98
+        },
+        "CLS": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "delta": -509
+    },
+    {
+      "page": "/antikor",
+      "A": {
+        "LCP": {
+          "median": 2619,
+          "min": 2302,
+          "max": 2701
+        },
+        "P": {
+          "median": 96,
+          "min": 93,
+          "max": 98
+        },
+        "CLS": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "B": {
+        "LCP": {
+          "median": 2599,
+          "min": 2185,
+          "max": 3183
+        },
+        "P": {
+          "median": 96,
+          "min": 69,
+          "max": 98
+        },
+        "CLS": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "delta": -20
+    }
+  ],
+  "rounds": [
+    {
+      "page": "/blog",
+      "version": "A",
+      "round": 1,
+      "start": "2026-12-04T07:19:48.445Z",
+      "load": [
+        2.07,
+        2.82,
+        3.94
+      ],
+      "LCP": 3064,
+      "P": 93,
+      "CLS": 0
+    },
+    {
+      "page": "/blog",
+      "version": "B",
+      "round": 1,
+      "start": "2026-12-04T07:20:02.769Z",
+      "load": [
+        2.39,
+        2.86,
+        3.94
+      ],
+      "LCP": 3041,
+      "P": 94,
+      "CLS": 0
+    },
+    {
+      "page": "/blog",
+      "version": "A",
+      "round": 2,
+      "start": "2026-12-04T07:20:17.901Z",
+      "load": [
+        2.38,
+        2.84,
+        3.91
+      ],
+      "LCP": 3036,
+      "P": 94,
+      "CLS": 0
+    },
+    {
+      "page": "/blog",
+      "version": "B",
+      "round": 2,
+      "start": "2026-12-04T07:20:33.071Z",
+      "load": [
+        2.81,
+        2.91,
+        3.92
+      ],
+      "LCP": 2160,
+      "P": 98,
+      "CLS": 0
+    },
+    {
+      "page": "/blog",
+      "version": "A",
+      "round": 3,
+      "start": "2026-12-04T07:20:47.227Z",
+      "load": [
+        2.68,
+        2.88,
+        3.89
+      ],
+      "LCP": 2589,
+      "P": 97,
+      "CLS": 0
+    },
+    {
+      "page": "/blog",
+      "version": "B",
+      "round": 3,
+      "start": "2026-12-04T07:21:02.167Z",
+      "load": [
+        2.5,
+        2.83,
+        3.87
+      ],
+      "LCP": 3056,
+      "P": 94,
+      "CLS": 0
+    },
+    {
+      "page": "/blog",
+      "version": "A",
+      "round": 4,
+      "start": "2026-12-04T07:21:17.861Z",
+      "load": [
+        3.26,
+        2.99,
+        3.9
+      ],
+      "LCP": 2875,
+      "P": 94,
+      "CLS": 0
+    },
+    {
+      "page": "/blog",
+      "version": "B",
+      "round": 4,
+      "start": "2026-12-04T07:21:32.965Z",
+      "load": [
+        4.11,
+        3.23,
+        3.96
+      ],
+      "LCP": 2593,
+      "P": 97,
+      "CLS": 0
+    },
+    {
+      "page": "/blog",
+      "version": "A",
+      "round": 5,
+      "start": "2026-12-04T07:21:47.681Z",
+      "load": [
+        3.79,
+        3.2,
+        3.94
+      ],
+      "LCP": 2586,
+      "P": 97,
+      "CLS": 0
+    },
+    {
+      "page": "/blog",
+      "version": "B",
+      "round": 5,
+      "start": "2026-12-04T07:22:03.065Z",
+      "load": [
+        3.54,
+        3.17,
+        3.92
+      ],
+      "LCP": 3025,
+      "P": 94,
+      "CLS": 0
+    },
+    {
+      "page": "/portfolio",
+      "version": "A",
+      "round": 1,
+      "start": "2026-12-04T07:22:17.334Z",
+      "load": [
+        3.28,
+        3.13,
+        3.89
+      ],
+      "LCP": 3149,
+      "P": 92,
+      "CLS": 0
+    },
+    {
+      "page": "/portfolio",
+      "version": "B",
+      "round": 1,
+      "start": "2026-12-04T07:22:30.047Z",
+      "load": [
+        3.38,
+        3.16,
+        3.9
+      ],
+      "LCP": 2737,
+      "P": 96,
+      "CLS": 0
+    },
+    {
+      "page": "/portfolio",
+      "version": "A",
+      "round": 2,
+      "start": "2026-12-04T07:22:42.907Z",
+      "load": [
+        3.28,
+        3.15,
+        3.88
+      ],
+      "LCP": 3172,
+      "P": 93,
+      "CLS": 0
+    },
+    {
+      "page": "/portfolio",
+      "version": "B",
+      "round": 2,
+      "start": "2026-12-04T07:22:56.054Z",
+      "load": [
+        3.25,
+        3.15,
+        3.87
+      ],
+      "LCP": 2253,
+      "P": 99,
+      "CLS": 0
+    },
+    {
+      "page": "/portfolio",
+      "version": "A",
+      "round": 3,
+      "start": "2026-12-04T07:23:08.911Z",
+      "load": [
+        3.12,
+        3.12,
+        3.85
+      ],
+      "LCP": 2977,
+      "P": 94,
+      "CLS": 0
+    },
+    {
+      "page": "/portfolio",
+      "version": "B",
+      "round": 3,
+      "start": "2026-12-04T07:23:22.042Z",
+      "load": [
+        3.31,
+        3.17,
+        3.86
+      ],
+      "LCP": 3314,
+      "P": 92,
+      "CLS": 0
+    },
+    {
+      "page": "/portfolio",
+      "version": "A",
+      "round": 4,
+      "start": "2026-12-04T07:23:35.420Z",
+      "load": [
+        3.18,
+        3.14,
+        3.84
+      ],
+      "LCP": 2664,
+      "P": 96,
+      "CLS": 0
+    },
+    {
+      "page": "/portfolio",
+      "version": "B",
+      "round": 4,
+      "start": "2026-12-04T07:23:48.762Z",
+      "load": [
+        3.25,
+        3.17,
+        3.84
+      ],
+      "LCP": 2393,
+      "P": 77,
+      "CLS": 0
+    },
+    {
+      "page": "/portfolio",
+      "version": "A",
+      "round": 5,
+      "start": "2026-12-04T07:24:02.751Z",
+      "load": [
+        3.11,
+        3.14,
+        3.82
+      ],
+      "LCP": 2404,
+      "P": 97,
+      "CLS": 0
+    },
+    {
+      "page": "/portfolio",
+      "version": "B",
+      "round": 5,
+      "start": "2026-12-04T07:24:18.865Z",
+      "load": [
+        3.25,
+        3.17,
+        3.82
+      ],
+      "LCP": 2666,
+      "P": 94,
+      "CLS": 0
+    },
+    {
+      "page": "/privacy",
+      "version": "A",
+      "round": 1,
+      "start": "2026-12-04T07:24:33.976Z",
+      "load": [
+        3.48,
+        3.24,
+        3.83
+      ],
+      "LCP": 2153,
+      "P": 98,
+      "CLS": 0
+    },
+    {
+      "page": "/privacy",
+      "version": "B",
+      "round": 1,
+      "start": "2026-12-04T07:24:46.182Z",
+      "load": [
+        3.64,
+        3.28,
+        3.84
+      ],
+      "LCP": 2185,
+      "P": 95,
+      "CLS": 0
+    },
+    {
+      "page": "/privacy",
+      "version": "A",
+      "round": 2,
+      "start": "2026-12-04T07:24:58.473Z",
+      "load": [
+        4.79,
+        3.56,
+        3.92
+      ],
+      "LCP": 2652,
+      "P": 93,
+      "CLS": 0
+    },
+    {
+      "page": "/privacy",
+      "version": "B",
+      "round": 2,
+      "start": "2026-12-04T07:25:11.267Z",
+      "load": [
+        5.41,
+        3.74,
+        3.97
+      ],
+      "LCP": 2614,
+      "P": 96,
+      "CLS": 0
+    },
+    {
+      "page": "/privacy",
+      "version": "A",
+      "round": 3,
+      "start": "2026-12-04T07:25:23.507Z",
+      "load": [
+        4.93,
+        3.72,
+        3.96
+      ],
+      "LCP": 2150,
+      "P": 98,
+      "CLS": 0
+    },
+    {
+      "page": "/privacy",
+      "version": "B",
+      "round": 3,
+      "start": "2026-12-04T07:25:36.650Z",
+      "load": [
+        4.8,
+        3.73,
+        3.96
+      ],
+      "LCP": 2190,
+      "P": 96,
+      "CLS": 0
+    },
+    {
+      "page": "/privacy",
+      "version": "A",
+      "round": 4,
+      "start": "2026-12-04T07:25:50.116Z",
+      "load": [
+        4.97,
+        3.82,
+        3.99
+      ],
+      "LCP": 2666,
+      "P": 94,
+      "CLS": 0
+    },
+    {
+      "page": "/privacy",
+      "version": "B",
+      "round": 4,
+      "start": "2026-12-04T07:26:03.340Z",
+      "load": [
+        4.81,
+        3.85,
+        4
+      ],
+      "LCP": 2759,
+      "P": 91,
+      "CLS": 0
+    },
+    {
+      "page": "/privacy",
+      "version": "A",
+      "round": 5,
+      "start": "2026-12-04T07:26:16.937Z",
+      "load": [
+        5.06,
+        3.93,
+        4.02
+      ],
+      "LCP": 2162,
+      "P": 98,
+      "CLS": 0
+    },
+    {
+      "page": "/privacy",
+      "version": "B",
+      "round": 5,
+      "start": "2026-12-04T07:26:31.983Z",
+      "load": [
+        5.35,
+        4.05,
+        4.06
+      ],
+      "LCP": 2658,
+      "P": 95,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii",
+      "version": "A",
+      "round": 1,
+      "start": "2026-12-04T07:26:47.377Z",
+      "load": [
+        5.58,
+        4.16,
+        4.1
+      ],
+      "LCP": 2395,
+      "P": 79,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii",
+      "version": "B",
+      "round": 1,
+      "start": "2026-12-04T07:27:04.036Z",
+      "load": [
+        6.17,
+        4.4,
+        4.18
+      ],
+      "LCP": 2442,
+      "P": 94,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii",
+      "version": "A",
+      "round": 2,
+      "start": "2026-12-04T07:27:21.778Z",
+      "load": [
+        5.6,
+        4.36,
+        4.17
+      ],
+      "LCP": 2524,
+      "P": 87,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii",
+      "version": "B",
+      "round": 2,
+      "start": "2026-12-04T07:27:37.866Z",
+      "load": [
+        5.81,
+        4.5,
+        4.22
+      ],
+      "LCP": 1936,
+      "P": 87,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii",
+      "version": "A",
+      "round": 3,
+      "start": "2026-12-04T07:27:59.302Z",
+      "load": [
+        5.75,
+        4.54,
+        4.24
+      ],
+      "LCP": 1538,
+      "P": 68,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii",
+      "version": "B",
+      "round": 3,
+      "start": "2026-12-04T07:28:27.729Z",
+      "load": [
+        5.29,
+        4.54,
+        4.25
+      ],
+      "LCP": 2412,
+      "P": 69,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii",
+      "version": "A",
+      "round": 4,
+      "start": "2026-12-04T07:28:43.910Z",
+      "load": [
+        5.95,
+        4.74,
+        4.32
+      ],
+      "LCP": 2398,
+      "P": 70,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii",
+      "version": "B",
+      "round": 4,
+      "start": "2026-12-04T07:28:59.965Z",
+      "load": [
+        5.67,
+        4.74,
+        4.33
+      ],
+      "LCP": 2423,
+      "P": 95,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii",
+      "version": "A",
+      "round": 5,
+      "start": "2026-12-04T07:29:14.309Z",
+      "load": [
+        5.02,
+        4.64,
+        4.3
+      ],
+      "LCP": 2810,
+      "P": 91,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii",
+      "version": "B",
+      "round": 5,
+      "start": "2026-12-04T07:29:30.083Z",
+      "load": [
+        4.49,
+        4.54,
+        4.27
+      ],
+      "LCP": 2408,
+      "P": 93,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii/avtozapusk",
+      "version": "A",
+      "round": 1,
+      "start": "2026-12-04T07:29:44.932Z",
+      "load": [
+        4.31,
+        4.5,
+        4.26
+      ],
+      "LCP": 2834,
+      "P": 90,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii/avtozapusk",
+      "version": "B",
+      "round": 1,
+      "start": "2026-12-04T07:30:00.756Z",
+      "load": [
+        4.97,
+        4.62,
+        4.31
+      ],
+      "LCP": 2689,
+      "P": 94,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii/avtozapusk",
+      "version": "A",
+      "round": 2,
+      "start": "2026-12-04T07:30:17.618Z",
+      "load": [
+        4.94,
+        4.63,
+        4.31
+      ],
+      "LCP": 2365,
+      "P": 94,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii/avtozapusk",
+      "version": "B",
+      "round": 2,
+      "start": "2026-12-04T07:30:33.753Z",
+      "load": [
+        4.79,
+        4.61,
+        4.31
+      ],
+      "LCP": 1622,
+      "P": 95,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii/avtozapusk",
+      "version": "A",
+      "round": 3,
+      "start": "2026-12-04T07:30:47.468Z",
+      "load": [
+        4.84,
+        4.65,
+        4.33
+      ],
+      "LCP": 2345,
+      "P": 97,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii/avtozapusk",
+      "version": "B",
+      "round": 3,
+      "start": "2026-12-04T07:31:00.940Z",
+      "load": [
+        4.96,
+        4.68,
+        4.34
+      ],
+      "LCP": 2177,
+      "P": 92,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii/avtozapusk",
+      "version": "A",
+      "round": 4,
+      "start": "2026-12-04T07:31:14.291Z",
+      "load": [
+        4.43,
+        4.58,
+        4.32
+      ],
+      "LCP": 2686,
+      "P": 96,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii/avtozapusk",
+      "version": "B",
+      "round": 4,
+      "start": "2026-12-04T07:31:28.978Z",
+      "load": [
+        4.1,
+        4.5,
+        4.3
+      ],
+      "LCP": 2168,
+      "P": 98,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii/avtozapusk",
+      "version": "A",
+      "round": 5,
+      "start": "2026-12-04T07:31:42.709Z",
+      "load": [
+        4.3,
+        4.52,
+        4.31
+      ],
+      "LCP": 2707,
+      "P": 96,
+      "CLS": 0
+    },
+    {
+      "page": "/ustanovka-signalizacii/avtozapusk",
+      "version": "B",
+      "round": 5,
+      "start": "2026-12-04T07:31:55.434Z",
+      "load": [
+        4.19,
+        4.49,
+        4.3
+      ],
+      "LCP": 2599,
+      "P": 96,
+      "CLS": 0
+    },
+    {
+      "page": "/antikor",
+      "version": "A",
+      "round": 1,
+      "start": "2026-12-04T07:32:14.223Z",
+      "load": [
+        4.29,
+        4.5,
+        4.3
+      ],
+      "LCP": 2701,
+      "P": 93,
+      "CLS": 0
+    },
+    {
+      "page": "/antikor",
+      "version": "B",
+      "round": 1,
+      "start": "2026-12-04T07:32:29.047Z",
+      "load": [
+        4.38,
+        4.51,
+        4.31
+      ],
+      "LCP": 2628,
+      "P": 69,
+      "CLS": 0
+    },
+    {
+      "page": "/antikor",
+      "version": "A",
+      "round": 2,
+      "start": "2026-12-04T07:32:42.467Z",
+      "load": [
+        4.07,
+        4.44,
+        4.29
+      ],
+      "LCP": 2669,
+      "P": 94,
+      "CLS": 0
+    },
+    {
+      "page": "/antikor",
+      "version": "B",
+      "round": 2,
+      "start": "2026-12-04T07:32:54.813Z",
+      "load": [
+        3.82,
+        4.37,
+        4.27
+      ],
+      "LCP": 2185,
+      "P": 98,
+      "CLS": 0
+    },
+    {
+      "page": "/antikor",
+      "version": "A",
+      "round": 3,
+      "start": "2026-12-04T07:33:07.679Z",
+      "load": [
+        3.53,
+        4.3,
+        4.25
+      ],
+      "LCP": 2302,
+      "P": 98,
+      "CLS": 0
+    },
+    {
+      "page": "/antikor",
+      "version": "B",
+      "round": 3,
+      "start": "2026-12-04T07:33:20.136Z",
+      "load": [
+        3.26,
+        4.2,
+        4.21
+      ],
+      "LCP": 2599,
+      "P": 96,
+      "CLS": 0
+    },
+    {
+      "page": "/antikor",
+      "version": "A",
+      "round": 4,
+      "start": "2026-12-04T07:33:33.110Z",
+      "load": [
+        2.98,
+        4.09,
+        4.18
+      ],
+      "LCP": 2588,
+      "P": 97,
+      "CLS": 0
+    },
+    {
+      "page": "/antikor",
+      "version": "B",
+      "round": 4,
+      "start": "2026-12-04T07:33:45.257Z",
+      "load": [
+        2.75,
+        4,
+        4.15
+      ],
+      "LCP": 3183,
+      "P": 72,
+      "CLS": 0
+    },
+    {
+      "page": "/antikor",
+      "version": "A",
+      "round": 5,
+      "start": "2026-12-04T07:33:58.095Z",
+      "load": [
+        2.88,
+        3.97,
+        4.14
+      ],
+      "LCP": 2619,
+      "P": 96,
+      "CLS": 0
+    },
+    {
+      "page": "/antikor",
+      "version": "B",
+      "round": 5,
+      "start": "2026-12-04T07:34:10.802Z",
+      "load": [
+        3.31,
+        4.02,
+        4.15
+      ],
+      "LCP": 2302,
+      "P": 98,
+      "CLS": 0
+    }
+  ]
+}

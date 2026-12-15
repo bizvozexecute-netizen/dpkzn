@@ -10,7 +10,8 @@ import type { CarClass } from "@/lib/types";
 import type { FormData } from "@/lib/form-submit";
 import { useLeadSubmit, type GoalSet } from "@/lib/use-lead-submit";
 import { sendLeadFocus } from "@/lib/redesign/events";
-import { goals, reachGoal } from "@/lib/analytics";
+import ContactLink from "./ContactLink";
+import type { ContactKind, DraftAnswers } from "@/lib/contact-draft";
 import { cn } from "@/lib/utils";
 
 /**
@@ -105,7 +106,7 @@ export default function LeadForm({
 
   if (lead.done) {
     return (
-      <div className={cn("rounded-lg border border-line bg-surface p-5", className)} data-gate-new={gateNote} role="status">
+      <div className={cn("rounded-lg border border-line bg-surface p-5", className)} data-gate-new={gateNote} data-lead-success="form" role="status">
         {renderDone ? (
           renderDone()
         ) : (
@@ -115,7 +116,13 @@ export default function LeadForm({
               {doneTitle}
             </p>
             {doneText && <p className="mt-2 text-body-sm text-ink-secondary">{doneText}</p>}
-            {messengers && <Messengers {...messengers} className="mt-4" />}
+            {messengers && (
+              <Messengers
+                {...messengers}
+                answers={{ car: car?.brand || car?.classLabel, options: Array.isArray(extra?.services) ? extra.services : [], urgency: typeof extra?.urgency === "string" ? extra.urgency : undefined }}
+                className="mt-4"
+              />
+            )}
           </>
         )}
       </div>
@@ -214,32 +221,35 @@ function Messengers({
   whatsappUrl,
   telegramUrl,
   maxUrl,
+  answers,
   className,
 }: {
   whatsappUrl: string;
   telegramUrl: string;
   maxUrl?: string;
+  /** Ответы из формы — уходят в текст сообщения */
+  answers?: DraftAnswers;
   className?: string;
 }) {
-  const items = [
-    { href: whatsappUrl, label: "WhatsApp", goal: goals.WHATSAPP_CLICK, icon: <MessageCircle size={18} className="text-whatsapp" /> },
-    { href: telegramUrl, label: "Telegram", goal: goals.TELEGRAM_CLICK, icon: <Send size={18} className="text-telegram" /> },
-    ...(maxUrl ? [{ href: maxUrl, label: "Max", goal: goals.MAX_CLICK, icon: <MessageCircle size={18} className="text-max" /> }] : []),
+  const items: { kind: ContactKind; href: string; label: string; icon: ReactNode }[] = [
+    { kind: "whatsapp", href: whatsappUrl, label: "WhatsApp", icon: <MessageCircle size={18} className="text-whatsapp" /> },
+    { kind: "telegram", href: telegramUrl, label: "Telegram", icon: <Send size={18} className="text-telegram" /> },
+    ...(maxUrl ? [{ kind: "max" as const, href: maxUrl, label: "Max", icon: <MessageCircle size={18} className="text-max" /> }] : []),
   ];
   return (
     <div className={cn("flex flex-wrap gap-2", className)}>
       {items.map((m) => (
-        <a
+        <ContactLink
           key={m.label}
+          kind={m.kind}
+          place="success"
           href={m.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => reachGoal(m.goal)}
+          answers={answers}
           className="ds-focus flex h-11 items-center gap-2 rounded-pill border border-line bg-surface px-4 text-body-sm font-semibold text-ink transition-colors duration-150 hover:border-line-strong"
         >
           {m.icon}
           {m.label}
-        </a>
+        </ContactLink>
       ))}
     </div>
   );

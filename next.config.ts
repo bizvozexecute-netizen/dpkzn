@@ -7,6 +7,22 @@ const nextConfig: NextConfig = {
     // Замеры lh15 → lh16, 22.11.2026: см. .studio-out/lh16-summary.txt.
     inlineCss: true,
   },
+  webpack(config, { dev, isServer }) {
+    if (!dev && !isServer) {
+      // Общие зависимости публичных точек входа. Уникальный код
+      // шаблонов и отложенные компоненты сохраняют свои чанки.
+      config.optimization.splitChunks.cacheGroups.siteShared = {
+        chunks: (chunk: { name?: string }) => chunk.name?.startsWith("app/(site)/") === true
+          && !["app/(site)/about/page", "app/(site)/privacy/page"].includes(chunk.name),
+        minChunks: 2,
+        minSize: 0,
+        priority: 10,
+        name: "site-shared",
+        reuseExistingChunk: true,
+      };
+    }
+    return config;
+  },
   images: {
     // По умолчанию Next разрешает только качество 75. Постеру hero этого мало:
     // на экране с DPR 2 он сжимался до ~7 КБ, плотность падала ниже

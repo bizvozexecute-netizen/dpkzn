@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { submitForm, type FormData } from "@/lib/form-submit";
 import { goals, reachGoal } from "@/lib/analytics";
-import { formatPhoneInput, isValidPhone } from "@/lib/utils";
+import { formatPhoneInput } from "@/lib/utils";
+import { parseRuPhone } from "@/lib/phone";
 import { LEAD_ACCEPTED_EVENT, sendLeadAccepted } from "@/lib/redesign/events";
 
 /**
@@ -11,7 +12,7 @@ import { LEAD_ACCEPTED_EVENT, sendLeadAccepted } from "@/lib/redesign/events";
  *
  * До этого три формы дублировали её построчно и расходились в мелочах: порог
  * валидации 10 против 11 цифр, форматирование ввода только в квизе. Здесь
- * валидация — isValidPhone (10 или 11 цифр), ровно то, что принимает API.
+ * валидация — parseRuPhone (src/lib/phone.ts), ровно то, что принимает API.
  *
  * Цели. Набор задаётся явно: в отчёте /admin/report цели зашиты числовыми id
  * из кабинета Метрики, и форма, сменившая набор, исказила бы историю. Каждая
@@ -92,8 +93,9 @@ export function useLeadSubmit({ source, goals: goalSet = "form", payload }: UseL
 
   const submit = useCallback(async () => {
     if (sending) return;
-    if (!isValidPhone(phone)) {
-      fail("Проверьте номер: нужно 10 цифр после +7");
+    const parsed = parseRuPhone(phone);
+    if (!parsed.ok) {
+      fail(parsed.hint);
       return;
     }
     const elapsedMs = Date.now() - mountedAt.current;

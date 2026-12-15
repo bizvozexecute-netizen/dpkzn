@@ -9,7 +9,8 @@
  * проверено 03.09.2026). Если он моргнёт, заявка всё равно попадёт в журнал и
  * в CRM, но уведомление владелец не увидит. Этот скрипт добирает такие
  * заявки, когда канал вернулся: берёт из data/leads.db записи с сайта, у
- * которых tg_ok = 0, и шлёт заново.
+ * которых tg_ok = 0, и шлёт заново. Подозрительные заявки (status = suspicious:
+ * ловушка, поток, неверный номер — src/lib/lead-intake.ts) не досылаются никогда.
  *
  * Идемпотентность: успешная отправка ставит tg_ok = 1, поэтому одна заявка
  * не уйдёт дважды. Записи старше суток не трогаем — уведомление о вчерашней
@@ -119,7 +120,7 @@ const pendingBefore = new Date(Date.now() - 120_000).toISOString();
 const rows = db
   .prepare(
     `SELECT * FROM leads
-      WHERE origin = 'site' AND (tg_ok = 0 OR (tg_ok IS NULL AND created_at < ?)) AND created_at >= ?
+      WHERE origin = 'site' AND status != 'suspicious' AND (tg_ok = 0 OR (tg_ok IS NULL AND created_at < ?)) AND created_at >= ?
       ORDER BY id ASC LIMIT ?`,
   )
   .all(pendingBefore, since, BATCH);

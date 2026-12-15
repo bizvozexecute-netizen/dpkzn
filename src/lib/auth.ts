@@ -1,110 +1,120 @@
-import { SignJWT, jwtVerify } from "jose";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
-import bcrypt from "bcryptjs";
-import { db } from "./db";
-import { adminUsers } from "./db/schema";
-import { eq } from "drizzle-orm";
+import { NextRequest, NextResponse } from "next/server";
+import { COOKIE_NAME, SESSION_MAX_AGE, createSessionJwt, tokenHashFromEnv, verifySessionJwt } from "./admin-session";
 
-const COOKIE_NAME = "dp_admin_session";
-const MAX_AGE = 60 * 60 * 24; // 24 hours
+/**
+ * Вход в админку по токену доступа (DPK-39). Логина и пароля нет.
+ *
+ *  - На сервере хранится только SHA-256 токена: ADMIN_TOKEN_SHA256 (64 hex).
+ *    Переменной нет или она другого вида — вход закрыт для любого токена.
+ *  - Сравнение хешей — timingSafeEqual.
+ *  - Подбор: счётчик неудач по адресу из x-real-ip (его ставит nginx; заголовок
+ *    x-forwarded-for клиент подделывает, поэтому он не читается вовсе) и общий
+ *    счётчик неудач по сайту. Ограничения отсекают только НЕВЕРНЫЕ попытки:
+ *    верный токен (256 бит, подобрать нельзя) принимается всегда, поэтому
+ *    посторонний не может чужим подбором запереть владельца.
+ *  - Значение токена нигде не пишется: ни в журнал, ни в ответ.
+ */
 
-function getJwtSecret(): Uint8Array {
-  const secret = process.env.ADMIN_JWT_SECRET || (process.env.NODE_ENV !== "production" ? "detailing-place-default-jwt-secret-change-me" : "");
-  if (!secret) throw new Error("ADMIN_JWT_SECRET is required in production");
-  return new TextEncoder().encode(secret);
+export interface LoginLimits {
+  /** Окно подсчёта неудач, мс */
+  windowMs: number;
+  /** Неудачных попыток с одного адреса за окно */
+  perIp: number;
+  /** Неудачных попыток по всему сайту за окно */
+  global: number;
 }
 
-// ── Rate Limiting ──
+export const LOGIN_LIMITS: LoginLimits = { windowMs: 15 * 60 * 1000, perIp: 5, global: 30 };
 
-const loginAttempts = new Map<string, { count: number; resetAt: number }>();
-const MAX_ATTEMPTS = 5;
-const WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const MAX_TOKEN_LENGTH = 512;
 
-export function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const entry = loginAttempts.get(ip);
-
-  if (!entry || now > entry.resetAt) {
-    loginAttempts.set(ip, { count: 1, resetAt: now + WINDOW_MS });
-    return true;
-  }
-
-  if (entry.count >= MAX_ATTEMPTS) {
-    return false;
-  }
-
-  entry.count++;
-  return true;
+/** Верен ли токен: SHA-256 от него сравнивается с ADMIN_TOKEN_SHA256 за постоянное время. */
+export function verifyAdminToken(token: unknown): boolean {
+  const expected = tokenHashFromEnv();
+  if (!expected || typeof token !== "string" || !token || token.length > MAX_TOKEN_LENGTH) return false;
+  const actual = createHash("sha256").update(token, "utf8").digest();
+  return timingSafeEqual(actual, Buffer.from(expected, "hex"));
 }
 
-// ── JWT ──
+const cookieOptions = (maxAge: number) => ({
+  httpOnly: true,
+  // Только в `next dev` (http://localhost) кука без Secure; сборка и тесты — всегда Secure
+  secure: process.env.NODE_ENV !== "development",
+  sameSite: "strict" as const,
+  maxAge,
+  path: "/",
+});
 
-export async function createToken(username: string): Promise<string> {
-  return new SignJWT({ username })
-    .setProtectedHeader({ alg: "HS256" })
-    .setIssuedAt()
-    .setExpirationTime(`${MAX_AGE}s`)
-    .sign(getJwtSecret());
+/** Обработчики /api/admin/auth. Часы и пороги передаются снаружи — так их гоняют тесты. */
+export function createAuthHandlers(overrides: { now?: () => number; limits?: LoginLimits } = {}) {
+  const now = overrides.now ?? Date.now;
+  const limits = overrides.limits ?? LOGIN_LIMITS;
+  // Счётчики неудач живут в памяти процесса (pm2, один процесс)
+  const failuresByIp = new Map<string, number[]>();
+  let failures: number[] = [];
+
+  const fresh = (list: number[], t: number) => list.filter((at) => t - at < limits.windowMs);
+
+  /** Неверная попытка: 429, если лимит уже исчерпан, иначе учитываем её и отдаём свой ответ. */
+  function reject(ip: string, status: number, error: string) {
+    const t = now();
+    failures = fresh(failures, t);
+    const mine = fresh(failuresByIp.get(ip) ?? [], t);
+    if (mine.length >= limits.perIp || failures.length >= limits.global) {
+      failuresByIp.set(ip, mine);
+      return NextResponse.json({ error: "Слишком много неверных попыток. Попробуйте через 15 минут." }, { status: 429 });
+    }
+    mine.push(t);
+    failures.push(t);
+    failuresByIp.set(ip, mine);
+    if (failuresByIp.size > 10000) for (const [key, list] of failuresByIp) if (!fresh(list, t).length) failuresByIp.delete(key);
+    return NextResponse.json({ error }, { status });
+  }
+
+  async function POST(request: NextRequest) {
+    // Только x-real-ip: nginx ставит в него настоящий адрес. Без nginx адрес неизвестен —
+    // такие запросы делят один счётчик.
+    const ip = request.headers.get("x-real-ip")?.trim() || "unknown";
+
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return reject(ip, 400, "Неверный запрос: ожидается JSON с полем token");
+    }
+    const token = body && typeof body === "object" && !Array.isArray(body) ? (body as Record<string, unknown>).token : undefined;
+
+    if (!tokenHashFromEnv()) {
+      // Токен на сервере не настроен: вход закрыт, отката на пароль нет
+      return reject(ip, 503, "Вход закрыт: токен доступа не настроен на сервере");
+    }
+    if (typeof token !== "string" || !token.trim()) {
+      return reject(ip, 401, "Введите токен доступа");
+    }
+    if (!verifyAdminToken(token.trim())) {
+      return reject(ip, 401, "Неверный токен доступа");
+    }
+
+    const jwt = await createSessionJwt();
+    if (!jwt) return reject(ip, 503, "Вход закрыт: токен доступа не настроен на сервере");
+    const response = NextResponse.json({ success: true });
+    response.cookies.set(COOKIE_NAME, jwt, cookieOptions(SESSION_MAX_AGE));
+    return response;
+  }
+
+  async function DELETE() {
+    const response = NextResponse.json({ success: true });
+    response.cookies.set(COOKIE_NAME, "", cookieOptions(0));
+    return response;
+  }
+
+  return { POST, DELETE };
 }
 
-export async function verifyToken(token: string): Promise<{ username: string } | null> {
-  try {
-    const { payload } = await jwtVerify(token, getJwtSecret());
-    return { username: payload.username as string };
-  } catch {
-    return null;
-  }
-}
-
-// ── Login / Logout ──
-
-export async function login(
-  username: string,
-  password: string,
-): Promise<{ success: boolean; error?: string }> {
-  const user = db
-    .select()
-    .from(adminUsers)
-    .where(eq(adminUsers.username, username))
-    .get();
-
-  if (!user) {
-    return { success: false, error: "Неверный логин или пароль" };
-  }
-
-  const valid = await bcrypt.compare(password, user.passwordHash);
-  if (!valid) {
-    return { success: false, error: "Неверный логин или пароль" };
-  }
-
-  const token = await createToken(username);
-
+/** Сессия из куки запроса: подпись, срок и отпечаток текущего токена. */
+export async function getSession(): Promise<{ role: "admin" } | null> {
   const cookieStore = await cookies();
-  cookieStore.set(COOKIE_NAME, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    maxAge: MAX_AGE,
-    path: "/",
-  });
-
-  return { success: true };
-}
-
-export async function logout(): Promise<void> {
-  const cookieStore = await cookies();
-  cookieStore.set(COOKIE_NAME, "", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    maxAge: 0,
-    path: "/",
-  });
-}
-
-export async function getSession(): Promise<{ username: string } | null> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(COOKIE_NAME)?.value;
-  if (!token) return null;
-  return verifyToken(token);
+  return (await verifySessionJwt(cookieStore.get(COOKIE_NAME)?.value)) ? { role: "admin" } : null;
 }

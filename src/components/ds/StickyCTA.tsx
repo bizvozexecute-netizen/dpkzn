@@ -7,6 +7,7 @@ import { PHONE, PHONE_RAW } from "@/lib/constants";
 import dynamic from "next/dynamic";
 import type { CarClass } from "@/lib/types";
 import { reachGoal, goals } from "@/lib/analytics";
+import { useContacts } from "@/components/ds/ContactLink";
 import { ANATOMY_SHEET_EVENT, LEAD_FOCUS_EVENT, QUIZ_CONTACT_EVENT } from "@/lib/redesign/events";
 import { cn } from "@/lib/utils";
 
@@ -48,6 +49,7 @@ export default function StickyCTA({
   footerSelector = "footer",
   phoneRaw,
 }: StickyCTAProps) {
+  const contact = useContacts("sticky");
   const [visible, setVisible] = useState(false);
   const [alarmHeroVisible, setAlarmHeroVisible] = useState(true);
   const [nearFooter, setNearFooter] = useState(false);
@@ -120,9 +122,11 @@ export default function StickyCTA({
   // Пока в кадре InlineCTA (после прайса и кейсов), нижняя панель и десктопная
   // капсула уходят — иначе ложатся поверх его кнопки (/polirovka, 375 и 1440 px)
   const pathnameForInline = usePathname();
+  const pinnedMobile = pathnameForInline === "/ustanovka-signalizacii" || pathnameForInline.startsWith("/ustanovka-signalizacii/");
+  const couldShowMobile = pinnedMobile ? !alarmHeroVisible : visible;
   useEffect(() => {
     const panel = mobilePanel.current;
-    if (!panel) return;
+    if (!panel || !couldShowMobile) return;
     let observer: IntersectionObserver | undefined;
     const controls = new Set<Element>();
     const overlapping = new Set<Element>();
@@ -174,7 +178,7 @@ export default function StickyCTA({
       mutations.disconnect();
       window.removeEventListener("resize", resize);
     };
-  }, [pathnameForInline]);
+  }, [pathnameForInline, couldShowMobile]);
 
   useEffect(() => {
     const blocks = document.querySelectorAll("[data-inline-cta]");
@@ -226,8 +230,7 @@ export default function StickyCTA({
   // Посадочные сигнализаций (сезонный трафик Директа): на телефоне WhatsApp,
   // Telegram и звонок держим на любом экране — с первого экрана, у футера и при
   // фокусе в форме. Уступаем только поднятой клавиатуре и открытому шиту.
-  const pathname = usePathname();
-  const pinnedMobile = pathname === "/ustanovka-signalizacii" || pathname.startsWith("/ustanovka-signalizacii/");
+  const pathname = pathnameForInline;
   useEffect(() => {
     if (!pinnedMobile) return;
     const hero = document.querySelector("[data-alarm-hero]");
@@ -296,30 +299,23 @@ export default function StickyCTA({
           </button>
         )}
         <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...contact.whatsapp}
           aria-label="WhatsApp"
           className="ds-focus flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-pill border border-line bg-surface"
-          onClick={() => reachGoal(goals.WHATSAPP_CLICK)}
         >
           <MessageCircle size={20} className="text-whatsapp" />
         </a>
         <a
-          href={telegramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...contact.telegram}
           aria-label="Telegram"
           className="ds-focus flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-pill border border-line bg-surface"
-          onClick={() => reachGoal(goals.TELEGRAM_CLICK)}
         >
           <Send size={20} className="text-telegram" />
         </a>
         <a
-          href={`tel:+${telRaw}`}
+          {...contact.phone}
           aria-label={callLabel}
           className="ds-focus flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-pill border border-line bg-surface"
-          onClick={() => reachGoal(goals.PHONE_CLICK, { place: "sticky" })}
         >
           <Phone size={20} className="text-ink" />
         </a>
@@ -342,41 +338,31 @@ export default function StickyCTA({
           Расчёт по фото
         </button>
         <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...contact.whatsapp}
           aria-label="WhatsApp"
           className="ds-focus flex h-12 w-12 items-center justify-center rounded-pill border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
-          onClick={() => reachGoal(goals.WHATSAPP_CLICK)}
         >
           <MessageCircle size={20} className="text-whatsapp" />
         </a>
         <a
-          href={telegramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...contact.telegram}
           aria-label="Telegram"
           className="ds-focus flex h-12 w-12 items-center justify-center rounded-pill border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
-          onClick={() => reachGoal(goals.TELEGRAM_CLICK)}
         >
           <Send size={20} className="text-telegram" />
         </a>
         <a
-          href={`tel:+${telRaw}`}
+          {...contact.phone}
           aria-label={callLabel}
           className="ds-focus flex h-12 w-12 items-center justify-center rounded-pill border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
-          onClick={() => reachGoal(goals.PHONE_CLICK, { place: "sticky" })}
         >
           <Phone size={20} className="text-ink" />
         </a>
         {expanded ? (
           <a
-            href={maxUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...contact.max}
             aria-label="Max"
               className="ds-focus flex h-12 w-12 items-center justify-center rounded-pill border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
-            onClick={() => reachGoal(goals.MAX_CLICK)}
           >
             <MessageCircle size={20} className="text-max" />
           </a>

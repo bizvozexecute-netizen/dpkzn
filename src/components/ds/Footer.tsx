@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown, MessageCircle, Send } from "./icons";
 import type { ServiceMenuItem } from "@/lib/types";
-import { reachGoal, goals } from "@/lib/analytics";
+import { useContacts } from "@/components/ds/ContactLink";
 import { cn } from "@/lib/utils";
 
 /**
@@ -49,13 +49,10 @@ export default function Footer({
   services,
   infoNav,
   phone,
-  phoneRaw,
   address,
   hours,
-  whatsappUrl,
-  telegramUrl,
-  maxUrl,
 }: FooterProps) {
+  const contact = useContacts("footer");
   const serviceLinks = (
     <ul className="grid grid-cols-1 gap-x-6 gap-y-2 md:grid-cols-2 md:gap-y-0">
       {services.map((item) => (
@@ -106,32 +103,23 @@ export default function Footer({
             </p>
             <div className="mt-5 flex gap-2">
               <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...contact.whatsapp}
                 aria-label="WhatsApp"
                 className="ds-focus flex h-11 w-11 items-center justify-center rounded-pill border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
-                onClick={() => reachGoal(goals.WHATSAPP_CLICK)}
               >
                 <MessageCircle size={18} className="text-whatsapp" />
               </a>
               <a
-                href={telegramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...contact.telegram}
                 aria-label="Telegram"
                 className="ds-focus flex h-11 w-11 items-center justify-center rounded-pill border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
-                onClick={() => reachGoal(goals.TELEGRAM_CLICK)}
               >
                 <Send size={18} className="text-telegram" />
               </a>
               <a
-                href={maxUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...contact.max}
                 aria-label="Max"
                 className="ds-focus flex h-11 w-11 items-center justify-center rounded-pill border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
-                onClick={() => reachGoal(goals.MAX_CLICK)}
               >
                 <MessageCircle size={18} className="text-max" />
               </a>
@@ -159,9 +147,8 @@ export default function Footer({
             <div>
               <p className="mb-2 text-overline uppercase text-ink-secondary">Телефон</p>
               <a
-                href={`tel:+${phoneRaw}`}
+                {...contact.phone}
                 className="ds-focus ds-nums inline-flex min-h-11 items-center rounded-sm text-h4 font-semibold text-ink transition-colors duration-150 hover:text-accent"
-                onClick={() => reachGoal(goals.PHONE_CLICK)}
               >
                 {phone}
               </a>

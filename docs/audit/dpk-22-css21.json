@@ -1,0 +1,2866 @@
+{
+  "rows": [
+    {
+      "path": "/about",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 1,
+      "order": 1,
+      "url": "http://127.0.0.1:3211/about",
+      "load": [
+        2.6,
+        2.83,
+        3.03
+      ],
+      "lcp": 2126.282,
+      "performance": 99,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 463.141,
+          "percent": "22%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1663.141,
+          "percent": "78%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 39.858
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 113.538
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 1,
+      "order": 2,
+      "url": "http://127.0.0.1:3212/about",
+      "load": [
+        2.87,
+        2.89,
+        3.04
+      ],
+      "lcp": 2670.33,
+      "performance": 94,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 461.665,
+          "percent": "17%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2208.665,
+          "percent": "83%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 43.747
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 88.253
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 2,
+      "order": 3,
+      "url": "http://127.0.0.1:3211/about",
+      "load": [
+        3.18,
+        2.96,
+        3.06
+      ],
+      "lcp": 3258.8175000000006,
+      "performance": 92,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 458.927,
+          "percent": "14%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2799.8905000000004,
+          "percent": "86%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 15.87
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 115.192
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 2,
+      "order": 4,
+      "url": "http://127.0.0.1:3212/about",
+      "load": [
+        3,
+        2.92,
+        3.05
+      ],
+      "lcp": 2157,
+      "performance": 98,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 456.5,
+          "percent": "21%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1700.5,
+          "percent": "79%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 11.479
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 96.664
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 3,
+      "order": 5,
+      "url": "http://127.0.0.1:3211/about",
+      "load": [
+        2.69,
+        2.86,
+        3.03
+      ],
+      "lcp": 2156.424,
+      "performance": 98,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 456.212,
+          "percent": "21%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1700.212,
+          "percent": "79%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 12.938
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 93.159
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 3,
+      "order": 6,
+      "url": "http://127.0.0.1:3212/about",
+      "load": [
+        2.69,
+        2.85,
+        3.02
+      ],
+      "lcp": 2669.978,
+      "performance": 97,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 455.326,
+          "percent": "17%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2214.652,
+          "percent": "83%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 14.450999938964843
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 98.03200006103516
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 4,
+      "order": 7,
+      "url": "http://127.0.0.1:3211/about",
+      "load": [
+        2.43,
+        2.79,
+        3
+      ],
+      "lcp": 2740.7520000000004,
+      "performance": 96,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 455.084,
+          "percent": "17%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2285.6680000000006,
+          "percent": "83%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 13.095000061035156
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 94.92999993896484
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 4,
+      "order": 8,
+      "url": "http://127.0.0.1:3212/about",
+      "load": [
+        2.4,
+        2.77,
+        2.99
+      ],
+      "lcp": 2587.2425000000003,
+      "performance": 97,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 455.097,
+          "percent": "18%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2132.1455000000005,
+          "percent": "82%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 12.52
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 88.431
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 5,
+      "order": 9,
+      "url": "http://127.0.0.1:3211/about",
+      "load": [
+        2.85,
+        2.86,
+        3.02
+      ],
+      "lcp": 2682.695,
+      "performance": 94,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 459.065,
+          "percent": "17%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2223.63,
+          "percent": "83%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 21.129
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 108.936
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 5,
+      "order": 10,
+      "url": "http://127.0.0.1:3212/about",
+      "load": [
+        2.58,
+        2.8,
+        2.99
+      ],
+      "lcp": 2754.777,
+      "performance": 96,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 458.759,
+          "percent": "17%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2296.018,
+          "percent": "83%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 15.116000061035157
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 116.24799993896484
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 6,
+      "order": 11,
+      "url": "http://127.0.0.1:3211/about",
+      "load": [
+        2.49,
+        2.77,
+        2.98
+      ],
+      "lcp": 2459.456,
+      "performance": 98,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 456.228,
+          "percent": "19%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2003.228,
+          "percent": "81%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 11.674
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 93.469
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 6,
+      "order": 12,
+      "url": "http://127.0.0.1:3212/about",
+      "load": [
+        2.31,
+        2.72,
+        2.96
+      ],
+      "lcp": 2741.425,
+      "performance": 96,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 455.975,
+          "percent": "17%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2285.4500000000003,
+          "percent": "83%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 13.016
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 116.101
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 7,
+      "order": 13,
+      "url": "http://127.0.0.1:3211/about",
+      "load": [
+        2.25,
+        2.68,
+        2.94
+      ],
+      "lcp": 2754.4970000000003,
+      "performance": 94,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 457.999,
+          "percent": "17%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2296.4980000000005,
+          "percent": "83%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 11.472
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 134.358
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 7,
+      "order": 14,
+      "url": "http://127.0.0.1:3212/about",
+      "load": [
+        2.22,
+        2.66,
+        2.93
+      ],
+      "lcp": 2526.21,
+      "performance": 96,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-BLOCKQUOTE",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+            "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+            "boundingRect": {
+              "top": 250,
+              "bottom": 405,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 155
+            },
+            "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+            "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 458.684,
+          "percent": "18%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2067.526,
+          "percent": "82%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 10.525
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 121.995
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-BLOCKQUOTE",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,3,BLOCKQUOTE",
+          "selector": "main.site-content > section.pb-4 > div.ds-container > blockquote.mt-6",
+          "boundingRect": {
+            "top": 250,
+            "bottom": 405,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 155
+          },
+          "snippet": "<blockquote class=\"mt-6 max-w-[56ch] text-body-lg text-ink-secondary\">",
+          "nodeLabel": "«Мы не просто клеим плёнку и полируем — мы создаём ощущение нового автомобиля. …"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 1,
+      "order": 15,
+      "url": "http://127.0.0.1:3211/privacy",
+      "load": [
+        2.16,
+        2.63,
+        2.92
+      ],
+      "lcp": 2154.7200000000003,
+      "performance": 98,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 453.86,
+          "percent": "21%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1700.8600000000001,
+          "percent": "79%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 27.938
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 72.683
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 1,
+      "order": 16,
+      "url": "http://127.0.0.1:3212/privacy",
+      "load": [
+        2.13,
+        2.6,
+        2.91
+      ],
+      "lcp": 2177.702,
+      "performance": 96,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 465.351,
+          "percent": "21%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1712.351,
+          "percent": "79%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 29.382
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 129.823
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 2,
+      "order": 17,
+      "url": "http://127.0.0.1:3211/privacy",
+      "load": [
+        2.55,
+        2.68,
+        2.93
+      ],
+      "lcp": 2158.738,
+      "performance": 98,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 454.369,
+          "percent": "21%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1704.3689999999997,
+          "percent": "79%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 11.309
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 70.337
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 2,
+      "order": 18,
+      "url": "http://127.0.0.1:3212/privacy",
+      "load": [
+        2.49,
+        2.66,
+        2.92
+      ],
+      "lcp": 2038.592,
+      "performance": 95,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 463.796,
+          "percent": "23%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1574.796,
+          "percent": "77%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 25.426
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 139.058
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 3,
+      "order": 19,
+      "url": "http://127.0.0.1:3211/privacy",
+      "load": [
+        3.15,
+        2.81,
+        2.96
+      ],
+      "lcp": 2472.422,
+      "performance": 96,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 455.211,
+          "percent": "18%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2017.211,
+          "percent": "82%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 10.559
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 92.7
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 3,
+      "order": 20,
+      "url": "http://127.0.0.1:3212/privacy",
+      "load": [
+        2.88,
+        2.77,
+        2.95
+      ],
+      "lcp": 2023.592,
+      "performance": 95,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 460.796,
+          "percent": "23%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1562.796,
+          "percent": "77%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 10.679
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 147.688
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 4,
+      "order": 21,
+      "url": "http://127.0.0.1:3211/privacy",
+      "load": [
+        2.67,
+        2.72,
+        2.93
+      ],
+      "lcp": 2508.014,
+      "performance": 95,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 456.507,
+          "percent": "18%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2051.507,
+          "percent": "82%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 11.415
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 92.694
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 4,
+      "order": 22,
+      "url": "http://127.0.0.1:3212/privacy",
+      "load": [
+        3.04,
+        2.8,
+        2.95
+      ],
+      "lcp": 2155.682,
+      "performance": 98,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 454.841,
+          "percent": "21%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1700.841,
+          "percent": "79%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 13.292
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 110.568
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 5,
+      "order": 23,
+      "url": "http://127.0.0.1:3211/privacy",
+      "load": [
+        2.74,
+        2.74,
+        2.93
+      ],
+      "lcp": 2151.21,
+      "performance": 98,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 453.605,
+          "percent": "21%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1697.605,
+          "percent": "79%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 11.123
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 74.837
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 5,
+      "order": 24,
+      "url": "http://127.0.0.1:3212/privacy",
+      "load": [
+        2.63,
+        2.72,
+        2.92
+      ],
+      "lcp": 2004.04,
+      "performance": 98,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 454.52,
+          "percent": "23%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1549.52,
+          "percent": "77%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 9.069000061035156
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 80.91899993896484
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 6,
+      "order": 25,
+      "url": "http://127.0.0.1:3211/privacy",
+      "load": [
+        2.98,
+        2.8,
+        2.95
+      ],
+      "lcp": 2155.2419999999997,
+      "performance": 99,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 453.621,
+          "percent": "21%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1701.6209999999996,
+          "percent": "79%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 9.011999938964843
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 76.04500006103515
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 6,
+      "order": 26,
+      "url": "http://127.0.0.1:3212/privacy",
+      "load": [
+        3.54,
+        2.92,
+        2.98
+      ],
+      "lcp": 2012.496,
+      "performance": 99,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 457.748,
+          "percent": "23%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 1554.748,
+          "percent": "77%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 10.296999938964843
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 75.80000006103515
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "A",
+      "commit": "0063293",
+      "pair": 7,
+      "order": 27,
+      "url": "http://127.0.0.1:3211/privacy",
+      "load": [
+        3.6,
+        2.96,
+        3
+      ],
+      "lcp": 2485.6440000000002,
+      "performance": 97,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 457.822,
+          "percent": "18%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2027.8220000000001,
+          "percent": "82%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 16.633
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 138.602
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "build": "B",
+      "commit": "0063293 + css21",
+      "pair": 7,
+      "order": 28,
+      "url": "http://127.0.0.1:3212/privacy",
+      "load": [
+        3.47,
+        2.96,
+        3
+      ],
+      "lcp": 2515.17,
+      "performance": 96,
+      "cls": 0,
+      "phases": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-P",
+            "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+            "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+            "boundingRect": {
+              "top": 351,
+              "bottom": 595,
+              "left": 16,
+              "right": 396,
+              "width": 380,
+              "height": 245
+            },
+            "snippet": "<p>",
+            "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+          }
+        },
+        {
+          "phase": "TTFB",
+          "timing": 457.585,
+          "percent": "18%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 2057.585,
+          "percent": "82%"
+        }
+      ],
+      "breakdown": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 11.782
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 124.569
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-P",
+          "path": "2,HTML,1,BODY,6,MAIN,0,SECTION,0,DIV,0,DIV,3,DIV,1,P",
+          "selector": "div.ds-container > div.mx-auto > div.mt-8 > p",
+          "boundingRect": {
+            "top": 351,
+            "bottom": 595,
+            "left": 16,
+            "right": 396,
+            "width": 380,
+            "height": 245
+          },
+          "snippet": "<p>",
+          "nodeLabel": "Настоящая Политика конфиденциальности определяет порядок обработки и защиты пер…"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "path": "/about",
+      "build": "A",
+      "median": 2682.695,
+      "iqr": 439.6845000000003,
+      "performance": 96,
+      "cls": 0
+    },
+    {
+      "path": "/about",
+      "build": "B",
+      "median": 2669.978,
+      "iqr": 149.1512499999999,
+      "performance": 96,
+      "cls": 0
+    },
+    {
+      "path": "/privacy",
+      "build": "A",
+      "median": 2158.738,
+      "iqr": 324.0520000000006,
+      "performance": 98,
+      "cls": 0
+    },
+    {
+      "path": "/privacy",
+      "build": "B",
+      "median": 2038.592,
+      "iqr": 148.6479999999999,
+      "performance": 96,
+      "cls": 0
+    }
+  ]
+}

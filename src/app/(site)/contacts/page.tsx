@@ -4,7 +4,7 @@ import { getSettings } from "@/lib/db/queries/settings";
 import Breadcrumbs from "@/components/ds/Breadcrumbs";
 import MapEmbed from "@/components/ds/MapEmbed";
 import LeadFormSection from "@/components/ds/LeadFormSection";
-import TrackedLink from "@/components/ui/TrackedLink";
+import ContactLink from "@/components/ds/ContactLink";
 import { MessageCircle, Phone, Send } from "@/components/ds/icons";
 
 export const metadata: Metadata = {
@@ -46,13 +46,14 @@ export default function ContactsPage() {
         <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-14">
           {/* Контакты крупно */}
           <div>
-            <TrackedLink
-              goal="PHONE_CLICK"
+            <ContactLink
+              kind="phone"
+              place="service"
               href={`tel:+${phoneRaw}`}
               className="ds-focus ds-nums block min-h-11 whitespace-nowrap rounded-sm font-display text-[1.625rem] leading-[1.1] text-ink min-[400px]:text-h2 transition-colors duration-150 hover:text-accent"
             >
               {phone}
-            </TrackedLink>
+            </ContactLink>
             <p className="mt-2 flex items-center gap-2 text-body-sm text-ink-secondary">
               <Phone size={16} className="text-phone" />
               Позвонить
@@ -63,37 +64,34 @@ export default function ContactsPage() {
                 формы, «Написать в мессенджер» — подписью кнопки. */}
             <p className="mt-9 text-overline uppercase text-ink-tertiary">Записаться на визит</p>
             <div className="mt-3 flex flex-wrap gap-3">
-              <TrackedLink
-                goal="WHATSAPP_CLICK"
+              <ContactLink
+              kind="whatsapp"
+              place="service"
                 href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="ds-focus inline-flex h-13 items-center gap-2.5 rounded-pill bg-ink px-7 text-body font-semibold text-bg transition-colors duration-250 hover:bg-accent-hover"
               >
                 <MessageCircle size={20} />
                 WhatsApp
-              </TrackedLink>
-              <TrackedLink
-                goal="TELEGRAM_CLICK"
+              </ContactLink>
+              <ContactLink
+              kind="telegram"
+              place="service"
                 href={telegramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="ds-focus inline-flex h-13 items-center gap-2.5 rounded-pill border border-line bg-surface px-6 text-body font-semibold text-ink transition-colors duration-150 hover:border-line-strong"
               >
                 <Send size={20} className="text-telegram" />
                 Telegram
-              </TrackedLink>
+              </ContactLink>
               {maxUrl && (
-                <TrackedLink
-                  goal="MAX_CLICK"
+                <ContactLink
+              kind="max"
+              place="service"
                   href={maxUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="ds-focus inline-flex h-13 items-center gap-2.5 rounded-pill border border-line bg-surface px-6 text-body font-semibold text-ink transition-colors duration-150 hover:border-line-strong"
                 >
                   <MessageCircle size={20} className="text-max" />
                   Max
-                </TrackedLink>
+                </ContactLink>
               )}
             </div>
             <p className="mt-3 text-caption text-ink-secondary">Написать в мессенджер</p>
