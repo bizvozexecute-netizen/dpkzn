@@ -4,7 +4,6 @@ import StickyCTA from "@/components/ds/StickyCTA";
 import { getAlarmSeason } from "@/components/redesign/AlarmSeasonBar";
 import { MEGAMENU_GROUPS } from "@/lib/redesign/nav-groups";
 import ScrollTracker from "@/components/funnel/ScrollTracker";
-import CursorWheel from "@/components/fx/CursorWheel";
 import ClientAnalytics from "@/components/analytics/ClientAnalytics";
 import { ContactLinksProvider } from "@/components/ds/ContactLink";
 import { getSettings, getNavItems } from "@/lib/db/queries/settings";
@@ -170,7 +169,6 @@ export default function SiteLayout({
 
       </ContactLinksProvider>
 
-      <CursorWheel />
       <ScrollTracker />
       <ClientAnalytics />
     </>

@@ -2,23 +2,22 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Unbounded } from "next/font/google";
 import "@/styles/globals.css";
 
-// Веса не перечисляем: обе гарнитуры вариативные, и список весов заставляет
-// next/font качать по статическому файлу на каждый вес. Было пять файлов на
-// 232 КБ, стало два вариативных — это главный вклад в задержку отрисовки.
+// Inter and Mono aren't used on mobile. Let CSS request them on desktop.
 const inter = Inter({
   subsets: ["cyrillic"],
   variable: "--font-inter",
-  display: "optional",
+  display: "swap",
+  adjustFontFallback: false,
   preload: false,
 });
 
-// Дисплейный шрифт Dark Studio (ДС §3). Только два веса и только заголовки —
-// Unbounded широкий и характерный, в теле текста он нечитаем.
-// Let the poster and first-screen styles load ahead of optional typefaces.
 const unbounded = Unbounded({
   subsets: ["cyrillic"],
   variable: "--font-unbounded",
-  display: "optional",
+  display: "swap",
+  adjustFontFallback: false,
+  // Let the mobile LCP poster start first. CSS requests Unbounded for
+  // the heading and swaps it in without blocking the first paint.
   preload: false,
 });
 
@@ -27,7 +26,8 @@ const jetbrains = JetBrains_Mono({
   subsets: ["cyrillic"],
   weight: ["500"],
   variable: "--font-jetbrains",
-  display: "optional",
+  display: "swap",
+  adjustFontFallback: false,
   preload: false,
 });
 

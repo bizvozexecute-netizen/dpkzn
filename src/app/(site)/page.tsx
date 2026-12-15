@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { getAllServices, getCarClassesForPricing } from "@/lib/db/queries/services";
 import { getSeasonalOffer, getSettings, getStats, getTrustBadges } from "@/lib/db/queries/settings";
 import { getPortfolioItems, getVisibleReviews } from "@/lib/db/queries/content";
-import { getHeroMedia } from "@/lib/redesign/hero-loops";
 import { KEY_SERVICE_SLUGS } from "@/lib/redesign/quiz-presets";
 import HomeTemplate from "@/components/redesign/HomeTemplate";
 import type { ServiceGridItem } from "@/components/redesign/ServicesGridSection";
@@ -55,30 +52,6 @@ const SHOWCASE = [
   ["porsche-cayenne-polish", "porsche-cayenne-IMG_4453.webp"],
 ] as const;
 
-/** Метки цен на деталях кадра still_S0 (макет v10, D3/D4). Координаты — по
- *  макету, сверены с index_map.json; цены — из anatomy.json, как в «Анатомии». */
-const HOTSPOTS = [
-  { zone: "windshield", name: "Лобовое", svc: 2, x: 0.38, y: 0.16, left: true },
-  { zone: "hood", name: "Капот", svc: 0, x: 0.27, y: 0.3, mobile: { x: 0.22, y: 0.28 } },
-  { zone: "headlights", name: "Фара", svc: 0, x: 0.36, y: 0.49, mobile: { x: 0.47, y: 0.49 } },
-  { zone: "front_bumper", name: "Бампер", svc: 0, x: 0.16, y: 0.64 },
-];
-
-function heroHotspots() {
-  type Zone = { id: string; services: { priceFrom: number }[] };
-  let zones: Zone[] = [];
-  try {
-    zones = JSON.parse(readFileSync(path.join(process.cwd(), "public/anatomy/anatomy.json"), "utf8")).zones;
-  } catch {
-    return [];
-  }
-  const rub = (n: number) => n.toLocaleString("ru-RU").replace(/\u00a0/g, " ");
-  return HOTSPOTS.flatMap(({ zone, name, svc, ...pos }) => {
-    const price = zones.find((z) => z.id === zone)?.services[svc]?.priceFrom;
-    return price ? [{ label: `${name.toUpperCase()} · ОТ ${rub(price)} ₽`, ...pos }] : [];
-  });
-}
-
 /** Название услуги без «в Казани…» — как в текущей сетке главной. */
 function shortTitle(h1: string): string {
   return h1.replace(/ в Казани.*/, "").replace(/ — .*/, "");
@@ -91,11 +64,6 @@ export default function Home() {
   const stats = getStats();
   const portfolio = getPortfolioItems();
   const badges = getTrustBadges();
-  const reviewCount = reviews.length;
-  const avgRating = reviewCount
-    ? Math.round((reviews.reduce((acc, r) => acc + r.rating, 0) / reviewCount) * 10) / 10
-    : 5;
-
 
   const toItem = (s: (typeof all)[number]): ServiceGridItem => {
     const raw = s.packages[0]?.classPrices[0];
@@ -118,35 +86,34 @@ export default function Home() {
     return work ? [{ slug, car: work.car, tags: work.tags, image: `/images/portfolio/gallery/${photo}` }] : [];
   });
 
-  const priceOf = (slug: string) => bySlug.get(slug) && toItem(bySlug.get(slug)!).priceFrom;
+  const priceOf = (slug: string) => {
+    const service = bySlug.get(slug);
+    return service && toItem(service).priceFrom?.replace(/(\d)\s*(?=₽|\d{3}\b)/g, "$1\u00a0");
+  };
+  const polishSubtitle = bySlug.get("polirovka")?.subtitle;
   const offer = [
-    { label: "PPF", value: priceOf("ppf") || "", note: undefined },
-    { label: "Полировка", value: priceOf("polirovka") || "", note: "за 1 день" },
-    { label: "Гарантия на PPF", value: "5–10 лет" },
+    { label: "PPF", value: priceOf("ppf") || "", note: "гарантия 5–10 лет" },
+    { label: "Полировка", value: priceOf("polirovka") || "",
+      note: polishSubtitle?.includes("Уберём паутинку и царапины за 1 день.") ? "за 1 день" : undefined },
   ].filter((o) => o.value);
 
-  // Строка фактов (D10, D11): первая цифра — из настроек сайта
-  const first = stats[0];
   const facts = [
-    ...(first ? [{ value: first.value, label: first.label }] : []),
-    { value: "Тёплый бокс", label: "под видеонаблюдением" },
-    { value: "Рулон при вас", label: "только оригиналы" },
-    { value: "Фотоотчёт", label: "каждого этапа" },
-    { value: "Такси до студии", label: "при заказе от 15 000 ₽" },
+    { value: "Тёплый бокс", label: "Видеонаблюдение" },
+    { value: "Рулон при вас", label: "Только оригиналы" },
+    { value: "Фотоотчёт", label: "На каждом этапе" },
+    { value: "Такси до студии", label: "Заказ от 15 000 ₽" },
   ];
 
   return (
     <HomeTemplate
       h1="Премиальный детейлинг в Казани"
-      lead="Оригинальные материалы, гарантия и фотоотчёт. Работаем с Porsche, BMW, Mercedes, Lamborghini. Плёнка, полировка, керамика, тонировка, шумоизоляция, Bi-LED линзы."
+      lead="Защитим кузов от сколов и царапин антигравийной плёнкой."
       trust={badges.map((b) => ({ title: b.title, description: b.description }))}
-      // Рейтинг карточки на Яндекс Картах, а не среднее по отзывам в базе сайта:
-      // клиент сверяет с Картами, и расхождение «5.0 против 4,4» бьёт по доверию
-      rating={settings.yandex_rating || avgRating.toFixed(1).replace(".", ",")}
-      reviewCount={Number(settings.yandex_reviews) || reviewCount}
       offer={offer}
-      hotspots={heroHotspots()}
-      hero={getHeroMedia("home")}
+      studio={{
+        address: settings.address,
+        cars: stats[0]?.value,
+      }}
       facts={facts}
       services={{
         title: "Наши услуги",

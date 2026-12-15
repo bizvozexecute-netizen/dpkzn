@@ -542,30 +542,21 @@ input, select, textarea {
   border-radius: 4px;
 }
 
-/* One native type family from the first paint through the service sections.
-   26.11: подмена на system-ui возвращена, как в production (main). Фирменные
-   гарнитуры (+147 КБ woff2 в критическом пути) поднимали симулированный LCP
-   mobile с ~2,3–3,0 до 3,2–3,7 с; решение владельца «скорость не ухудшить».
-   Вернуть Unbounded/Inter/JetBrains Mono — вместе с задачей ускорения CSS/JS. */
-/* Вторая ветка :has — JSON-LD, который (site)/layout выводит до шапки: без неё
-   правило включалось только после разбора <main>, и текст шапки успевал
-   запросить фирменные woff2 (гонка при потоковой отдаче HTML). */
-/* 26.11 (вторая правка): подмена только на мобильных (< 768 px), где LCP
-   считается по медленной сети. На планшете и десктопе — фирменные Unbounded,
-   Inter и JetBrains Mono (требование проекта к типографике). */
-:root:has(main.site-content, body > script[type="application/ld+json"]) {
+:root {
   --studio-yellow: #ffda35;
 }
 @media (max-width: 767px) {
   :root:has(main.site-content, body > script[type="application/ld+json"]) {
+    --mobile-heading: var(--font-unbounded), Arial, sans-serif;
     --font-inter: system-ui;
-    --font-unbounded: system-ui;
     --font-jetbrains: ui-monospace;
-    --font-mono: ui-monospace, monospace;
+    --font-mono: ui-monospace, Consolas, monospace;
     --font-sans: system-ui, sans-serif;
     --font-text: var(--font-sans);
     --font-display: var(--font-sans);
   }
+  .site-content { --font-unbounded: system-ui }
+  .site-content h1 { font-family: var(--mobile-heading) }
 }
 /* The studio photograph and the caption panel form one diagonal cut. */
 [data-compact-hero] {

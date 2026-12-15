@@ -1,7 +1,7 @@
 import "@/styles/home.css";
 import Image from "next/image";
 import type { Review, CarClass, SeasonalOfferData } from "@/lib/types";
-import HeroHome, { type HeroHotspot } from "@/components/ds/HeroHome";
+import HeroHome, { type Studio } from "@/components/ds/HeroHome";
 import HomeReviews from "./HomeReviews";
 import SeasonBar from "@/components/ds/SeasonBar";
 import { seasonIsLive } from "@/lib/redesign/season";
@@ -23,8 +23,7 @@ interface HomeTemplateProps {
   h1: string;
   lead: string;
   offer: { label: string; value: string; note?: string }[];
-  hotspots: HeroHotspot[];
-  hero: { poster: string; videoBase: string | null };
+  studio: Studio;
   facts: { value: string; label: string }[];
   services: { title: string; lead: string; primary: ServiceGridItem[]; rest: ServiceGridItem[] };
   works: ShowcaseItem[];
@@ -40,8 +39,6 @@ interface HomeTemplateProps {
   /** Блок «Почему доверяют» — из БД (trust_badges), как было на главной */
   trust: { title: string; description: string }[];
   /** Рейтинг и число отзывов карточки на Яндекс Картах (настройки сайта) */
-  rating: string;
-  reviewCount: number;
 }
 
 /** Строка из футера сайта («Оплатим такси до студии при заказе от 15 000 ₽») */
@@ -51,8 +48,7 @@ export default function HomeTemplate({
   h1,
   lead,
   offer,
-  hotspots,
-  hero,
+  studio,
   facts,
   services,
   works,
@@ -66,8 +62,6 @@ export default function HomeTemplate({
   maxUrl,
   season,
   trust,
-  rating,
-  reviewCount,
 }: HomeTemplateProps) {
   const trustList = [...trust, TAXI];
   return (
@@ -76,8 +70,7 @@ export default function HomeTemplate({
         h1={h1}
         lead={lead}
         offer={offer}
-        hotspots={hotspots}
-        loop={hero.videoBase ? { poster: hero.poster, videoBase: hero.videoBase } : null}
+        studio={studio}
         facts={facts}
       />
 
@@ -110,7 +103,7 @@ export default function HomeTemplate({
             rel="noopener noreferrer"
             className="ds-focus inline-flex min-h-11 items-center rounded-pill border border-line-strong px-5 text-body-sm font-semibold text-ink hover:border-accent"
           >
-            Яндекс Карты · {rating} · {reviewCount} отзывов ↗
+            Яндекс Карты ↗
           </a>
         </div>
         <div className="home-trust">

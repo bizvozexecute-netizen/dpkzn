@@ -1,53 +1,31 @@
 import Button from "./Button";
-import HeroLoopWindow from "./HeroLoopWindow";
+import HeroContacts from "./HeroContacts";
 import { ANATOMY_ASSETS_VERSION } from "@/lib/redesign/anatomy-version";
 
-// Мобильный постер — обычный файл (12 КБ AVIF), а не data:-URI: встроенный
-// base64 попадал в HTML дважды (атрибут + RSC-данные) и утяжелял документ
-// на ~32 КБ (замер lh10, 22.11.2026).
-const mobilePoster = `/anatomy/home-s0-mobile-v2.avif?v=${ANATOMY_ASSETS_VERSION}`;
+// Both sizes use the studio's still_S0 render with a transparent background.
+const mobilePoster = `/anatomy/hero-s0-mobile.avif?v=${ANATOMY_ASSETS_VERSION}`;
 
-/**
- * Hero главной по принятому макету v10 (Main.dc.html, D2–D4, D9, D19).
- *
- * Слева — оффер: H1, одна строка выгоды, строка цен «от» со сроком и
- * гарантией, две кнопки-капсулы. Справа — рамка с уголками и рендер нашего
- * кроссовера still_S0 (элемент LCP: priority, без opacity-анимации) с метками
- * цен на настоящих деталях. На 375 — отдельный кадр 400 px и две метки.
- *
- * Видео-луп из бокса живёт в окне внутри рамки и подключается только после
- * load (десктоп) или по нажатию (телефон) — LCP всегда постер.
- */
-export interface HeroHotspot {
-  label: string;
-  /** Координаты центра детали в долях кадра 1920×823 */
-  x: number;
-  y: number;
-  /** Подпись слева от точки — для меток у правого края */
-  left?: boolean;
-  /** Показывать на 375 (не больше двух меток, D4) */
-  mobile?: { x: number; y: number };
+export interface Studio {
+  address?: string;
+  cars?: string;
 }
 
 interface HeroHomeProps {
   h1: string;
   lead: string;
   offer: { label: string; value: string; note?: string }[];
-  hotspots: HeroHotspot[];
-  loop: { poster: string; videoBase: string } | null;
+  studio: Studio;
   facts: { value: string; label: string }[];
 }
 
-export default function HeroHome({ h1, lead, offer, hotspots, loop, facts }: HeroHomeProps) {
-  const still = `/anatomy/still_S0.webp?v=${ANATOMY_ASSETS_VERSION}`;
+export default function HeroHome({ h1, lead, offer, studio, facts }: HeroHomeProps) {
+  const still = `/anatomy/hero-s0.webp?v=${ANATOMY_ASSETS_VERSION}`;
   return (
     <>
+      <link rel="preload" as="image" media="(max-width: 767px)" href={mobilePoster} fetchPriority="high" />
       <section className="home-hero" aria-labelledby="home-h1">
         <div className="ds-container home-hero__grid">
           <div className="min-w-0">
-            <p className="home-mono">
-              <span className="home-brass">01 /</span> Детейлинг-студия · Казань
-            </p>
             <h1 id="home-h1" className="home-hero__h1 font-display text-ink">
               {h1}
             </h1>
@@ -63,55 +41,39 @@ export default function HeroHome({ h1, lead, offer, hotspots, loop, facts }: Her
               ))}
             </ul>
             <div className="home-hero__ctas">
-              <Button href="#photo-estimate">Расчёт по фото</Button>
-              <Button href="#quiz" variant="secondary">
-                Подобрать за 4 шага
-              </Button>
+              <Button href="#photo-estimate">Рассчитать по фото</Button>
+              <HeroContacts />
+            </div>
+            <a className="home-hero__quiz ds-focus" href="#quiz">Подобрать за 4 шага ↘</a>
+            <div className="home-hero__trust">
+              {studio.cars && <strong>{studio.cars} авто</strong>}
+              <span>{studio.address}</span>
             </div>
           </div>
 
-          <div className="home-frame home-hero__scene">
+          <div className="home-hero__scene">
             <picture>
               <source media="(max-width: 767px)" srcSet={mobilePoster} />
               {/* Static studio renders are already encoded at delivery size. */}
               <img
-              src={still}
-              alt="Наш кроссовер в студии, вид три четверти спереди"
-              width={1920}
-              height={823}
-              fetchPriority="high"
-              className="home-hero__img"
+                src={still}
+                alt="Наш кроссовер в студии, вид три четверти спереди"
+                width={1920}
+                height={1024}
+                fetchPriority="high"
+                className="home-hero__img"
               />
             </picture>
-            {hotspots.map((h) => (
-              <span
-                key={h.label}
-                className={`home-hs${h.left ? " home-hs--l" : ""}${h.mobile ? "" : " home-hs--dk"}`}
-                style={
-                  {
-                    "--x": `${h.x * 100}%`,
-                    "--y": `${h.y * 100}%`,
-                    "--mx": `${(h.mobile?.x ?? h.x) * 100}%`,
-                    "--my": `${(h.mobile?.y ?? h.y) * 100}%`,
-                  } as React.CSSProperties
-                }
-              >
-                <i aria-hidden="true" />
-                <b>{h.label}</b>
-              </span>
-            ))}
-            {loop && <HeroLoopWindow poster={loop.poster} videoBase={loop.videoBase} />}
-            <span className="home-mono home-hero__cap">Анатомия · станция S0 «Обзор»</span>
           </div>
         </div>
       </section>
 
       <div className="ds-container">
         <ul className="home-facts" aria-label="Факты о студии">
-          {facts.map((f, i) => (
+          {facts.map((f) => (
             <li key={f.label}>
-              <b className={i === 0 ? "text-accent" : undefined}>{f.value}</b>
-              <span className="home-mono">{f.label}</span>
+              <b>{f.value}</b>
+              <span>{f.label}</span>
             </li>
           ))}
         </ul>

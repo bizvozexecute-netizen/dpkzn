@@ -86,10 +86,10 @@
   --color-star: #ffd60a;
 
   /* ---- Типографика ---- */
-  --font-display: "Ruble", var(--font-unbounded), "Arial Black", ui-sans-serif, sans-serif;
+  --font-display: "Ruble", var(--font-unbounded), Arial, ui-sans-serif, sans-serif;
   --font-text: "Ruble", var(--font-inter), -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Ruble", var(--font-inter), -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
 
   /* Крупные размеры — clamp, чтобы не плодить брейкпоинты (tokens.typography.fluid) */
   --text-display-1: clamp(2.75rem, 1.2rem + 6.5vw, 6rem);
@@ -193,24 +193,20 @@
 /* Длинные слова в заголовках должны помещаться даже на узких экранах. */
 .site-content :is(h1, h2, h3, h4, h5, h6) {
   min-width: 0;
-  overflow-wrap: break-word;
-  /* Без автопереносов внутри слов («стои-мость»): слово ломается, только
-     если целиком не помещается в строку. */
+  overflow-wrap: normal;
+  word-break: normal;
   hyphens: manual;
   text-wrap: balance;
 }
-/* H1 первого экрана: без автопереносов внутри слов (аудит F6) — только мягкие
-   переносы, расставленные вручную; слово ломается лишь если не влезает целиком. */
 .site-content .ds-hero-h1 {
-  hyphens: manual;
-  overflow-wrap: break-word;
-  text-wrap: balance;
+  max-width: min(100%, 15em);
+  font-size: clamp(1.25rem, 6.5vw, 4rem);
 }
-@media (max-width: 480px) {
-  .site-content h1 {
-    font-size: clamp(1.625rem, 7.6vw, 2rem);
-  }
+@media (max-width: 767px) {
+  .site-content h1 { font-size: clamp(1.25rem, 6.5vw, 2.75rem) }
+  .site-content h2.text-h2 { font-size: min(7vw, 2.5rem) }
 }
+.site-content .privacy-heading { font-size: clamp(1rem, 5.95vw, 3rem) }
 .ds-container-wide {
   max-width: 1440px;
 }

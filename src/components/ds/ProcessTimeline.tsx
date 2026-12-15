@@ -22,14 +22,14 @@ export default function ProcessTimeline({ steps, compact = false }: ProcessTimel
   return (
     <div className={`grid gap-8 ${compact ? "sm:grid-cols-2" : COLS[steps.length] ?? "md:grid-cols-3"}`}>
       {steps.map((step, i) => (
-        <Reveal key={step.title} delay={i * 80}>
+        <Reveal key={step.title} delay={i * 80} className="@container">
           <div className="ds-nums flex items-center gap-3">
             <span className="text-caption font-semibold text-accent">
               {String(i + 1).padStart(2, "0")}
             </span>
             <span aria-hidden="true" className="h-px flex-1 bg-line" />
           </div>
-          <h3 className="mt-4 font-display text-h4 text-ink">{step.title}</h3>
+          <h3 className="mt-4 font-display text-[min(1.5rem,7.6cqi)] font-medium leading-snug text-ink">{step.title}</h3>
           <p className="mt-2 text-body-sm text-ink-secondary">{step.description}</p>
         </Reveal>
       ))}
