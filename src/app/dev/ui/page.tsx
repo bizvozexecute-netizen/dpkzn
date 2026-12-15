@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { getCarClassesForPricing, getService, getServiceMenuItems } from "@/lib/db/queries/services";
 import { getSettings } from "@/lib/db/queries/settings";
 import { getVisibleReviews, getBlogPosts } from "@/lib/db/queries/content";
@@ -57,6 +58,8 @@ const TYPE_SCALE = [
 ];
 
 export default function DevUIPage() {
+  if (process.env.NODE_ENV === "production") notFound();
+
   const settings = getSettings();
   const menuItems = getServiceMenuItems();
   const carClasses = getCarClassesForPricing();

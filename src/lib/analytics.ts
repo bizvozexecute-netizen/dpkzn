@@ -120,6 +120,7 @@ export const METRIKA_SCRIPT = `
 
     var loaded = false;
     var load = function () {
+      if (["localhost", "127.0.0.1", "[::1]"].includes(m.location.hostname)) return;
       if (loaded) return;
       loaded = true;
       for (var j = 0; j < e.scripts.length; j++) { if (e.scripts[j].src === r) { return; } }

@@ -20,16 +20,13 @@ export default function AlarmSeasonBar() {
     <section className="ds-container home-sec" aria-labelledby="season-alarm" data-gate-new="сезон сигнализаций: блок на главной ведёт на хаб">
       <div className="home-season home-frame">
         <div className="min-w-0">
-          <p className="home-mono">
-            <span className="home-brass">Сезон /</span> {s.label}
-          </p>
           <h2 id="season-alarm" className="home-season__title">
             Автозапуск и сигнализация к холодам
           </h2>
           <p className="mb-3 text-body-sm text-ink-secondary">{s.text}</p>
           <ul className="home-season__prices">
             <li>
-              Установка <b>от 15 000 ₽</b>
+              Установка <b>от 15 000 ₽</b>
             </li>
             <li>
               Гарантия на работу <b>2 года</b>

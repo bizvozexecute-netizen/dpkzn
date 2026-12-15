@@ -74,7 +74,7 @@ export default function HeroService({
         {!photoFirst && <Breadcrumbs items={crumbs ?? [{ label: h1 }]} className="mb-6" />}
 
         {!photoFirst && overline && <p className="mb-3 text-overline uppercase text-accent">{overline}</p>}
-        <h1 className="ds-hero-h1 max-w-[18ch] font-display text-h1 text-ink">{h1.replace(/автосигнализации/gi, word => word.slice(0, 4) + "\u00ad" + word.slice(4))}</h1>
+        <h1 className="ds-hero-h1 font-display text-h1 text-ink">{h1}</h1>
         {/* Полный контраст, не ink-secondary: на светлых постерах (диски, хром)
             серый лид пропадал в фото, а на странице-мосте антикора он и есть
             главное сообщение. Тень — страховка на самых ярких кадрах. */}
