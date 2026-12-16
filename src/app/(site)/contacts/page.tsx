@@ -1,3 +1,4 @@
+import Button from "@/components/ds/Button";
 import type { Metadata } from "next";
 import { HOURS } from "@/lib/constants";
 import { getSettings } from "@/lib/db/queries/settings";
@@ -38,19 +39,19 @@ export default function ContactsPage() {
 
   return (
     <>
-    <section className="pb-16 pt-28 md:pb-24 md:pt-40">
+    <section className="studio-page studio-contacts pb-16 pt-24 md:pb-24 md:pt-36">
       <div className="ds-container">
         <Breadcrumbs items={[{ label: "Контакты" }]} className="mb-6" />
         <h1 className="font-display text-h1 text-ink">Контакты</h1>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-14">
+        <div className="mt-6 grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-14">
           {/* Контакты крупно */}
           <div>
             <ContactLink
               kind="phone"
               place="service"
               href={`tel:+${phoneRaw}`}
-              className="ds-focus ds-nums block min-h-11 whitespace-nowrap rounded-sm font-display text-[1.625rem] leading-[1.1] text-ink min-[400px]:text-h2 transition-colors duration-150 hover:text-accent"
+              className="ds-focus ds-nums block min-h-11 whitespace-nowrap rounded-sm font-display text-[clamp(1.25rem,6.4vw,2rem)] leading-[1.2] text-ink transition-colors duration-150 hover:text-accent"
             >
               {phone}
             </ContactLink>
@@ -59,50 +60,13 @@ export default function ContactsPage() {
               Позвонить
             </p>
 
-            {/* Формы нет: primary ведёт в WhatsApp (ТЗ contacts). Тексты —
-                строки текущей страницы: «Записаться на визит» был заголовком
-                формы, «Написать в мессенджер» — подписью кнопки. */}
-            <p className="mt-9 text-overline uppercase text-ink-tertiary">Записаться на визит</p>
-            <div className="mt-3 flex flex-wrap gap-3">
-              <ContactLink
-              kind="whatsapp"
-              place="service"
-                href={whatsappUrl}
-                className="ds-focus inline-flex h-13 items-center gap-2.5 rounded-pill bg-ink px-7 text-body font-semibold text-bg transition-colors duration-250 hover:bg-accent-hover"
-              >
-                <MessageCircle size={20} />
-                WhatsApp
-              </ContactLink>
-              <ContactLink
-              kind="telegram"
-              place="service"
-                href={telegramUrl}
-                className="ds-focus inline-flex h-13 items-center gap-2.5 rounded-pill border border-line bg-surface px-6 text-body font-semibold text-ink transition-colors duration-150 hover:border-line-strong"
-              >
-                <Send size={20} className="text-telegram" />
-                Telegram
-              </ContactLink>
-              {maxUrl && (
-                <ContactLink
-              kind="max"
-              place="service"
-                  href={maxUrl}
-                  className="ds-focus inline-flex h-13 items-center gap-2.5 rounded-pill border border-line bg-surface px-6 text-body font-semibold text-ink transition-colors duration-150 hover:border-line-strong"
-                >
-                  <MessageCircle size={20} className="text-max" />
-                  Max
-                </ContactLink>
-              )}
-            </div>
-            <p className="mt-3 text-caption text-ink-secondary">Написать в мессенджер</p>
-            <p className="mt-3 text-body-sm text-ink">Работаем с организациями. Принимаем оплату любыми способами.</p>
-            <p className="mt-2 text-body-sm text-ink-secondary">Напишите в любое время — ответим в рабочее время.</p>
-
-            <dl className="mt-9 space-y-6 border-t border-line pt-7">
+            <dl className="mt-5 space-y-3">
               <div>
                 <dt className="text-overline uppercase text-ink-tertiary">Адрес</dt>
                 <dd className="mt-1 text-body-lg text-ink">{address}</dd>
-                <dd className="mt-0.5 text-caption text-ink-secondary">Казань</dd>
+                {!/казань/i.test(address) && (
+                  <dd className="mt-0.5 text-caption text-ink-secondary">Казань</dd>
+                )}
                 <dd className="mt-2">
                   {/* Маршрут — частый вопрос у карты: открывается в Яндекс Картах/навигаторе */}
                   <a
@@ -121,12 +85,50 @@ export default function ContactsPage() {
                 <dd className="mt-0.5 text-caption text-ink-secondary">Без выходных</dd>
               </div>
             </dl>
+            <Button className="mt-5" href="#photo-estimate">Расчёт по фото</Button>
+            <p className="mt-6 text-overline uppercase text-ink-secondary">Записаться на визит</p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <ContactLink
+              kind="whatsapp"
+              place="service"
+                href={whatsappUrl}
+                className="ds-focus inline-flex h-13 items-center gap-2.5 rounded-pill border border-line bg-surface px-4 text-body font-semibold text-ink transition-colors duration-250 hover:border-line-strong"
+              >
+                <MessageCircle size={20} />
+                WhatsApp
+              </ContactLink>
+              <ContactLink
+              kind="telegram"
+              place="service"
+                href={telegramUrl}
+                className="ds-focus inline-flex h-13 items-center gap-2.5 rounded-pill border border-line bg-surface px-4 text-body font-semibold text-ink transition-colors duration-150 hover:border-line-strong"
+              >
+                <Send size={20} className="text-telegram" />
+                Telegram
+              </ContactLink>
+              {maxUrl && (
+                <ContactLink
+              kind="max"
+              place="service"
+                  href={maxUrl}
+                  className="ds-focus inline-flex h-13 items-center gap-2.5 rounded-pill border border-line bg-surface px-4 text-body font-semibold text-ink transition-colors duration-150 hover:border-line-strong"
+                >
+                  <MessageCircle size={20} className="text-max" />
+                  Max
+                </ContactLink>
+              )}
+            </div>
+            <p className="mt-3 text-caption text-ink-secondary">Написать в мессенджер</p>
+            <p className="mt-3 text-body-sm text-ink">Работаем с организациями. Принимаем оплату любыми способами.</p>
+            <p className="mt-2 text-body-sm text-ink-secondary">Напишите в любое время — ответим в рабочее время.</p>
+
+
 
             <p
               className="mt-7 text-body-sm text-ink-secondary"
               data-gate-new="спокойная строка про такси (ТЗ contacts, без плашки)"
             >
-              Оплатим такси до студии при заказе от 15 000 ₽.
+              Оплатим такси до студии при заказе от 15 000 ₽.
             </p>
           </div>
 

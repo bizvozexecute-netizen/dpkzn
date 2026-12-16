@@ -173,7 +173,7 @@ export default function AnatomySection({ quizAnchor = "#quiz", carClasses = [], 
           </div>
           <a
             href={quizAnchor}
-            className="ds-focus inline-flex min-h-11 items-center rounded-pill border border-line-strong px-5 text-body-sm font-semibold text-ink hover:border-accent"
+            className="ds-focus inline-flex min-h-11 items-center rounded-pill border border-line-strong px-5 text-body-sm font-semibold text-ink hover:border-accent lg:shrink-0 lg:whitespace-nowrap"
           >
             Посчитать без выбора зон
           </a>

@@ -207,6 +207,42 @@
   .site-content h2.text-h2 { font-size: min(7vw, 2.5rem) }
 }
 .site-content .privacy-heading { font-size: clamp(1rem, 5.95vw, 3rem) }
+.site-content h1:not(.home-hero h1) { line-height: 1.18 }
+:is(.ds-fast-hero,.case-cover) .text-ink-secondary { color: var(--color-ink) }
+.site-content .case-cover h1 { font-size: clamp(1.125rem, 6vw, 4rem) }
+@media (max-width: 639px) {
+  .ds-fast-hero > .ds-container { padding-block: 5rem 2rem }
+  .ds-fast-hero .ds-hero-h1 + p { font-size: 1rem; line-height: 1.45; margin-top: .75rem }
+  .ds-fast-hero ul { margin-top: .875rem; row-gap: .25rem }
+}
+
+.ds-package { container-type: inline-size; overflow-wrap: anywhere }
+.ds-package .text-price {
+  font-size: min(var(--text-price), 11cqi);
+  white-space: nowrap;
+}
+.ds-package .text-h4 { font-size: min(var(--text-h4), 7cqi) }
+.ds-package button { max-width: 100%; white-space: normal; height: auto; min-height: 44px; padding-block: .625rem }
+.ds-price td { white-space: nowrap }
+.ds-price { overflow-x: auto }
+.ds-price th { overflow-wrap: anywhere }
+
+header:focus-within { translate: none }
+header, footer, #mobile-menu { overflow-wrap: anywhere }
+#service-menu a { min-height: 44px }
+html:has(#mobile-menu, dialog[open], [role=dialog][aria-modal=true]:not([inert] *)) { overflow: hidden }
+body:has(#mobile-menu, #service-menu, [role=dialog]:not([inert] *)) [data-floating] { visibility: hidden }
+@media (max-width: 359px) {
+  [data-floating] > div:first-child { padding-inline: 8px; gap: 4px }
+  [data-floating] > div:first-child > :first-child { padding-inline: 4px; white-space: normal; line-height: 1.2 }
+}
+@media (max-width: 1023px) {
+  [role=dialog] :is(input, select, textarea) { font-size: max(16px, 1rem) }
+}
+body :is(a, button, summary, select, textarea, input):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
 .ds-container-wide {
   max-width: 1440px;
 }
@@ -639,7 +675,7 @@ main { counter-reset: ds-sec; }
     row-gap: 0.5rem;
   }
   .ds-price:not(.ds-elements) th[scope="row"] {
-    flex: 1 1 0%;
+    flex: 1 1 15rem;
     width: auto;
   }
   .ds-price:not(.ds-elements) tbody td[data-cls] {

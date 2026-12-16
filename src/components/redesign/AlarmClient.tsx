@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import LeadForm, { type LeadFormProps } from "@/components/ds/LeadForm";
+import { QUIZ_PRESET_EVENT, type QuizPresetDetail } from "@/lib/redesign/events";
 import { MessageCircle, Phone, Send } from "@/components/ds/icons";
 import { goals, reachGoal } from "@/lib/analytics";
 import { useContacts } from "@/components/ds/ContactLink";
@@ -78,4 +80,24 @@ export function FormViewGoal({ source, children }: { source: string; children: R
     return () => io.disconnect();
   }, [source]);
   return <div ref={ref}>{children}</div>;
+}
+
+export function AlarmForm(props: LeadFormProps) {
+  const [selected, setSelected] = useState("");
+  useEffect(() => {
+    function choose(event: Event) {
+      const name = (event as CustomEvent<QuizPresetDetail>).detail?.packageName;
+      if (!name) return;
+      setSelected(name);
+      document.getElementById("alarm-form")?.scrollIntoView();
+    }
+    window.addEventListener(QUIZ_PRESET_EVENT, choose);
+    return () => window.removeEventListener(QUIZ_PRESET_EVENT, choose);
+  }, []);
+  return <>
+    {selected && <p className="mb-4 text-body" aria-live="polite">
+      {selected} <button type="button" className="min-h-11 text-accent underline" onClick={() => setSelected("")}>Снять выбор</button>
+    </p>}
+    <LeadForm {...props} extra={selected ? { services: [selected] } : undefined} />
+  </>;
 }

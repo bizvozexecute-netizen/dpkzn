@@ -1,3 +1,4 @@
+import StudioActions from "@/components/ds/StudioActions";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getSettings, getStats } from "@/lib/db/queries/settings";
@@ -71,7 +72,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Хедер: H1 и манифест — тексты текущей страницы 1:1 */}
-      <section className="pb-4 pt-28 md:pt-40">
+      <section className="studio-page pb-4 pt-24 md:pt-36">
         <div className="ds-container">
           <Breadcrumbs items={[{ label: "О студии" }]} className="mb-6" />
           <h1 className="max-w-[20ch] font-display text-h1 text-ink">О студии Detailing Place</h1>
@@ -80,6 +81,7 @@ export default function AboutPage() {
             Каждый проект — это ответственность перед клиентом и репутацией.»
           </blockquote>
           <p className="mt-3 text-body-sm text-ink-tertiary">— Команда Detailing Place</p>
+          <StudioActions />
         </div>
       </section>
 
@@ -91,8 +93,12 @@ export default function AboutPage() {
               const parsed = splitValue(stat.value);
               return (
                 <li key={stat.label}>
-                  <p className="ds-nums font-display text-stat text-ink">
-                    {parsed ? <CountUp value={parsed.number} suffix={parsed.suffix} /> : stat.value}
+                  <p className="ds-nums font-display text-[clamp(22px,6vw,48px)] text-ink">
+                    {parsed ? <CountUp value={parsed.number} suffix={parsed.suffix} /> : (
+                      <span className={/^с\s+\d{4}\s+года$/i.test(stat.value)
+                        ? "text-[clamp(16px,4.6vw,26px)] md:text-[clamp(18px,2.4vw,36px)] md:whitespace-nowrap"
+                        : undefined}>{stat.value}</span>
+                    )}
                   </p>
                   <p className="mt-1 max-w-[18ch] text-caption text-ink-secondary">{stat.label}</p>
                 </li>

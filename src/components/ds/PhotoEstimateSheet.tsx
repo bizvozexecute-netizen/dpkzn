@@ -68,11 +68,24 @@ export default function PhotoEstimateSheet({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    dialogRef.current?.focus({ preventScroll: true });
+    const sheet = dialogRef.current;
+    sheet?.focus({ preventScroll: true });
+    const viewport = window.visualViewport;
+    function fitViewport() {
+      if (!sheet || !viewport || viewport.scale !== 1) return;
+      sheet.style.maxHeight = Math.floor(viewport.height * (innerWidth >= 1024 ? .85 : .9)) + "px";
+      sheet.style.bottom = innerWidth >= 1024 ? "" : Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + "px";
+      if (document.activeElement !== sheet && sheet.contains(document.activeElement)) {
+        document.activeElement?.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+    }
+    fitViewport();
+    viewport?.addEventListener("resize", fitViewport);
+    viewport?.addEventListener("scroll", fitViewport);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "Tab") {
-        const items = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),input:not(:disabled),[tabindex="0"]') || []).filter(el => el.getClientRects().length);
+        const items = Array.from(sheet?.querySelectorAll<HTMLElement>('a[href],button,input,select,textarea,summary,[tabindex]') || []).filter(el => el.tabIndex >= 0 && !el.matches(":disabled") && el.checkVisibility());
         const first = items[0], last = items[items.length - 1];
         if (!first) { e.preventDefault(); return; }
         if (e.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
@@ -85,6 +98,8 @@ export default function PhotoEstimateSheet({
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
+      viewport?.removeEventListener("resize", fitViewport);
+      viewport?.removeEventListener("scroll", fitViewport);
       previousFocus?.focus({ preventScroll: true });
       window.removeEventListener("keydown", onKey);
     };
@@ -258,7 +273,7 @@ export default function PhotoEstimateSheet({
                 <button
                   type="button"
                   onClick={() => setCarOpen(true)}
-                  className="ds-focus text-body-sm text-ink-secondary underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-ink"
+                  className="ds-focus min-h-11 text-body-sm text-ink-secondary underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-ink"
                 >
                   Указать автомобиль — посчитаем точнее
                 </button>

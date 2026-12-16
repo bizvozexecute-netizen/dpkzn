@@ -36,7 +36,7 @@ export default function BlogPage() {
   const categories = getBlogCategories();
 
   return (
-    <section className="pb-16 pt-28 md:pb-24 md:pt-40">
+    <section className="studio-page pb-16 pt-28 md:pb-24 md:pt-40">
       <div className="ds-container">
         <Breadcrumbs items={[{ label: "Блог" }]} className="mb-6" />
         <h1 className="font-display text-h1 text-ink">Блог</h1>

@@ -21,16 +21,13 @@ export default function Faq({ items, className }: FaqProps) {
       {items.map((item, i) => (
         <details key={item.question} open={i === 0} className="group">
           <summary className="ds-focus flex cursor-pointer list-none items-center gap-4 py-5 text-body font-medium text-ink marker:hidden">
-            <span className="ds-nums flex-shrink-0 text-caption text-ink-secondary">
-              {String(i + 1).padStart(2, "0")}
-            </span>
             <span className="flex-1">{item.question}</span>
             <ChevronDown
               size={20}
               className="flex-shrink-0 text-ink-tertiary transition-transform duration-250 group-open:rotate-180"
             />
           </summary>
-          <div className="pb-5 pl-9 text-body-sm text-ink-secondary">{item.answer}</div>
+          <div className="pb-5 pr-8 text-body-sm text-ink-secondary">{item.answer}</div>
         </details>
       ))}
     </div>

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import platePaths from "./scripts/plate-paths.json";
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -46,11 +47,14 @@ const nextConfig: NextConfig = {
     };
     // statusCode 301, а не permanent:true (=308): ТЗ портфолио требует 301,
     // и классический код Яндекс склеивает без сюрпризов.
-    return Object.entries(dupes).map(([from, to]) => ({
+    const photoRedirects = Object.entries(platePaths).map(([source, destination]) => ({
+      source, destination, statusCode: 308,
+    }));
+    return photoRedirects.concat(Object.entries(dupes).map(([from, to]) => ({
       source: `/portfolio/${from}`,
       destination: `/portfolio/${to}`,
       statusCode: 301,
-    }));
+    })));
   },
   async headers() {
     return [
