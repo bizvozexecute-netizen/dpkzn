@@ -93,6 +93,11 @@ export default function LeadForm({
   const [car, setCar] = useState<{ classLabel: string; brand?: string } | null>(null);
   const [carOpen, setCarOpen] = useState(variant === "expanded");
   const canPickCar = Boolean(carClasses?.length);
+  // В этих блоках панель может вернуться поверх кнопки между blur и mouseup.
+  const inlineCta =
+    source === "before-quiz" ||
+    source === "hero:service" ||
+    (source === "page-bottom" && variant === "expanded");
 
   const lead = useLeadSubmit({
     source,
@@ -132,6 +137,7 @@ export default function LeadForm({
   return (
     <form
       noValidate
+      data-inline-cta={inlineCta ? "" : undefined}
       data-gate-new={gateNote}
       className={cn("ds-lead-form relative", className)}
       onSubmit={(e) => {
@@ -201,7 +207,7 @@ export default function LeadForm({
           <button
             type="button"
             onClick={() => setCarOpen(true)}
-            className="ds-focus text-body-sm text-ink-secondary underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-ink"
+            className="ds-focus min-h-11 text-body-sm text-ink-secondary underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-ink"
           >
             Указать автомобиль — посчитаем точнее
           </button>

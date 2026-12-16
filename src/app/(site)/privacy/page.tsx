@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <section className="pb-16 pt-28 md:pb-24 md:pt-40">
+    <section className="pb-16 pt-24 md:pb-24 md:pt-36">
       <div className="ds-container">
-        <div className="mx-auto max-w-[720px]">
+        <div className="max-w-[720px]">
         <Breadcrumbs items={[{ label: "Политика конфиденциальности" }]} className="mb-6" />
-        <h1 className="privacy-heading font-display text-h2 text-ink">
+        <h1 className="privacy-heading font-bold tracking-tight font-display text-h2 text-ink">
           Политика конфиденциальности
         </h1>
 

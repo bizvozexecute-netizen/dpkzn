@@ -94,7 +94,7 @@ export default function Footer({
   return (
     <footer className="border-t border-line bg-bg">
       <div className="ds-container ds-section-sm">
-        <div className="grid gap-10 md:grid-cols-4 md:gap-8">
+        <div className="grid gap-10 lg:grid-cols-4 md:gap-8">
           {/* Лого + мессенджеры */}
           <div>
             <Image src="/images/logo-header-v1.webp" alt="Detailing Place" width={176} height={109} unoptimized className="h-10 w-auto" />
@@ -127,7 +127,7 @@ export default function Footer({
           </div>
 
           {/* Услуги — все 19 */}
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <p className="mb-4 hidden text-overline uppercase text-ink-secondary md:block">Услуги</p>
             <div className="hidden md:block">{serviceLinks}</div>
             <MobileAccordion title="Услуги">{serviceLinks}</MobileAccordion>

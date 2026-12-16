@@ -31,7 +31,7 @@ export function PriceClassSelector({
   const [active, setActive] = useState(0);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <p className="mb-3 text-body-sm font-semibold text-ink">Выберите класс автомобиля</p>
       {/* Переносом, а не прокруткой вбок: «4 класс» и «5 класс» обрезались
           краем экрана на 320–375 px и выглядели как отсутствующие */}
@@ -44,6 +44,7 @@ export function PriceClassSelector({
               aria-pressed={i === active}
               onClick={(e) => {
                 setActive(i);
+                setOnPrice(e.currentTarget, "data-chosen-class", cc.label);
                 setOnPrice(e.currentTarget, "data-active-class", String(i));
               }}
               className="ds-chip ds-focus flex-shrink-0"
@@ -87,7 +88,10 @@ export function AddToQuizButton({ packageName, fullWidth }: { packageName: strin
       size="sm"
       fullWidth={fullWidth}
       className={fullWidth ? "mt-6" : "mt-4"}
-      onClick={() => sendQuizPreset({ packageName })}
+      onClick={(event) => {
+        const active = event.currentTarget.closest<HTMLElement>("[data-price-root]")?.dataset.chosenClass;
+        sendQuizPreset({ packageName, carClass: active });
+      }}
     >
       В расчёт
     </Button>

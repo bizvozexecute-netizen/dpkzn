@@ -48,11 +48,17 @@ export default function MapEmbed({ lat, lng, address }: MapEmbedProps) {
           src={`https://static-maps.yandex.ru/1.x/?ll=${lng},${lat}&z=15&l=map&size=650,450&pt=${lng},${lat},pm2ywm`}
           alt=""
           loading="lazy"
+          ref={image => {
+            if (image?.complete && !image.naturalWidth) setImgOk(false);
+          }}
           onError={() => setImgOk(false)}
           className="absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity duration-250 group-hover:opacity-100"
         />
       )}
-      <span className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-3 border-t border-line bg-[rgba(10,10,12,0.82)] p-4 backdrop-blur-[8px]">
+      <span className={imgOk
+        ? "absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-3 border-t border-line bg-[rgba(10,10,12,0.82)] p-4 backdrop-blur-[8px]"
+        : "ds-scene flex h-full flex-col items-center justify-center gap-4 p-4 text-center"}>
+        {!imgOk && <span className="text-body text-ink-secondary">Предпросмотр карты недоступен</span>}
         <span className="text-body-sm text-ink">{address}</span>
         <span className="inline-flex h-11 items-center rounded-pill bg-ink px-5 text-body-sm font-semibold text-bg">
           Показать карту

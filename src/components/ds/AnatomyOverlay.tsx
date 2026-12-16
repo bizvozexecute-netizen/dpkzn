@@ -31,6 +31,7 @@ export default function AnatomyOverlay({ selected, onToggle }: AnatomyOverlayPro
   const [indexMap, setIndexMap] = useState<AnatomyIndexMap | null>(null);
   const [failed, setFailed] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const modal = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (!open || data) return;
@@ -47,24 +48,19 @@ export default function AnatomyOverlay({ selected, onToggle }: AnatomyOverlayPro
 
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = "hidden";
+    const dialog = modal.current;
+    dialog?.showModal();
     closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => dialog?.close();
   }, [open]);
 
   const dialog = (
-    <div
-          role="dialog"
+    <dialog
+          ref={modal}
+          onCancel={() => setOpen(false)}
           aria-modal="true"
           aria-label="Анатомия детейлинга: выбор зон на автомобиле"
-          className="fixed inset-0 z-80 flex items-center justify-center bg-[rgba(10,10,12,0.8)] p-4 backdrop-blur-[16px]"
+          className="fixed inset-0 h-dvh max-h-none w-full max-w-none items-center justify-center bg-[rgba(10,10,12,0.8)] p-4 text-ink backdrop-blur-[16px] open:flex"
           onClick={(e) => {
             if (e.target === e.currentTarget) setOpen(false);
           }}
@@ -103,7 +99,7 @@ export default function AnatomyOverlay({ selected, onToggle }: AnatomyOverlayPro
               </Button>
             </div>
       </div>
-    </div>
+    </dialog>
   );
 
   return (

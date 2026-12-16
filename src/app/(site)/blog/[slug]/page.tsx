@@ -1,3 +1,4 @@
+import StudioActions from "@/components/ds/StudioActions";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -98,6 +99,9 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   // Оглавление — только при 4+ H2 (ТЗ блога §2); якоря добавляются в готовый HTML
   const { html, toc } = withAnchors(post.content ?? "");
+  // Insert the action between complete sections, preserving the original anchors.
+  const headings = [...html.matchAll(/<h2\b/gi)];
+  const split = headings[1]?.index ?? html.length;
   const showToc = toc.length >= 4;
   const minutes = readingMinutes(post.content ?? post.excerpt);
 
@@ -149,9 +153,9 @@ export default async function BlogPostPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
-      <article className="pb-8 pt-28 md:pt-40">
+      <article className="studio-article pb-8 pt-24 md:pt-36">
         <div className="ds-container">
-          <div className="mx-auto max-w-[720px]">
+          <div className="article-heading">
             <Breadcrumbs
               items={[
                 { label: "Блог", href: "/blog" },
@@ -175,7 +179,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   src={post.image}
                   alt={post.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 720px"
+                  sizes="(max-width: 1280px) 100vw, 1184px"
                   className="object-cover"
                   priority
                   fetchPriority="high"
@@ -204,9 +208,13 @@ export default async function BlogPostPage({ params }: PageProps) {
 
             <div className="mt-8 xl:mt-10">
               {html ? (
-                <SeoProse html={html} />
+                <>
+                  <SeoProse html={html.slice(0, split)} />
+                  <StudioActions />
+                  {split < html.length && <SeoProse className="mt-10" html={html.slice(split)} />}
+                </>
               ) : (
-                <SeoProse html={`<p>${post.excerpt}</p><p>Полное содержание статьи скоро появится. Подпишитесь на обновления в нашем Telegram.</p>`} />
+                <p className="text-body text-ink-secondary">{post.excerpt}</p>
               )}
             </div>
           </div>

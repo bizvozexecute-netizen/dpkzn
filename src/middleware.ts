@@ -1,9 +1,18 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { COOKIE_NAME, verifySessionJwt } from "@/lib/admin-session";
+import platePaths from "../scripts/plate-paths.json";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Next excludes /_next from config redirects. Bypass stale optimizer entries
+  // only for retired URLs, including bookmarks with old widths.
+  if (pathname === "/_next/image") {
+    const source = request.nextUrl.searchParams.get("url");
+    const target = Object.entries(platePaths).find(([old]) => old === source)?.[1];
+    return target ? NextResponse.redirect(new URL(target, request.url), 308) : NextResponse.next();
+  }
 
   // Skip login page and auth API (must be accessible without token)
   if (pathname === "/admin/login" || pathname === "/api/admin/auth") {
@@ -30,5 +39,8 @@ function handleUnauthorized(request: NextRequest, pathname: string) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*"],
+  matcher: [
+    "/admin/:path*", "/api/admin/:path*",
+    { source: "/_next/image", has: [{ type: "query", key: "url", value: "/images/(?:portfolio|works|blog)/(?!.*-masked\\.webp$).*\\.webp" }] },
+  ],
 };

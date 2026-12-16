@@ -27,7 +27,7 @@ export default function ServiceCard({ href, title, priceFrom, tagline, cta, imag
     <Link
       href={href}
       className={cn(
-        "ds-focus ds-card-glow group flex flex-col rounded-lg border border-line bg-surface p-4 md:p-6",
+        "ds-focus ds-card-glow group flex min-w-0 flex-col rounded-lg border border-line bg-surface p-4 md:p-6 [container-type:inline-size]",
         "transition-[transform,border-color,box-shadow] duration-400 ease-out",
         "md:hover:scale-[1.03] md:hover:border-line-strong md:hover:shadow-card-hover",
         "active:scale-100",
@@ -48,7 +48,7 @@ export default function ServiceCard({ href, title, priceFrom, tagline, cta, imag
         </div>
       )}
 
-      <h3 className="font-display text-h4 text-ink">{title}</h3>
+      <h3 className="font-display text-[min(6.6cqi,1.375rem)] leading-[1.35] text-ink">{title}</h3>
       {tagline && <p className="mt-2 text-body-sm text-ink-secondary">{tagline}</p>}
 
       <div className="mt-auto flex items-end justify-between gap-3 pt-4">

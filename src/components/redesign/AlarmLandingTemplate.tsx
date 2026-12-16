@@ -5,12 +5,10 @@ import { getServiceCopy } from "@/lib/db/queries/service-copy";
 import PriceTable from "@/components/ds/PriceTable";
 import ProcessTimeline from "@/components/ds/ProcessTimeline";
 import Faq from "@/components/ds/Faq";
-import LeadForm from "@/components/ds/LeadForm";
 import CrossSell from "@/components/ds/CrossSell";
 import CaseCard from "@/components/ds/CaseCard";
-import Button from "@/components/ds/Button";
 import { Check } from "@/components/ds/icons";
-import { FormViewGoal, QuickChannels } from "./AlarmClient";
+import { AlarmForm, FormViewGoal, QuickChannels } from "./AlarmClient";
 import type { AlarmLanding } from "@/lib/db/queries/alarm";
 import type { CarClass, PortfolioItem, ServiceData } from "@/lib/types";
 
@@ -53,7 +51,6 @@ export default function AlarmLandingTemplate({
   cases,
   crossSell,
   carClasses,
-  poster,
   contacts,
 }: AlarmLandingTemplateProps) {
   const source = `alarm:${landing.slug}`;
@@ -65,30 +62,21 @@ export default function AlarmLandingTemplate({
   return (
     <>
       <HeroService
-        overline={landing.overline}
+        slug={hub.slug}
+        closeUp={landing.slug === "starline"}
         h1={landing.h1}
         lead={landing.lead}
-        usp={landing.offerPoints}
-        poster={poster}
-        videoBase={null}
-        worksHref={`#${ALARM_FORM_ID}`}
-        carClasses={carClasses}
-        messengers={messengers}
+        price={hub.packages[0]?.classPrices[0]}
+        conditions="Гарантия на работу 2 года"
         crumbs={[{ label: hubLabel, href: hub.url }, { label: landing.navLabel }]}
-        leadSlot={
-          <div className="mt-6 max-w-[560px] space-y-3">
-            <Button href={`#${ALARM_FORM_ID}`} className="w-full sm:w-auto">
-              {landing.submitLabel || "Узнать цену"}
-            </Button>
-            <QuickChannels source={source} {...contacts} />
-          </div>
-        }
+        target={`#${ALARM_FORM_ID}`}
+        action={landing.submitLabel || "Узнать цену"}
       />
 
       {hub.usp.length > 0 && (
         <section aria-label="Почему мы" className="border-b border-line">
           <ul className="ds-container flex flex-col gap-3 py-6 md:flex-row md:flex-wrap md:gap-8">
-            {hub.usp.map((u) => (
+            {[...new Set([...landing.offerPoints, ...hub.usp])].map((u) => (
               <li key={u} className="flex items-center gap-2 text-body-sm text-ink">
                 <Check size={16} className="flex-shrink-0 text-accent" />
                 {u}
@@ -167,6 +155,7 @@ export default function AlarmLandingTemplate({
         <div className="ds-container">
           <div
             id={ALARM_FORM_ID}
+            data-inline-cta=""
             className="grid scroll-mt-20 gap-6 rounded-xl border border-line bg-elevated p-5 md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-10"
           >
             <div>
@@ -175,7 +164,7 @@ export default function AlarmLandingTemplate({
               <QuickChannels source={source} {...contacts} className="mt-6" />
             </div>
             <FormViewGoal source={source}>
-              <LeadForm
+              <AlarmForm
                 source={source}
                 gateNote="Посадочная сигнализаций: единственная форма страницы (сезон 2026)"
                 variant="expanded"

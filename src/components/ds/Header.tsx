@@ -56,6 +56,7 @@ export default function Header({
   const [openGroup, setOpenGroup] = useState<string | null>(null);
 
   const lastY = useRef(0);
+  const trigger = useRef<HTMLButtonElement>(null);
   const intent = useRef<number | undefined>(undefined);
   const anyMenuOpen = megaOpen || mobileOpen;
 
@@ -78,23 +79,32 @@ export default function Header({
     };
   }, []);
 
-  // Блокируем прокрутку под полноэкранной панелью, иначе фон уезжает под пальцем.
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (!mobileOpen) return;
+    const background = document.querySelectorAll<HTMLElement>("main, footer, [data-floating]");
+    const enabled = Array.from(background).filter(el => !el.inert);
+    enabled.forEach(el => { el.inert = true; });
+    const desktop = matchMedia("(min-width: 64rem)");
+    const dismiss = () => setMobileOpen(false);
+    desktop.addEventListener("change", dismiss);
     return () => {
-      document.body.style.overflow = "";
+      desktop.removeEventListener("change", dismiss);
+      enabled.forEach(el => { el.inert = false; });
     };
   }, [mobileOpen]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      window.clearTimeout(intent.current);
+      if (megaOpen) trigger.current?.focus({ preventScroll: true });
+      if (mobileOpen) document.querySelector<HTMLButtonElement>("[aria-controls=mobile-menu]")?.focus({ preventScroll: true });
       setMegaOpen(false);
       setMobileOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [megaOpen, mobileOpen]);
 
   const openMega = useCallback(() => {
     window.clearTimeout(intent.current);
@@ -108,6 +118,15 @@ export default function Header({
     window.clearTimeout(intent.current);
     setMegaOpen(false);
   }, []);
+
+  useEffect(() => {
+    const desktop = matchMedia("(min-width: 64rem)");
+    desktop.addEventListener("change", closeMega);
+    return () => {
+      desktop.removeEventListener("change", closeMega);
+      window.clearTimeout(intent.current);
+    };
+  }, [closeMega]);
 
   // Переход закрывает меню: панель, пережившая навигацию, выглядит как баг.
   // Вешаем на ссылки, а не на эффект от pathname — setState в теле эффекта
@@ -129,7 +148,12 @@ export default function Header({
           : "border-b border-transparent bg-transparent",
         hidden && !anyMenuOpen && "-translate-y-full",
       )}
-      onMouseLeave={closeMega}
+      onMouseLeave={(event) => {
+        if (!event.currentTarget.querySelector(":focus-visible")) closeMega();
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMega();
+      }}
     >
       <div className="ds-container flex h-15 items-center justify-between md:h-18">
         <Link
@@ -161,8 +185,12 @@ export default function Header({
                 megaOpen ? "text-accent" : "text-ink hover:text-accent",
               )}
               aria-expanded={megaOpen}
-              aria-haspopup="true"
-              onClick={() => setMegaOpen((v) => !v)}
+              ref={trigger}
+              aria-controls={megaOpen ? "service-menu" : undefined}
+              onClick={() => {
+                window.clearTimeout(intent.current);
+                setMegaOpen((v) => !v);
+              }}
             >
               Услуги
               <ChevronDown size={16} className={cn("transition-transform duration-250", megaOpen && "rotate-180")} />
@@ -193,7 +221,7 @@ export default function Header({
             {phone}
           </a>
           {/* Контурная: primary в шапке спорил бы с CTA hero на одном экране */}
-          <Button href={quizHref} variant="secondary" size="sm" className="px-6">
+          <Button href={pathname === "/" ? quizHref : "#photo-estimate"} variant="secondary" size="sm" className="px-6">
             Расчёт
           </Button>
         </div>
@@ -212,6 +240,7 @@ export default function Header({
             className="ds-focus flex h-11 w-11 items-center justify-center rounded-pill border border-line text-ink"
             aria-label={mobileOpen ? "Закрыть меню" : "Открыть меню"}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
             onClick={() => {
               setMobileOpen((v) => !v);
               if (!mobileOpen) reachGoal(goals.MENU_OPEN);
@@ -224,8 +253,9 @@ export default function Header({
 
       {/* ── Мегаменю: все 19 услуг ── */}
       {megaOpen && <div
+        id="service-menu"
         className={cn(
-          "absolute inset-x-0 top-full hidden border-b border-line bg-elevated transition-[opacity,transform] duration-250 ease-out lg:block",
+          "absolute inset-x-0 top-full hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-b border-line bg-elevated lg:block",
           megaOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0",
         )}
         inert={!megaOpen}
@@ -278,11 +308,12 @@ export default function Header({
 
       {/* ── Мобильная панель ── */}
       {mobileOpen && <div
+        id="mobile-menu"
         className={cn(
           // Вне <header>: у шапки при открытом меню включается backdrop-filter, а он
           // делает шапку контейнером для position: fixed — панель получала
           // top/bottom относительно 60px шапки и схлопывалась в ноль
-          "fixed inset-x-0 top-15 bottom-0 z-40 overflow-y-auto bg-bg transition-[opacity,transform] duration-250 ease-out lg:hidden",
+          "fixed inset-x-0 top-15 bottom-0 z-40 overflow-y-auto overscroll-contain bg-bg md:top-18 lg:hidden",
           "translate-x-0 opacity-100",
         )}
       >
@@ -361,11 +392,11 @@ export default function Header({
           <div className="mt-auto pt-8">
             <a
               {...contact.phone}
-              className="ds-focus ds-nums inline-flex min-h-11 items-center rounded-sm text-price font-semibold text-ink"
+              className="ds-focus ds-nums inline-flex min-h-11 items-center rounded-sm text-[clamp(1.25rem,6.6vw,2rem)] font-semibold text-ink"
             >
               {phone}
             </a>
-            <div className="mt-4 grid grid-cols-3 gap-2">
+            <div className="mt-4 grid gap-2 pb-[env(safe-area-inset-bottom)] sm:grid-cols-3">
               <Button
                 {...contact.whatsapp}
                 variant="messenger"

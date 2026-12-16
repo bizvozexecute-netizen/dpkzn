@@ -1,3 +1,4 @@
+import StudioActions from "@/components/ds/StudioActions";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -85,7 +86,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
           )}
         </>
       ) : (
-        <section className="pt-28 md:pt-40">
+        <section className="studio-page pt-24 md:pt-36">
           <div className="ds-container">
             <Breadcrumbs
               items={[{ label: "Портфолио", href: "/portfolio" }, { label: item.car }]}
@@ -108,6 +109,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
               </div>
             )}
 
+            <StudioActions />
             <GalleryLightbox images={item.gallery} alt={`${item.car} — ${item.serviceName ?? "детейлинг"}`} />
           </div>
         </section>
@@ -115,7 +117,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
 
       {/* Соседние кейсы */}
       <div className="ds-container">
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-6">
+        <div data-work-nav="" className="mt-12 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-6 pb-8 md:pb-12">
           {nav.prev ? (
             <Link
               href={`/portfolio/${nav.prev.slug}`}
