@@ -1,0 +1,43 @@
+# DPK-44: адреса вне sitemap, проверяемые явно (вне ссылок с сайта)
+# Удалённые/выключенные услуги и ссылки из кода
+/antikor
+/himchistka
+/ppf
+/keramika
+# Дубли кейсов портфолио → 301 (next.config.ts)
+/portfolio/polirovka-work-1
+/portfolio/polirovka-work-2
+/portfolio/polirovka-work-3
+/portfolio/polirovka-work-4
+/portfolio/polirovka-work-5
+/portfolio/polirovka-work-6
+# Фильтры и пагинация списков
+/portfolio?filter=PPF
+/blog?filter=PPF
+/blog?page=2
+/portfolio?page=2
+# Хвостовой слэш, регистр, служебные варианты
+/polirovka/
+/blog/
+/Polirovka
+/index.html
+/?utm_source=yandex&utm_medium=cpc
+# 404
+/nesushchestvuyushchaya-stranica-dpk44
+/blog/nesushchestvuyushchaya-statya-dpk44
+/portfolio/nesushchestvuyushchaya-rabota-dpk44
+/ustanovka-signalizacii/nesushchestvuyushchij-variant-dpk44
+# Служебные публичные адреса
+/robots.txt
+/sitemap.xml
+/yml
+/opengraph-image
+/favicon.ico
+/icon.svg
+/dev/ui
+/admin
+/admin/login
+/api/submit
+/api/submit/test
+/api/visits
+/api/contact-click

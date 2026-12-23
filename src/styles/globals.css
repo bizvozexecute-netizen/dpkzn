@@ -5,6 +5,7 @@
    (--color-bg, --font-display, --shadow-card, --font-sans) удалены ниже, ими
    владеет tokens.css. */
 @import "./tokens.css";
+@import "./studio.css";
 
 /* ===== THEME TOKENS ===== */
 @theme inline {
@@ -88,25 +89,16 @@
   }
 }
 
-/* Нижние секции: content-visibility снят (25.11), но его paint-containment
-   обрезал вылет содержимого за правый край. Возвращаем только обрезку по
-   горизонтали: без неё размер документа на мобильных 989 px вместо 375
-   (скрыто overflow у body, но это лишний риск горизонтального сдвига). */
-.ds-defer-layout {
-  overflow-x: clip;
-}
-
 /* ===== BASE ===== */
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  scroll-padding-block: 5rem;
 }
 
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
-  overflow-x: hidden;
   width: 100%;
   position: relative;
 }
@@ -152,8 +144,7 @@ body::after {
   }
   .ds-fast-hero h1 { line-height: 1.1; }
   /* Нижние секции на мобильных не считаются до прокрутки: меньше стилей и
-     раскладки в первом кадре (TBT и LCP). Как в main; overflow-x: clip выше
-     остаётся, вылет за правый край по-прежнему обрезан. */
+     раскладки в первом кадре (TBT и LCP). */
   .ds-defer-layout {
     content-visibility: auto;
     contain-intrinsic-block-size: auto var(--section-height, 650px);
@@ -558,64 +549,10 @@ input, select, textarea {
   .site-content { --font-unbounded: system-ui }
   .site-content h1 { font-family: var(--mobile-heading) }
 }
-/* The studio photograph and the caption panel form one diagonal cut. */
-[data-compact-hero] {
-  --studio-paper: #eeeae0;
-}
-[data-compact-hero] > .ds-container {
-  isolation: isolate;
-}
-[data-compact-hero] h1 {
-  letter-spacing: -.025em;
-  font-weight: 600;
-  text-wrap: balance;
-}
 :root:has(main.site-content) .ds-btn-primary:not(:disabled) {
   background-color: var(--studio-yellow);
   color: #181713;
 }
-.studio-frame-label {
-  position: absolute;
-  z-index: 1;
-  right: max(6vw, 24px);
-  bottom: 3rem;
-  padding: .35rem .65rem;
-  border-left: 3px solid var(--studio-yellow);
-  background: #121212;
-  color: white;
-  font-family: inherit;
-  font-size: .8125rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: normal;
-}
-@media (min-width: 768px) {
-  [data-compact-hero] > .ds-hero-scrim {
-    background: linear-gradient(103deg, #111519 0%, #111519 46%, rgb(17 21 25 / .91) 46.1%, transparent 60%);
-  }
-}
-@media (max-width: 767px) {
-  /* Первый экран на мобильном — в тёмной гамме сайта (как на 1440 px):
-     светлая «бумажная» подложка ломала стиль и контраст жёлтой цены. */
-  [data-compact-hero] {
-    background: #101419;
-  }
-  [data-compact-hero] img, [data-compact-hero] video {
-    height: 15rem;
-  }
-  [data-compact-hero] > .ds-hero-scrim {
-    background: linear-gradient(173deg, transparent calc(13.7rem - 2px), var(--studio-yellow) calc(13.7rem - 1px), var(--studio-yellow) 13.95rem, #101419 calc(13.95rem + 1px));
-  }
-  [data-compact-hero] > .studio-frame-label {
-    top: 8.75rem;
-    bottom: auto;
-    right: 1.25rem;
-  }
-  [data-compact-hero] > .ds-container {
-    padding-top: 15rem;
-  }
-}
-
 .ds-lead-form { container-type: inline-size; }
 @container (max-width: 24rem) {
   .ds-lead-fields { flex-direction: column; }

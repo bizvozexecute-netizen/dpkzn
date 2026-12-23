@@ -42,6 +42,10 @@
   .home-hero__ctas button { padding-inline:6px; flex:1; font-size:clamp(12px,4.3cqi,16px) }
   .home-hero__ctas a { width:44px; height:44px }
 }
+@container (max-width:310px) {
+  .home-hero__ctas { gap:4px }
+  .home-hero__ctas button { font-size:11px; letter-spacing:-.02em; padding-inline:10px }
+}
 .home-hero__scene { position:relative; isolation:isolate; min-width:0 }
 .home-hero__scene::before {
   content:""; position:absolute; inset:-12% -15%; z-index:-1;

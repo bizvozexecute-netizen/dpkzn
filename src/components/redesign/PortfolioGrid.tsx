@@ -79,7 +79,7 @@ export default function PortfolioGrid({ items, allTags, wideSlugs }: PortfolioGr
             serviceName={item.serviceName}
             tags={item.tags}
             image={item.image}
-            wide={active === ALL && wideSlugs.includes(item.slug)}
+            wide={i === 0 || (active === ALL && wideSlugs.includes(item.slug))}
             // Верхняя карточка — LCP страницы: без priority она лежит в lazy
             // и LCP уезжает за 6 секунд
             priority={i === 0}

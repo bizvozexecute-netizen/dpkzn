@@ -139,7 +139,7 @@ Ceramic Pro 9H — самый известный, проверен времен�
 тонировка казань цена, тонировка авто стоимость, атермальная пленка, съемная тонировка, llumar тонировка, тонировка передних стекол
 
 ФОТО:
-1. /images/portfolio/IMG_6322.webp — Toyota Camry после тонировки
+1. /images/portfolio/IMG_6322-masked.webp — Toyota Camry после тонировки
 2. /images/portfolio/IMG_9045.webp — Porsche Cayenne Coupe с тонировкой
 
 ТЕКСТ СТАТЬИ:
@@ -185,7 +185,7 @@ Ceramic Pro 9H — самый известный, проверен времен�
 
 ФОТО:
 1. /images/portfolio/IMG_5122.webp — Mercedes-Benz после химчистки салона
-2. /images/portfolio/IMG_0941.webp — BMW 420d, комплексный детейлинг
+2. /images/portfolio/IMG_0941-masked.webp — BMW 420d, комплексный детейлинг
 
 ТЕКСТ СТАТЬИ:
 
@@ -230,7 +230,7 @@ Ceramic Pro 9H — самый известный, проверен времен�
 
 ФОТО:
 1. /images/blog/biled-guide.webp — иллюстрация Bi-LED линз
-2. /images/portfolio/IMG_4705.webp — Audi с обновлённой оптикой
+2. /images/portfolio/IMG_4705-masked.webp — Audi с обновлённой оптикой
 
 ТЕКСТ СТАТЬИ:
 
@@ -275,7 +275,7 @@ Ceramic Pro 9H — самый известный, проверен времен�
 
 ФОТО:
 1. /images/blog/shumka-guide.webp — материалы шумоизоляции
-2. /images/portfolio/IMG_0941.webp — BMW 420d, комплексные работы
+2. /images/portfolio/IMG_0941-masked.webp — BMW 420d, комплексные работы
 
 ТЕКСТ СТАТЬИ:
 
@@ -322,7 +322,7 @@ Ceramic Pro 9H — самый известный, проверен времен�
 антихром казань цена, антихром молдингов, оклейка хрома пленкой, black pack казань, покраска решетки в черный, стоимость антихрома
 
 ФОТО:
-1. /images/portfolio/IMG_4705.webp — Audi с антихромом
+1. /images/portfolio/IMG_4705-masked.webp — Audi с антихромом
 2. /images/portfolio/IMG_3910.webp — BMW X5, тёмные акценты
 
 ТЕКСТ СТАТЬИ:
@@ -419,7 +419,7 @@ Ceramic Pro 9H — самый известный, проверен времен�
 
 ФОТО:
 1. /images/blog/biled-guide.webp — оптика автомобиля
-2. /images/portfolio/IMG_0941.webp — BMW 420d с настроенной оптикой
+2. /images/portfolio/IMG_0941-masked.webp — BMW 420d с настроенной оптикой
 
 ТЕКСТ СТАТЬИ:
 
@@ -558,7 +558,7 @@ PDR в 2-3 раза дешевле полноценного кузовного �
 
 ФОТО:
 1. /images/blog/cleaning-guide.webp — салон с интегрированной электроникой
-2. /images/portfolio/IMG_0941.webp — BMW 420d с установленной сигнализацией
+2. /images/portfolio/IMG_0941-masked.webp — BMW 420d с установленной сигнализацией
 
 ТЕКСТ СТАТЬИ:
 
@@ -728,7 +728,7 @@ aozoom gtr hella, лучшие bi-led линзы, сравнение модул�
 
 ФОТО:
 1. /images/blog/biled-guide.webp — Bi-LED модули
-2. /images/portfolio/IMG_4705.webp — Audi с новой оптикой
+2. /images/portfolio/IMG_4705-masked.webp — Audi с новой оптикой
 
 ТЕКСТ СТАТЬИ:
 
@@ -840,8 +840,8 @@ Comfort Mat и STP — два российских лидера рынка шу�
 атермальная или тонировка, что выбрать для лобового, легальная тонировка, защита от уф, llumar air, 3m crystalline
 
 ФОТО:
-1. /images/blog/tint-guide.webp — тонировочная плёнка
-2. /images/portfolio/IMG_6322.webp — Toyota Camry с атермалкой
+1. /images/blog/tint-guide-masked.webp — тонировочная плёнка
+2. /images/portfolio/IMG_6322-masked.webp — Toyota Camry с атермалкой
 
 ТЕКСТ СТАТЬИ:
 
@@ -1025,7 +1025,7 @@ PPF сначала (защита от ударов), сверху керамик
 съемная тонировка, обычная тонировка, передние стекла, штраф за тонировку, силиконовая плёнка, что выбрать
 
 ФОТО:
-1. /images/blog/tint-guide.webp — тонировочная плёнка
+1. /images/blog/tint-guide-masked.webp — тонировочная плёнка
 2. /images/portfolio/IMG_9045.webp — Porsche Cayenne Coupe
 
 ТЕКСТ СТАТЬИ:
@@ -1140,7 +1140,7 @@ PPF сначала (защита от ударов), сверху керамик
 
 ФОТО:
 1. /images/blog/biled-guide.webp — оптика автомобиля
-2. /images/portfolio/IMG_4705.webp — Audi с обновлёнными фарами
+2. /images/portfolio/IMG_4705-masked.webp — Audi с обновлёнными фарами
 
 ТЕКСТ СТАТЬИ:
 
@@ -1248,7 +1248,7 @@ PPF сначала (защита от ударов), сверху керамик
 
 ФОТО:
 1. /images/portfolio/IMG_5122.webp — Mercedes интерьер после химчистки
-2. /images/portfolio/IMG_0941.webp — BMW 420d с обработкой салона
+2. /images/portfolio/IMG_0941-masked.webp — BMW 420d с обработкой салона
 
 ТЕКСТ СТАТЬИ:
 
@@ -1302,7 +1302,7 @@ PPF сначала (защита от ударов), сверху керамик
 
 ФОТО:
 1. /images/blog/biled-guide.webp — настройка оптики
-2. /images/portfolio/IMG_4705.webp — Audi с правильным светом
+2. /images/portfolio/IMG_4705-masked.webp — Audi с правильным светом
 
 ТЕКСТ СТАТЬИ:
 
@@ -1480,8 +1480,8 @@ BMW X5 — одна из самых частых моделей в нашей с
 тонировка camry, toyota camry казань, тонировка тойота, camry v70 тонировка, атермальная пленка камри, тонировка задних стекол
 
 ФОТО:
-1. /images/portfolio/IMG_6322.webp — Toyota Camry после тонировки
-2. /images/blog/tint-guide.webp — иллюстрация тонировочной плёнки
+1. /images/portfolio/IMG_6322-masked.webp — Toyota Camry после тонировки
+2. /images/blog/tint-guide-masked.webp — иллюстрация тонировочной плёнки
 
 ТЕКСТ СТАТЬИ:
 

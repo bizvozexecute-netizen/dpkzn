@@ -1,3 +1,4 @@
+import StudioActions from "@/components/ds/StudioActions";
 import type { Metadata } from "next";
 import { getPortfolioItems } from "@/lib/db/queries/content";
 import { getAllServices, getCarClassesForPricing } from "@/lib/db/queries/services";
@@ -44,7 +45,7 @@ export default function PortfolioPage() {
   return (
     <>
       <PortfolioTracker />
-      <section className="pb-4 pt-28 md:pt-40">
+      <section className="studio-page pb-4 pt-24 md:pt-36">
         <div className="ds-container">
           <Breadcrumbs items={[{ label: "Портфолио" }]} className="mb-6" />
           <h1 className="font-display text-h1 text-ink">Портфолио</h1>
@@ -52,6 +53,7 @@ export default function PortfolioPage() {
             Примеры наших работ — фото до и после
           </p>
 
+          <StudioActions />
           <PortfolioGrid
             items={items.map((i) => ({
               slug: i.slug,
@@ -63,6 +65,7 @@ export default function PortfolioPage() {
             allTags={allTags}
             wideSlugs={WIDE_SLUGS}
           />
+          <StudioActions />
         </div>
       </section>
 

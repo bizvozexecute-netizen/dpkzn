@@ -47,7 +47,7 @@ export default function ReviewCard({
   return (
     <div
       className={cn(
-        "flex h-full flex-col rounded-lg border border-line bg-surface p-6 transition-colors duration-250 hover:border-line-strong",
+        "relative flex h-full flex-col rounded-lg border border-line bg-surface p-6 transition-colors duration-250 hover:border-line-strong",
         className,
       )}
     >
@@ -77,7 +77,7 @@ export default function ReviewCard({
       {expandable && (
         <label
           htmlFor={id}
-          className="ds-focus mt-1 inline-flex min-h-11 cursor-pointer items-center self-start rounded-sm text-caption text-ink transition-colors duration-150 hover:text-accent peer-checked:hidden"
+          className="ds-focus mt-1 inline-flex min-h-11 cursor-pointer items-center self-start rounded-sm text-caption text-ink transition-colors duration-150 hover:text-accent peer-focus-visible:outline-2 peer-focus-visible:outline-accent peer-checked:hidden"
         >
           Читать полностью
         </label>

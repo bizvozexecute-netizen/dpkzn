@@ -52,22 +52,22 @@ export default function InlineCTA({
     <aside
       data-inline-cta
       aria-label={title}
-      className={cn("ds-corners rounded-lg bg-elevated px-5 py-6 md:flex md:items-center md:justify-between md:gap-8 md:px-8", className)}
+      className={cn("border-t border-line py-6 lg:flex lg:items-center lg:justify-between lg:gap-8 md:px-8", className)}
     >
       <div className="min-w-0">
         <p className="font-display text-h4 text-ink">{title}</p>
         {lead ? <p className="mt-2 text-body-sm text-ink-secondary">{lead}</p> : null}
       </div>
-      <div className="mt-5 flex flex-wrap items-center gap-2 md:mt-0 md:flex-nowrap">
+      <div className="mt-5 flex flex-wrap items-center gap-2 lg:mt-0 lg:flex-nowrap">
         <button
           type="button"
           onClick={go}
           data-goal="inline_cta_click"
-          className="ds-btn-shutter ds-btn-primary ds-focus min-h-12 w-full shrink-0 rounded-pill bg-accent px-4 py-2 text-center text-body-sm font-semibold sm:h-12 sm:w-auto sm:whitespace-nowrap sm:px-6 sm:py-0"
+          className="border border-line-strong hover:border-accent text-ink ds-focus min-h-12 w-full shrink-0 rounded-pill px-4 py-2 text-center text-body-sm font-semibold sm:h-12 sm:w-auto sm:whitespace-nowrap sm:px-6 sm:py-0"
         >
           {action}
         </button>
-        <a {...contact.phone} aria-label={`Позвонить ${PHONE}`} className={channel}>
+        <a {...contact.phone} aria-label={`Звонок · Позвонить ${PHONE}`} className={channel}>
           <Phone size={18} /> <span className="md:sr-only">Звонок</span>
         </a>
         <a {...contact.whatsapp} aria-label="WhatsApp" className={channel}>

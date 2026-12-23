@@ -48,8 +48,6 @@ interface ServiceTemplateProps {
   data: ServicePageData;
   whatsappUrl: string;
   telegramUrl: string;
-  /** Замена формы первого экрана: страница с одной формой (квизом) ниже */
-  heroLeadSlot?: React.ReactNode;
 }
 
 function Section({
@@ -73,11 +71,9 @@ function Section({
   return (
     <section
       id={id}
-      className={cn("ds-section ds-numbered", deferredClass && "ds-defer-layout", deferredClass, light === "scene" && "ds-scene", light === "beam" && "ds-beam")}
+      className={cn("ds-section", deferredClass && "ds-defer-layout", deferredClass, light === "scene" && "ds-scene", light === "beam" && "ds-beam")}
     >
       <div className="ds-container relative">
-        {/* Порядковый номер секции — CSS-контент, в гейт не попадает */}
-        <span aria-hidden="true" className="ds-secnum" />
         {title && (
           <Reveal variant="line">
             <h2 className="font-display text-h2 text-ink">{title}</h2>
@@ -90,8 +86,8 @@ function Section({
   );
 }
 
-export default function ServiceTemplate({ data, whatsappUrl, telegramUrl, season, heroLeadSlot }: ServiceTemplateProps) {
-  const { service, carClasses, reviews, hero, quiz, related, crossSell, allReviewsUrl, copy, priceFrom } = data;
+export default function ServiceTemplate({ data, whatsappUrl, telegramUrl, season }: ServiceTemplateProps) {
+  const { service, carClasses, reviews, quiz, related, crossSell, allReviewsUrl, copy, priceFrom } = data;
   const UniqueBlock = service.uniqueBlock ? UNIQUE_BLOCKS[service.uniqueBlock] : undefined;
   // Бейдж показан оверлайном над H1 — в строке фактов его не повторяем.
   const uspWithoutBadge = service.usp.filter((u) => u !== service.badge);
@@ -112,31 +108,28 @@ export default function ServiceTemplate({ data, whatsappUrl, telegramUrl, season
   return (
     <>
       <HeroService
-        overline={service.badge}
+        slug={service.slug}
         h1={service.h1}
-        lead={service.subtitle}
-        usp={uspWithoutBadge}
-        poster={hero.poster}
-        videoBase={hero.videoBase}
-        photoFirst={service.slug === "ppf"}
-        worksHref={service.slug === "ppf" ? "#ppf-work" : "/portfolio"}
-        carClasses={carClasses}
-        messengers={{ whatsappUrl, telegramUrl }}
-        // Страница-мост: заявки с антикора видно в отчёте отдельной строкой —
-        // сколько людей из поиска по антикору ушло в плёнку и керамику
-        leadSource={service.slug === "antikor" ? "antikor-bridge" : "hero:service"}
-        leadSlot={heroLeadSlot}
-        offer={copy.heroOffer}
-        priceLine={priceFrom && copy.heroPriceLabel ? { label: copy.heroPriceLabel, value: priceFrom, note: copy.heroPriceNote } : null}
-        photoAction={copy.heroPhotoAction}
-        worksAction={copy.heroWorksAction}
-        worksActionShort={copy.heroWorksActionShort}
+        lead={service.slug === "ppf" ? "Полиуретановая плёнка на весь кузов или зоны риска."
+          : service.slug === "shumoizolyaciya" ? "От арок до полного комплекса"
+          : service.slug === "ustanovka-signalizacii" ? "StarLine и Pandora с сохранением дилерской гарантии."
+          : copy.heroOffer || service.subtitle}
+        price={priceFrom}
+        conditions={service.slug === "ppf" ? "Гарантия 5–10 лет по пакету"
+          : service.slug === "shumoizolyaciya" ? "2–4 дня · Гарантия от скрипов 3 года"
+          : service.slug === "ustanovka-signalizacii" ? "Гарантия на работу 2 года"
+          : service.badge || copy.heroPriceNote}
+        target="#quiz"
+        action="Подобрать пакет"
       />
 
-      {/* Сезон — одной строкой между hero и прайсом, ведёт к расчёту сезонной услуги */}
-      {seasonIsLive(season) && <SeasonBar offer={season} href={`${SEASON_HREF}#quiz`} compact />}
-
-      <Section title="Стоимость услуг" lead={copy.priceLead} light="beam">
+      <Section title="Стоимость услуг" lead={copy.priceLead}>
+        <div className="mb-6 max-w-3xl text-body text-ink-secondary">
+          <p>{service.subtitle}</p>
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-body-sm">
+            {uspWithoutBadge.map(item => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
         <PriceTable
           packages={service.packages}
           carClasses={carClasses}
@@ -198,6 +191,8 @@ export default function ServiceTemplate({ data, whatsappUrl, telegramUrl, season
         </Section>
       )}
 
+      {seasonIsLive(season) && <SeasonBar offer={season} href={`${SEASON_HREF}#quiz`} compact />}
+
       {UniqueBlock && <UniqueBlock />}
 
       {/* Сравнение процентов на /tonirovka — это фото работ студии: CTA после
@@ -257,7 +252,7 @@ export default function ServiceTemplate({ data, whatsappUrl, telegramUrl, season
 
       {related.length > 0 && (
         <Section title="Также вам может быть интересно" lead={copy.relatedLead || undefined} deferredClass="[--section-height:1500px]">
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {related.map((r) => (
               <ServiceCard
                 key={r.slug}

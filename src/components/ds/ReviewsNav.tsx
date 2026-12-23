@@ -8,7 +8,8 @@ import { ChevronLeft, ChevronRight } from "./icons";
  */
 export default function ReviewsNav({ railId }: { railId: string }) {
   const scrollBy = (dir: 1 | -1) => {
-    document.getElementById(railId)?.scrollBy({ left: dir * 380, behavior: "smooth" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(railId)?.scrollBy({ left: dir * 380, behavior: reduce ? "instant" : "smooth" });
   };
 
   return (

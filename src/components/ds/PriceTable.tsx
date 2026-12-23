@@ -45,7 +45,7 @@ const ELEMENTS_COLLAPSED = 8;
 function priceLabel(value: string | null | undefined): string {
   if (!value) return NEGOTIABLE;
   if (/договорн|дог\./i.test(value)) return NEGOTIABLE;
-  return value;
+  return value.replace(/(\d)\s+(?=\d{3}|₽)/g, "$1\u00a0");
 }
 
 /** Цена карточки: «от » мелким, сумма — дисплейным кеглем. Видимый текст 1:1. */
@@ -156,25 +156,18 @@ export default function PriceTable({
 
       {/* Пакеты без классов и одна позиция */}
       {!isMatrix && (
-        <div className={cn("grid gap-4", packages.length > 1 && "md:grid-cols-3")}>
+        <div className="divide-y divide-line border-y border-line">
           {packages.map((pkg) => {
-            // Один тариф: на планшете и десктопе карточка во всю ширину сетки
-            // в три колонки (название и цена → состав → кнопка), а не одиночная
-            // карточка в левой трети с пустым рядом (замечание арт-директора).
-            const single = packages.length === 1;
             return (
               <div
                 key={pkg.name}
                 className={cn(
-                  "flex flex-col rounded-lg border bg-surface p-6",
-                  single &&
-                    "md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(11rem,14rem)] md:items-center md:gap-10 md:p-8",
-                  pkg.isPopular ? "border-line-strong" : "border-line",
+                  "ds-package flex min-w-0 flex-col py-6 lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_14rem] lg:items-center lg:gap-10",
                 )}
               >
                 <div className="flex min-w-0 flex-col">
                   {pkg.isPopular && <PopularBadge className="mb-3 self-start" />}
-                  <p className="font-display text-h4 text-ink">{pkg.name}</p>
+                  <p className="font-display text-h4 text-ink [overflow-wrap:anywhere]">{pkg.name}</p>
                   {pkg.description && <p className="mt-1 text-body-sm text-ink-secondary">{pkg.description}</p>}
 
                   <p className="ds-nums mt-4 font-display text-price text-ink">
@@ -183,7 +176,7 @@ export default function PriceTable({
                 </div>
 
                 {pkg.features.length > 0 ? (
-                  <ul className={cn("mt-4 min-w-0 space-y-2", single && "md:mt-0")}>
+                  <ul className={cn("mt-4 min-w-0 space-y-2", "lg:mt-0")}>
                     {pkg.features.map((f) => (
                       <li key={f}>
                         <Feature text={f} className="text-body-sm" />
@@ -191,10 +184,10 @@ export default function PriceTable({
                     ))}
                   </ul>
                 ) : (
-                  single && <span className="hidden md:block" aria-hidden="true" />
+                  <span className="hidden md:block" aria-hidden="true" />
                 )}
 
-                <div className={cn("mt-auto", single && "md:mt-0 md:[&>*]:mt-0")}>
+                <div className={cn("mt-auto", "lg:mt-0 lg:[&>*]:mt-0")}>
                   <AddToQuizButton packageName={pkg.name} fullWidth />
                 </div>
               </div>

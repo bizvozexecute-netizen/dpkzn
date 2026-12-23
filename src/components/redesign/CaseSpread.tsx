@@ -1,3 +1,4 @@
+import StudioActions from "@/components/ds/StudioActions";
 import Image from "next/image";
 import Link from "next/link";
 import type { CaseSpreadData } from "@/lib/redesign/cases";
@@ -26,11 +27,8 @@ export default function CaseSpread({ data, car, serviceName, tags }: CaseSpreadP
 
   return (
     <>
-      {/* Хедер-фото 21:9 со скримом */}
-      <section className="relative flex min-h-[420px] items-end overflow-hidden md:aspect-[21/9] md:min-h-[520px]">
-        <Image src={data.hero} alt={`${car} — ${serviceName ?? tags.join(", ")}`} fill priority fetchPriority="high" quality={80} sizes="100vw" className="object-cover" />
-        <div className="ds-hero-scrim absolute inset-0" />
-        <div className="ds-container relative w-full pb-10 pt-28 md:pb-14">
+      <section className="case-cover studio-page">
+        <div className="ds-container relative w-full pt-24 md:pt-36 pb-6">
           <Breadcrumbs items={[{ label: "Портфолио", href: "/portfolio" }, { label: car }]} className="mb-5" />
           {/* Заголовок кейса целиком, а не одна марка: «Audi» и «BMW X5» в H1
               Яндекс счёл малополезными — 10 из 11 работ выпали из индекса 20.09 */}
@@ -45,6 +43,10 @@ export default function CaseSpread({ data, car, serviceName, tags }: CaseSpreadP
               ))}
             </div>
           )}
+          <StudioActions />
+        </div>
+        <div className="ds-container">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg md:aspect-[21/9]"><Image src={data.hero} alt={`${car} — ${serviceName ?? tags.join(", ")}`} fill priority fetchPriority="high" quality={80} sizes="100vw" className="object-cover" /></div>
         </div>
       </section>
 

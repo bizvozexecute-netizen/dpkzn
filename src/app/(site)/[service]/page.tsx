@@ -5,11 +5,10 @@ import { getSeasonalOffer, getSettings } from "@/lib/db/queries/settings";
 import { getServicePageData } from "@/lib/redesign/service-page";
 import ServiceTemplate from "@/components/redesign/ServiceTemplate";
 import { buildServiceTitle, isNoindexService, serviceCanonical } from "@/lib/seo/service-seo";
-import Link from "next/link";
+import Breadcrumbs from "@/components/ds/Breadcrumbs";
+import Button from "@/components/ds/Button";
 import CrossSell from "@/components/ds/CrossSell";
 import AlarmHubLinks from "@/components/redesign/AlarmHubLinks";
-import { QuickChannels } from "@/components/redesign/AlarmClient";
-import Button from "@/components/ds/Button";
 import { ALARM_HUB_SLUG, ALARM_HUB_URL, getAlarmLandings } from "@/lib/db/queries/alarm";
 import { getHeroMedia } from "@/lib/redesign/hero-loops";
 
@@ -97,14 +96,15 @@ export default async function ServicePage({ params }: PageProps) {
   const { service: slug } = await params;
   if (slug === "antikor") {
     return (
-      <section className="ds-section pt-32 md:pt-40">
-        <div className="ds-container max-w-4xl">
+      <section className="studio-page pb-16 pt-24 md:pt-36">
+        <div className="ds-container">
+          <Breadcrumbs items={[{ label: "Антикор" }]} className="mb-6" />
           <h1 className="font-display text-h1 text-ink">Антикор автомобиля в Казани</h1>
           <p className="mt-6 text-body-lg text-ink">Антикоррозийную обработку днища мы не выполняем. Для защиты кузова от реагентов предлагаем антигравийную плёнку и защитные покрытия.</p>
-          <div className="mt-8 flex flex-wrap gap-4 text-accent">
-            <Link className="ds-focus inline-flex min-h-11 items-center underline" href="/broneplenka">Защита кузова плёнкой</Link>
-            <Link className="ds-focus inline-flex min-h-11 items-center underline" href="/zashchitnye-pokrytiya">Защитные покрытия</Link>
-            <Link className="ds-focus inline-flex min-h-11 items-center underline" href="/contacts">Связаться со студией</Link>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button href="/broneplenka">Защита кузова плёнкой</Button>
+            <Button variant="secondary" href="/zashchitnye-pokrytiya">Защитные покрытия</Button>
+            <Button variant="ghost" href="/contacts">Связаться со студией</Button>
           </div>
         </div>
       </section>
@@ -130,20 +130,6 @@ export default async function ServicePage({ params }: PageProps) {
         season={getSeasonalOffer()}
         whatsappUrl={settings.whatsapp_url || "https://wa.me/79196449393"}
         telegramUrl={settings.telegram_url || "https://t.me/+79196449393"}
-        // Хаб сигнализаций: одна форма на странице — квиз #quiz; первый экран
-        // ведёт к нему и даёт быстрые каналы вместо второй формы
-        heroLeadSlot={slug === ALARM_HUB_SLUG ? (
-          <div className="mt-6 max-w-[560px] space-y-3">
-            <Button href="#quiz" className="w-full sm:w-auto">Рассчитать стоимость</Button>
-            <QuickChannels
-              source="alarm:hub"
-              whatsappUrl={settings.whatsapp_url || "https://wa.me/79196449393"}
-              telegramUrl={settings.telegram_url || "https://t.me/+79196449393"}
-              phone={settings.phone || "+7 (919) 644-93-93"}
-              phoneRaw={settings.phone_raw || "79196449393"}
-            />
-          </div>
-        ) : undefined}
       />
       {slug === ALARM_HUB_SLUG && <AlarmHubLinks landings={getAlarmLandings()} />}
       {ALARM_CROSS_FROM.has(slug) && service.crossSell?.href !== ALARM_HUB_URL && (() => {

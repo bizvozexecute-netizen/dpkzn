@@ -263,6 +263,7 @@ export default function StickyCTA({
     {/* Закреплённая панель не должна закрывать низ футера */}
     {pinnedMobile && <div aria-hidden="true" className="h-16 lg:hidden" />}
     <div
+      data-floating=""
       data-sticky-cta={pinnedMobile ? "pinned" : undefined}
       className={cn(
         "pointer-events-none fixed z-70 transition-[opacity,transform] duration-250 ease-out",

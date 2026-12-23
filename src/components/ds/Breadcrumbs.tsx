@@ -48,7 +48,7 @@ export default function Breadcrumbs({ items, className }: BreadcrumbsProps) {
                   href={c.href}
                   prefetch={false}
                   // -my съедает добавленную высоту: тап-зона 44px без раздутых крошек
-                  className="ds-focus -my-2.5 block min-w-11 rounded-sm py-2.5 transition-colors duration-150 hover:text-ink"
+                  className="ds-focus -my-2.5 flex min-h-11 min-w-11 items-center rounded-sm py-2.5 transition-colors duration-150 hover:text-ink"
                 >
                   {c.label}
                 </Link>

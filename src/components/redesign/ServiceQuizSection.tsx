@@ -1,6 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
+import { QUIZ_PRESET_EVENT, type QuizPresetDetail } from "@/lib/redesign/events";
+import LeadForm from "@/components/ds/LeadForm";
 import type { CarClass } from "@/lib/types";
 import type { QuizPreset } from "@/lib/redesign/quiz-presets";
 import Quiz from "@/components/ds/Quiz";
@@ -32,6 +35,14 @@ export default function ServiceQuizSection({
   whatsappUrl,
   telegramUrl,
 }: ServiceQuizSectionProps) {
+  const [selection, setSelection] = useState<QuizPresetDetail>({});
+  useEffect(() => {
+    function select(event: Event) {
+      setSelection((event as CustomEvent<QuizPresetDetail>).detail);
+    }
+    window.addEventListener(QUIZ_PRESET_EVENT, select);
+    return () => window.removeEventListener(QUIZ_PRESET_EVENT, select);
+  }, []);
   return (
     <section id="quiz" className="ds-section ds-scene">
       <div className="ds-container">
@@ -43,6 +54,29 @@ export default function ServiceQuizSection({
         </div>
 
         <div className="mx-auto mt-10 max-w-2xl">
+          {slug !== "ustanovka-signalizacii" && (
+            <details className="mb-6 border-y border-line py-2" data-callback="">
+              <summary className="ds-focus text-accent">Перезвоните мне</summary>
+              {selection.packageName && (
+                <p className="text-body-sm text-ink">
+                  {[selection.carClass, selection.packageName].filter(Boolean).join(" · ")}
+                  <button type="button" className="ml-3 min-h-11 underline" onClick={() => setSelection({})}>Снять выбор</button>
+                </p>
+              )}
+              <LeadForm
+                source="hero:service"
+                gateNote="Обратный звонок рядом с квизом"
+                variant="inline"
+                service={serviceName}
+                extra={selection.packageName ? { services: [selection.packageName], carClass: selection.carClass } : undefined}
+                submitLabel="Перезвоните мне"
+                submitLabelShort="Перезвоните"
+                messengers={{ whatsappUrl, telegramUrl }}
+                onPhoto
+                className="my-4"
+              />
+            </details>
+          )}
           <Quiz
             hideHeading
             serviceSlug={slug}

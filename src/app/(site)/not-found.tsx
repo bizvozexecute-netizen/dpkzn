@@ -31,9 +31,9 @@ export default function NotFound() {
   ];
 
   return (
-    <section className="pb-16 pt-28 md:pb-24 md:pt-40">
+    <section className="studio-page pb-16 pt-24 md:pb-24 md:pt-36">
       <div className="ds-container">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+        <div className="grid min-w-0 grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="ds-nums font-display text-display-2 text-accent">404</p>
             <h1 className="mt-4 font-display text-h2 text-ink">Страница не найдена</h1>
@@ -74,7 +74,7 @@ export default function NotFound() {
 
           <nav aria-label="Популярные разделы" className="min-w-0">
             <p className="text-overline uppercase text-ink-tertiary">
-              <span className="text-accent">01 /</span> Популярные услуги
+              Популярные услуги
             </p>
             <ul className="mt-4 border-t border-line">
               {services.map((s, i) => (
@@ -84,14 +84,14 @@ export default function NotFound() {
                     className="ds-focus group flex min-h-14 items-center gap-4 py-3 text-ink transition-colors duration-150 hover:text-accent"
                   >
                     <span className="ds-nums text-caption text-ink-tertiary">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="flex-1 font-display text-h4">{s.label}</span>
+                    <span className="min-w-0 flex-1 font-display text-[clamp(15px,4.2vw,20px)]">{s.label}</span>
                     <span aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-1">→</span>
                   </Link>
                 </li>
               ))}
             </ul>
             <p className="mt-8 text-overline uppercase text-ink-tertiary">
-              <span className="text-accent">02 /</span> Разделы
+              Разделы
             </p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {sections.map((s) => (
